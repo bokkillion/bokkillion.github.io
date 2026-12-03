@@ -44,7 +44,15 @@ Commenti finali in base ai punti: sotto 150 "Respinto", sotto 350 "Laureato, sen
 - Prefissi ignorati: "aula", "esame di", "corso di", "BSc in", "bar", "pizzeria", "trattoria", "il/la/lo", "in", "al/alla" e simili. Quindi "aula 12", "Il Fortino", "in residenza" funzionano.
 - Ogni risposta ha una lista di **alias** (sigle, nomi in inglese, soprannomi).
 - Per le associazioni, "Bocconi Students …" / "… Studenti Bocconi" si può omettere.
-- **Errori di battitura**: se la parola è vicina a una risposta nota (1 lettera di differenza, 2 per le parole lunghe), il gioco chiede "Intendevi …?". Non vale per le sigle con numeri, così "N12" non diventa "N13".
+- **Autocorrezione** (nuova versione):
+  - Confronto "largo": doppie, h, y/i, k/c, j/i, x/cs non contano (`Javote` = `Javotte`, `Magazini` = `Magazzini`).
+  - Errori di battitura con lettere invertite, mancanti o in più: 1 errore fino a 5 lettere, 2 fino a 11, 3 oltre.
+  - Parole a metà: `econometr` → Econometria (almeno 5 lettere e il 60% della parola).
+  - Parole in ordine diverso o parziali: `trattoria amici` → Trattoria Amici Miei, `women finance` → Women in Finance. Parole vuote come "di", "the", "Bocconi Students", "aula", "via" vengono ignorate.
+  - Se c'è un solo candidato chiaro, lo accetta da solo e nella schermata del voto mostra "Hai scritto «…»".
+  - Se i candidati sono più di uno (`diritto`, `mcro`, `finance`), propone fino a 3 bottoni "Intendevi…"; premendo di nuovo Invio si sceglie il primo.
+  - Le sigle con numeri (aule) devono essere esatte, così `N12` non diventa `N13`.
+  - Se la risposta corretta esiste ma la regola tra parentesi la esclude, lo dice invece di proporre altro.
 - **Trappole**: risposte sbagliate ma prevedibili hanno un messaggio apposta (es. Giurisprudenza come triennale, la tesi come esame, "a casa" come posto dove studiare).
 - **Regole tra parentesi**: una domanda può chiedere un'etichetta (es. solo aule "del Velodromo"), escluderne una (es. "niente finanza") o escludere risposte precise (es. "non CLEAM, BIEM o BIEF").
 
