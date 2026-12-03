@@ -310,7 +310,77 @@ const DEFAULT={cats:[
   A('Masters building (Sarfatti 10)',['sarfatti 10','masters building','sda','building executive'],85,[]),
   A('Green Mill',['green mill','greenmill'],85,[]),
   A('Named study rooms della biblioteca',['named study rooms','sale dedicate'],100,[])],
-  traps:[{a:['casa','a casa','letto','sport center','bocconi sport center','palestra'],m:'Lì non si studia, dai. Riprova.'}]}
+  traps:[{a:['casa','a casa','letto','sport center','bocconi sport center','palestra'],m:'Lì non si studia, dai. Riprova.'}]},
+ {id:'luoghi',name:'Residenze ed edifici',answers:[
+  A('Residenza Bocconi (via Bocconi 12)',['residenza bocconi'],10,['res']),
+  A('Residenza Bligny',['bligny'],30,['res']),
+  A('Residenza Isonzo',['isonzo'],30,['res']),
+  A('Residenza Castiglioni',['castiglioni'],30,['res']),
+  A('Residenza Dubini',['dubini'],60,['res']),
+  A('Residenza Spadolini',['spadolini'],60,['res']),
+  A('Residenza Javotte',['javotte'],85,['res']),
+  A('Villaggio Olimpico',['villaggio olimpico','olympic village','villaggio'],85,['res']),
+  A('Aparto Giovenale',['aparto','giovenale','aparto giovenale'],100,['res']),
+  A('Velodromo (Leonardo Del Vecchio Building)',['velodromo','velo','leonardo del vecchio','sraffa 13'],10,['edif']),
+  A('Sarfatti 25',['sarfatti','via sarfatti','sarfatti 25','edificio storico'],10,['edif']),
+  A('Roentgen (Grafton Building)',['roentgen','rontgen','grafton','via roentgen'],30,['edif']),
+  A('Biblioteca (Gobbi 5)',['biblioteca','library','gobbi 5'],30,['edif']),
+  A('Nuovo campus SANAA (viale Toscana)',['sanaa','nuovo campus','campus sanaa','viale toscana','viale toscana 30'],30,['edif']),
+  A('Sarfatti 10 (Master e Executive building)',['sarfatti 10','masters building','building executive','sda'],60,['edif']),
+  A('Bocconi Sport Center',['sport center','piscina','palestra'],60,['edif']),
+  A('Gobbi 1',['via gobbi 1'],85,['edif']),
+  A('Sraffa 11',['piazza sraffa 11'],85,['edif']),
+  A('Sraffa 15 (Bocconi Alumni)',['sraffa 15','alumni','bocconi alumni'],100,['edif']),
+  A('Chiesa del campus (Rettoria San Ferdinando)',['chiesa','san ferdinando','rettoria san ferdinando'],100,['edif'])],
+  traps:[]},
+ {id:'gergo',name:'Sigle e gergo',answers:[
+  A('30 e lode (30L)',['30l','30 e lode','trenta e lode','lode'],10,[]),
+  A('CFU',['crediti','cfu'],10,[]),
+  A('Appello',['appelli','sessione'],10,[]),
+  A('Bocconiano',['bocconiana','bocconiani'],10,[]),
+  A('Matricola',['matricole'],10,[]),
+  A('yoU@B',['youb','you at b','agenda youb','youb pro'],30,[]),
+  A('Blackboard',['bboard','bb'],30,[]),
+  A('Parziale',['parziali','partial','midterm'],30,[]),
+  A('Frequentante / non frequentante',['frequentante','non frequentante','frequentanti','attending','non attending'],30,[]),
+  A('Exchange',['scambio','erasmus'],30,[]),
+  A('Bocconi test',['test bocconi','test di ammissione'],30,[]),
+  A('Velo (il Velodromo)',['velo'],60,[]),
+  A('B in Touch',['bintouch','b in touch point'],60,[]),
+  A('ISU Bocconi',['isu','borsa isu'],60,[]),
+  A('Double degree',['doppia laurea','dd'],60,[]),
+  A('Free mover',[],85,[]),
+  A('Desk finder (prenotazione posti studio)',['desk finder','study seats','prenotare il posto'],85,[]),
+  A('Associazioni in Mostra',['associazioni in mostra'],85,[]),
+  A('Comitato CASA',['casa','comitato casa'],100,[]),
+  A('JobGate',['job gate'],100,[])],
+  traps:[]},
+ {id:'assoc',name:'Associazioni',answers:[
+  ...[['JEME Bocconi Studenti',['jeme'],10,['man']],['Bocconi Students Consulting Club',['bscc','consulting club'],10,['man']],['Bocconi Students Investment Club',['bsic','investment club'],10,['fin']],['Bocconi Students Finance Society',['bsfs','finance society'],10,['fin']],
+  ['ESN Milano Bocconi (Erasmus Student Network)',['esn','erasmus student network'],30,['int']],['Tortuga Studenti Bocconi',['tortuga'],30,['eco']],['Bocconi Students Debate Club',['debate club','debate'],30,['pol']],['Bocconi Students Women in Finance',['wif','women in finance'],30,['fin']],['Bocconi Students Private Equity Club',['private equity club','bspec'],30,['fin']],['Starting Finance Club Studenti Bocconi',['starting finance','starting finance club'],30,['fin']],['Bocconi Students M&A Circle',['bsmac','m&a circle','ma circle'],30,['fin']],['Bocconi Students Marketing Society',['marketing society'],30,['man']],['Bocconi Students Management Club',['management club'],30,['man']],['Entrepreneurship Club Bocconi Students',['entrepreneurship club'],30,['man']],['Bocconi Economics Student Association',['besa'],30,['eco']],
+  ['Minerva Investment Management Society',['minerva'],60,['fin']],['Black Swan Student Society',['black swan'],60,['fin']],['Bocconi Students Quantitative Finance',['quantitative finance'],60,['fin']],['Bocconi Students for Fashion and Luxury',['fashion and luxury'],60,['man']],['Aleph - Analisi Strategiche',['aleph'],60,['pol']],['Politeia Bocconi Students',['politeia'],60,['pol']],['European Generation',[],60,['pol']],['Gruppo Teatro Studenti Bocconi',['gruppo teatro','teatro'],60,['arte']],['Marmalade Music',['marmalade'],60,['arte']],['B.Wine',['bwine','b wine'],60,['hobby']],['Bocconi Students Ski Club',['ski club'],60,['hobby']],['Bocconi Students Sailing Team',['sailing team','vela'],60,['hobby']],['theHackLab Bocconi Students',['hacklab','the hack lab'],60,['tech']],['Bocconi Students for Machine Learning',['bsml','machine learning'],60,['tech']],['B.Lab',['blab','b lab'],60,['pol']],['Astra Bocconi',['astra'],60,['pol']],['IUS@B',['iusb','ius at b'],60,['law']],['Studenti Pendolari Bocconi',['pendolari'],60,[]],
+  ['Bocconi Students Chess Club: Ruy Lopez Society',['ruy lopez','chess club','scacchi'],85,['hobby']],['Excel Skate Club',['excel skate','skate club'],85,['hobby']],['Bocconi Baking Students Association',['baking'],85,['hobby']],['Bocconi Students Surf Club',['surf club'],85,['hobby']],['Keiron - La Casa del Penalista',['keiron'],85,['law']],['Hephaestus Applied Artificial Intelligence Association',['hephaestus'],85,['tech']],['Bocconi Students Opera Society',['opera society'],85,['arte']],['NOUS Bocconi Students for Philosophy',['nous'],85,['arte']],['DEA - Dancing, Expressing, Assembling',['dea'],85,['arte']],['Bocconi Students against Organized Crime',['organized crime'],85,[]],['Associazione il Caffè Studenti Bocconi',['il caffe','associazione il caffe'],85,['hobby']],['Res Ethica',[],85,['law']],
+  ['Associazione Universitaria di Etica e Metaetica',['etica e metaetica','metaetica'],100,['arte']],['Studenti Bocconi Rettoria San Ferdinando',['rettoria san ferdinando'],100,['arte']],['Bocconi Students for Trophy Assets',['trophy assets'],100,['fin']],['Bocconi Students Commodities Society',['commodities society'],100,['fin']],['Bocconi Students Forensic Finance Society',['forensic finance'],100,['fin']],['Bocconi Students Badminton Community',['badminton'],100,['hobby']],['Associazione Studentesca Letteraria Bocconi d’Inchiostro',['bocconi dinchiostro','dinchiostro'],100,['arte']]].map(([n,a,w,t])=>A(n,a,w,t))],
+  traps:[]},
+ {id:'serate',name:'Aperitivo e serate',answers:[
+  A('Navigli / Darsena',['navigli','darsena','naviglio'],10,['zona']),
+  A('Lime Light',['limelight','lime'],10,['club']),
+  A('Colonne di San Lorenzo',['colonne','san lorenzo'],30,['zona']),
+  A('Magazzini Generali',['magazzini'],30,['club']),
+  A('Gattullo',[],30,['ape']),
+  A('Fonderie Milanesi',['fonderie'],30,['ape']),
+  A('Maravea',[],60,['ape']),
+  A('Dahlia Lab',['dahlia'],60,['ape']),
+  A('Bagni Misteriosi',['bagni misteriosi'],60,['ape']),
+  A('Taxi Blues',['taxi blues'],60,['ape']),
+  A('Vipi',[],85,['ape']),
+  A('VIVA (Porta Lodovica)',['viva'],85,['ape']),
+  A('La Boutique del panino e della birra',['boutique del panino','boutique della birra'],85,['ape']),
+  A('Mo.Sto Bistrot',['mosto','mo sto'],85,['ape']),
+  A('Lacerba',[],85,['ape']),
+  A('The Spirit',['spirit'],85,['ape']),
+  A('Pravda',[],100,['ape'])],
+  traps:[{a:['biblioteca','library'],m:'In biblioteca non si fa serata. Ci hai provato.'}]}
 ],
 prompts:[
  {c:'corsi',q:'Dimmi un corso di laurea triennale della Bocconi'},
@@ -330,7 +400,14 @@ prompts:[
  {c:'esami',q:'Dimmi un seminario della triennale',tag:'seminar'},
  {c:'esami',q:'Dimmi un esame quantitativo della triennale',r:'numeri, codice o formule',tag:'quant'},
  {c:'studio',q:'Dimmi un posto dove studiare in Bocconi'},
- {c:'studio',q:'Dimmi un posto dove studiare in Bocconi',r:'non la biblioteca',ex:['bibliotecaviagobbi5']}
+ {c:'studio',q:'Dimmi un posto dove studiare in Bocconi',r:'non la biblioteca',ex:['bibliotecaviagobbi5']},
+ {c:'luoghi',q:'Dimmi una residenza Bocconi',tag:'res'},
+ {c:'luoghi',q:'Dimmi un edificio del campus Bocconi',tag:'edif'},
+ {c:'gergo',q:'Dimmi una parola o una sigla che capisce solo chi studia in Bocconi'},
+ {c:'assoc',q:'Dimmi un’associazione studentesca Bocconi'},
+ {c:'assoc',q:'Dimmi un’associazione studentesca Bocconi',r:'niente finanza',nt:'fin'},
+ {c:'serate',q:'Dimmi dove fare aperitivo vicino alla Bocconi',tag:'ape'},
+ {c:'serate',q:'Dimmi dove si fa serata da bocconiani'}
 ]};
 // stable ids for prompt exclusions
 DEFAULT.cats.forEach(c=>c.answers.forEach(a=>a.id=K(a.n)));
@@ -339,13 +416,14 @@ DEFAULT.prompts[1].ex=DEFAULT.cats[0].answers.filter(a=>['cleam','biem','bief'].
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let DATA=store.get('bocc.data',null)||JSON.parse(JSON.stringify(DEFAULT));
 const saveData=()=>store.set('bocc.data',DATA);
+DEFAULT.cats.forEach(c=>{if(!DATA.cats.some(x=>x.id===c.id)){DATA.cats.push(JSON.parse(JSON.stringify(c)));DEFAULT.prompts.filter(p=>p.c===c.id).forEach(p=>DATA.prompts.push(JSON.parse(JSON.stringify(p))))}});
 const catOf=id=>DATA.cats.find(c=>c.id===id);
 
 const PRE=['aula','aule','laula','esamedi','esame','corsodi','corso','bscin','bsc','bachelorin','trattoria','ristorante','pizzeria','bar','il','lo','la','le','l','in','alla','al','nella','nel','da'];
 function keysOf(t){const out=new Set([K(t)]);for(let r=0;r<2;r++)[...out].forEach(k=>PRE.forEach(p=>{if(k.startsWith(p)){const s=k.slice(p.length);if(s.length>=2||(p.startsWith('aul')&&s.length))out.add(s)}}));return out}
 function lev(a,b){const m=a.length,n=b.length;if(Math.abs(m-n)>2)return 9;let p=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
-const aKeys=a=>[K(a.n),...a.a.map(K)].filter(Boolean);
-function fits(p,a){return(!p.tag||a.t.includes(p.tag))&&!(p.ex||[]).includes(a.id)}
+const aKeys=a=>{const b=K(a.n);return[b,b.replace(/^bocconistudents(for)?/,'').replace(/(studentibocconi|bocconistudents)$/,''),...a.a.map(K)].filter(Boolean)};
+function fits(p,a){return(!p.tag||a.t.includes(p.tag))&&!(p.nt&&a.t.includes(p.nt))&&!(p.ex||[]).includes(a.id)}
 function judge(p,text,used){
   const cat=catOf(p.c),ks=keysOf(text);
   if(!K(text))return{err:'Scrivi qualcosa, o passa.'};
