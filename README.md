@@ -8,3 +8,5 @@ Un gioco tipo Krillion a tema triennale Bocconi: 7 domande, 25 secondi ciascuna,
 - **Categorie e pesi**: editor nel gioco per cambiare pesi, aggiungere risposte e categorie, esportare il JSON.
 
 Tutto sta in `index.html`: aprilo nel browser e si gioca.
+
+Riepilogo completo del progetto (regole, categorie, tutte le risposte con i pesi, fonti e cose da verificare): [RIEPILOGO.md](RIEPILOGO.md).
