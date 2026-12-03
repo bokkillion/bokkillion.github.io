@@ -1,12 +1,15 @@
 # Bocconillion
 
-Un gioco tipo Krillion a tema triennale Bocconi: 7 domande, 25 secondi ciascuna, vince chi dà la risposta più rara.
+Un gioco tipo [Krillion](https://krillion.cc/) a tema triennale Bocconi: l'**appello quotidiano** con 7 domande, 25 secondi ciascuna. Più la risposta è rara, più alto è il voto.
 
-- **Pesi**: ogni risposta vale 10 (Banale, 18), 30 (Comune, 24), 60 (Rara, 27), 85 (Chicca, 30) o 100 (30 e lode).
+- **Livelli**: Banale 10, Furbetto 15, Comune 30, Rara 60, Chicca 85, 30 e lode 100.
+- **Rarità**: calcolata dalle risposte vere dei giocatori (dove c'è il database), mescolata con i pesi di partenza in `data.js`.
 - **Voto finale**: i punti (max 700) diventano un voto di laurea su 110.
-- **Appello del giorno**: le stesse 7 domande per tutti, ogni giorno. **Partita libera**: domande a caso.
-- **Categorie e pesi**: editor nel gioco per cambiare pesi, aggiungere risposte e categorie, esportare il JSON.
+- **Modalità**: appello del giorno, partita libera, archivio degli appelli, sfida un amico.
+- **16 categorie**, circa 750 risposte: vedi [RIEPILOGO.md](RIEPILOGO.md).
 
-Tutto sta in `index.html`: aprilo nel browser e si gioca.
+File:
+- `index.html`: il gioco.
+- `data.js`: categorie, domande, risposte, alias e pesi di partenza.
 
-Riepilogo completo del progetto (regole, categorie, tutte le risposte con i pesi, fonti e cose da verificare): [RIEPILOGO.md](RIEPILOGO.md).
+Per giocare in locale apri `index.html` nel browser (con `data.js` nella stessa cartella). Senza database la rarità usa solo i pesi di partenza.
