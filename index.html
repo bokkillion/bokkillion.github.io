@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bocconillion</title>
+<meta name="description" content="L’appello quotidiano: 7 domande sulla vita in Bocconi, 25 secondi ciascuna. Vince la risposta più rara. Gioco non ufficiale.">
+<meta name="theme-color" content="#ffe94a">
+<meta property="og:title" content="Bocconillion">
+<meta property="og:description" content="7 domande sulla Bocconi, 25 secondi, vince la risposta più rara. Entra in classifica.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffe94a'/%3E%3Ctext x='32' y='45' font-family='Arial Black,Arial' font-weight='900' font-size='38' text-anchor='middle' fill='%23111318'%3EB%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600..800&family=Instrument+Sans:wght@400..700&display=swap">
 <style>
@@ -45,13 +50,14 @@ h1 small{display:block;font-family:'Instrument Sans',system-ui,sans-serif;font-s
   <div class="wrap">
     <div class="hd">
       <h1>Bocconillion<small>L’appello quotidiano: 7 domande, 25 secondi, vince la risposta più rara.</small></h1>
-      <div class="live" id="live">Rarità: pesi stimati</div>
+      <div class="live" id="live"></div>
     </div>
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" id="tab-home" aria-selected="true">Appello</button>
       <button class="tab" role="tab" id="tab-free" aria-selected="false">Partita libera</button>
+      <button class="tab" role="tab" id="tab-board" aria-selected="false">Classifica</button>
       <button class="tab" role="tab" id="tab-arch" aria-selected="false">Archivio</button>
-      <button class="tab" role="tab" id="tab-edit" aria-selected="false">Categorie e pesi</button>
+      <button class="tab" role="tab" id="tab-edit" aria-selected="false" hidden>Categorie e pesi</button>
     </div>
   </div>
 </header>
@@ -138,6 +144,37 @@ details.how summary{cursor:pointer;font-weight:800;min-height:32px}
     <aside class="side" id="side"></aside>
   </section>
 
+<style>
+.board{list-style:none;margin:14px 0 0;padding:0}
+.board li{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:11px 4px;border-top:1px solid var(--line)}
+.board li.me{background:var(--chip);border-radius:10px;border-top-color:transparent}
+.board .p{font-family:var(--disp);font-weight:800;font-size:18px;text-align:center;font-variant-numeric:tabular-nums}
+.board .nm{font-weight:700;overflow-wrap:anywhere}
+.board .vt{color:var(--soft);font-size:14px;white-space:nowrap}
+.board .sc{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.board li:nth-child(1) .p{background:var(--hl);border:2px solid var(--ink);border-radius:10px;color:#111318}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.seg button{border:0;background:var(--paper);padding:10px 16px;font-weight:700;min-height:44px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.dlg{position:fixed;inset:0;background:rgba(17,19,24,.55);display:grid;place-items:center;padding:16px;z-index:50}
+.dlg .card{width:min(460px,100%)}
+.dlg h2{font-family:var(--disp);font-size:28px;line-height:1.1;margin:6px 0 8px}
+.namefield{width:100%;font-size:20px;padding:14px 16px;border:2px solid var(--ink);border-radius:12px;background:var(--bg)}
+.namefield:focus{outline:3px solid var(--hl);outline-offset:0}
+.linkbtn{background:none;border:0;padding:4px 0;font-weight:700;text-decoration:underline;color:inherit;min-height:32px}
+footer{padding:8px 0 40px;color:var(--soft);font-size:14px}
+footer p{margin:6px 0;max-width:80ch}
+</style>
+  <section id="view-board" class="two" hidden>
+    <div class="card">
+      <div class="meta"><span id="boardTitle">Classifica</span><span class="seg" role="group" aria-label="Giorno"><button id="bd-today" aria-pressed="true">Oggi</button><button id="bd-yday" aria-pressed="false">Ieri</button></span></div>
+      <h2 class="big" id="boardHead">Classifica dell’appello</h2>
+      <p class="sub" style="margin:0" id="boardSub">Una partita a testa: conta solo il primo appello del giorno.</p>
+      <ol class="board" id="boardList"></ol>
+    </div>
+    <aside class="side" id="boardSide"></aside>
+  </section>
+
   <section id="view-arch" class="two" hidden>
     <div class="card">
       <h2 class="big" style="margin-top:0">Archivio degli appelli</h2>
@@ -202,7 +239,24 @@ textarea.field{min-height:120px;font:13px/1.4 ui-monospace,monospace}
     </div>
   </section>
 </main>
+<footer class="wrap">
+  <p><b>Gioco non ufficiale</b>, fatto da studenti per gli studenti. Non è affiliato né approvato dall’Università Bocconi.</p>
+  <p>Salviamo solo il soprannome che scegli, i punteggi e le risposte date, legati a un codice casuale di questo browser. Niente email, niente account. Il soprannome compare nella classifica pubblica: i nomi offensivi vengono bloccati e possono essere tolti.</p>
+</footer>
+<div class="dlg" id="nameDlg" hidden role="dialog" aria-modal="true" aria-labelledby="nameTitle">
+  <form class="card" id="nameForm" autocomplete="off">
+    <div class="meta"><span>Bocconillion</span><span class="cat">classifica pubblica</span></div>
+    <h2 id="nameTitle">Come ti chiami in classifica?</h2>
+    <p class="sub" style="margin:0 0 14px">Usa un soprannome: lo vedono tutti. Niente parolacce, insulti o nomi di altri.</p>
+    <label for="nameIn" class="sub" style="font-size:14px;font-weight:700">Soprannome (2-20 caratteri)</label>
+    <input class="namefield" id="nameIn" maxlength="20" placeholder="es. Matricola di Sarfatti" enterkeyhint="go">
+    <div class="msg err" id="nameErr"></div>
+    <div class="row"><button class="btn huge coral" type="submit">Entra</button><button class="btn ghost" type="button" id="nameCancel" hidden>Annulla</button></div>
+  </form>
+</div>
 
+<script src="config.js"></script>
+<script src="filter.js"></script>
 <script src="data.js"></script>
 <script>
 {
@@ -274,31 +328,35 @@ function judge(p,text,used){
   if(top.s>=.86&&(!second||second.s<=top.s-.2))return{ok:top.a,fixed:true};
   return{sug:okC.slice(0,3).map(c=>c.a)}}
 
-// ---------- rarità dalla folla ----------
-// Ogni giocatore ha un documento plays/<id>: a = {chiave domanda: risposta}, s = {data: punti}.
-// La rarità mescola i pesi stimati (come 6 giocatori finti) con le risposte vere: più gente gioca, più contano i dati.
+// ---------- database (Supabase) ----------
+// La rarità mescola i pesi di partenza (come 6 giocatori finti) con le risposte vere: più gente gioca, più contano i dati.
+const CFG=window.BOCC_CONFIG||{},F=window.BOCC_FILTER;
+const ONLINE=!!(CFG.supabaseUrl&&CFG.supabaseKey);
 const PRIOR={10:.35,30:.16,60:.07,85:.03,100:.01},KP=6;
-const CROWD={on:false,players:0,cnt:{},tot:{},scores:{}};
-let DB=null,UID=null,MINE=null;
+const CROWD={on:false,cnt:{},tot:{}};
+async function rpc(name,body){
+  if(!ONLINE)throw new Error('offline');
+  const h={apikey:CFG.supabaseKey,'Content-Type':'application/json'};if(CFG.supabaseKey.startsWith('eyJ'))h.Authorization='Bearer '+CFG.supabaseKey;
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),9000);
+  try{const r=await fetch(CFG.supabaseUrl.replace(/\/$/,'')+'/rest/v1/rpc/'+name,{method:'POST',headers:h,body:JSON.stringify(body),signal:ctl.signal});if(!r.ok)throw new Error('http '+r.status);return await r.json()}finally{clearTimeout(t)}}
 function tierOf(key,a){if(a.w===15)return 15;const c=(CROWD.cnt[key]||{})[a.id]||0,N=CROWD.tot[key]||0,p=(c+KP*(PRIOR[a.w]??.07))/(N+KP);return p>=.25?10:p>=.11?30:p>=.05?60:p>=.02?85:100}
 function crowdOf(key,a){return{c:(CROWD.cnt[key]||{})[a.id]||0,N:CROWD.tot[key]||0}}
-function rebuild(docs){const cnt={},tot={},scores={};let players=0;
-  for(const d of docs){const v=d.data()||{};if(d.id===UID){MINE=v;continue}players++;
-    const a=v.a&&typeof v.a==='object'?v.a:{};for(const k in a){if(typeof a[k]!=='string')continue;(cnt[k]=cnt[k]||{})[a[k]]=((cnt[k]||{})[a[k]]||0)+1;tot[k]=(tot[k]||0)+1}
-    const s=v.s&&typeof v.s==='object'?v.s:{};for(const day in s){const x=Number(s[day]);if(isFinite(x))(scores[day]=scores[day]||[]).push(x)}}
-  Object.assign(CROWD,{on:true,players,cnt,tot,scores});liveLabel();if(S&&S.phase==='end')render();else if(VIEW==='home')render()}
-function liveLabel(){$('live').innerHTML=CROWD.on?`Rarità dal vivo: <b>${CROWD.players}</b> ${CROWD.players===1?'altro giocatore':'altri giocatori'}`:'Rarità: pesi stimati'}
-async function initDb(){
-  try{if(!window.claude||!window.claude.use)return;const db=await window.claude.use('db'),user=await window.claude.use('user');if(!db||!user)return;
-    const id=await user.id();if(!id)return;DB=db;UID=String(id);
-    let t=setTimeout(()=>{$('live').textContent='Rarità: dati dei giocatori non raggiungibili, uso i pesi stimati'},10000);
-    db.collection('plays').onSnapshot(snap=>{if(!snap.metadata.fromCache)clearTimeout(t);rebuild(snap.docs)},()=>{clearTimeout(t);$('live').textContent='Rarità: pesi stimati'})}catch(e){}}
-async function savePlay(){
-  if(!DB||!UID)return;try{const body=JSON.parse(JSON.stringify(MINE||{}));body.a=body.a||{};body.s=body.s||{};
-    S.ps.forEach((p,i)=>{const r=S.res[i];if(r&&r.id)body.a[pk(p)]=r.id});
-    if(S.mode==='daily'&&!S.replay)body.s[S.date]=total();
-    const days=Object.keys(body.s).sort();while(days.length>90)delete body.s[days.shift()];
-    body.v=2;MINE=body;await DB.doc('plays/'+UID).set(body)}catch(e){}}
+async function loadCounts(keys){try{const rows=await rpc('get_counts',{p_keys:keys});keys.forEach(k=>{CROWD.cnt[k]={};CROWD.tot[k]=0});
+  (rows||[]).forEach(r=>{if(!keys.includes(r.k))return;const n=Number(r.n)||0;if(r.a==='')CROWD.tot[r.k]=n;else CROWD.cnt[r.k][String(r.a)]=n});CROWD.on=true}catch(e){}}
+
+// ---------- giocatore ----------
+const uuid=()=>(crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=crypto.getRandomValues(new Uint8Array(1))[0]&15;return(c==='x'?r:(r&3|8)).toString(16)}));
+let DEV=store.get('bocc.device',null);if(!DEV){DEV=uuid();store.set('bocc.device',DEV)}
+let NAME=store.get('bocc.name','');if(NAME&&F.nameProblem(NAME))NAME='';
+function liveLabel(){$('live').innerHTML=NAME?`Giochi come <b></b> · <button class="linkbtn" id="chName" style="color:#111318">cambia nome</button>`:'';
+  if(NAME){$('live').querySelector('b').textContent=NAME;$('chName').onclick=()=>askName(true)}}
+let afterName=null;
+function askName(canCancel,then){afterName=then||null;$('nameDlg').hidden=false;$('nameIn').value=NAME||'';$('nameErr').textContent='';$('nameCancel').hidden=!canCancel;setTimeout(()=>$('nameIn').focus(),30)}
+$('nameForm').onsubmit=e=>{e.preventDefault();const v=$('nameIn').value.trim().replace(/\s+/g,' '),err=F.nameProblem(v);
+  if(err){$('nameErr').textContent=err;$('nameIn').classList.remove('shake');void $('nameIn').offsetWidth;$('nameIn').classList.add('shake');return}
+  NAME=v;store.set('bocc.name',NAME);$('nameDlg').hidden=true;liveLabel();if(VIEW==='home')render();const f=afterName;afterName=null;f&&f()};
+$('nameCancel').onclick=()=>{$('nameDlg').hidden=true;afterName=null};
+const needName=fn=>NAME?fn():askName(false,fn);
 
 // ---------- registro locale ----------
 let LOG=store.get('bocc.log',{days:{}});
@@ -317,19 +375,34 @@ function pick(rand,pool){
   return out}
 let S=null,timer=null,pending=null,revId=0,VIEW='home',CH=null;
 function newGame(mode,opt){opt=opt||{};let seed,pool=DEFAULT.prompts;
-  if(mode==='daily')seed='bocc'+(opt.date||today());else if(mode==='sfida'){seed=opt.seed;pool=DATA.prompts}else{seed='sfida-'+Math.random().toString(36).slice(2,8);pool=DATA.prompts;opt.seed=seed}
-  S={mode,date:opt.date||today(),replay:!!opt.replay,seed:mode==='daily'?null:opt.seed,target:opt.target||null,ps:pick(rng(seed),pool),i:0,res:[],phase:'play'};show('game');startQ()}
+  if(mode==='daily')seed='bocc'+(opt.date||today());else if(mode==='sfida'){seed=opt.seed}else{seed='sfida-'+Math.random().toString(36).slice(2,8);opt.seed=seed}
+  S={mode,date:opt.date||today(),replay:!!opt.replay,seed:mode==='daily'?null:opt.seed,target:opt.target||null,ps:pick(rng(seed),pool),i:0,res:[],phase:'play'};
+  CROWD.on=false;loadCounts(S.ps.map(pk));show('game');startQ()}
 function startQ(){S.deadline=Date.now()+DUR;S.phase='play';pending=null;render();tick()}
 function tick(){clearInterval(timer);timer=setInterval(()=>{if(!S||S.phase!=='play')return clearInterval(timer);const left=S.deadline-Date.now(),bar=$('tbar');if(bar){bar.firstChild.style.width=Math.max(0,left/DUR*100)+'%';bar.classList.toggle('low',left<6000);$('secs').textContent=Math.max(0,Math.ceil(left/1000))+' s'}if(left<=0){clearInterval(timer);answer(null,'Tempo scaduto')}},100)}
 function answer(a,why,typed){clearInterval(timer);const p=S.ps[S.i],key=pk(p);
-  S.res.push(a?{id:a.id,n:a.n,w:tierOf(key,a),...crowdOf(key,a),typed:typed&&K(typed)!==K(a.n)?typed.trim().slice(0,60):null}:{n:why||'Passata',w:0});
-  S.phase='reveal';const id=++revId;render();setTimeout(()=>{if(S.phase==='reveal'&&id===revId)next()},1900)}
+  S.res.push(a?{id:a.id,n:a.n,w:tierOf(key,a),...crowdOf(key,a),on:CROWD.on,typed:typed&&K(typed)!==K(a.n)?typed.trim().slice(0,60):null}:{n:why||'Passata',w:0});
+  S.phase='reveal';const id=++revId;render();setTimeout(()=>{if(S&&S.phase==='reveal'&&id===revId)next()},1900)}
 function next(){S.i++;if(S.i>=S.ps.length)finish();else startQ()}
-function finish(){S.phase='end';
-  if(S.mode==='daily'&&!S.replay&&!LOG.days[S.date]){LOG.days[S.date]={pts:total(),res:S.res.map(r=>({n:r.n,w:r.w,id:r.id||null,c:r.c,N:r.N})),ps:S.ps}; saveLog()}
-  if(S.mode==='daily'&&S.replay){LOG.arch=LOG.arch||{};LOG.arch[S.date]=Math.max(LOG.arch[S.date]||0,total());saveLog()}
-  savePlay();render()}
 const total=()=>S.res.reduce((s,r)=>s+r.w,0);
+const counts=()=>S.mode==='daily'&&!S.replay;
+function finish(){S.phase='end';
+  if(counts()&&!LOG.days[S.date]){LOG.days[S.date]={pts:total(),res:S.res.map(r=>({n:r.n,w:r.w,id:r.id||null,c:r.c,N:r.N,on:r.on})),ps:S.ps};saveLog()}
+  if(S.mode==='daily'&&S.replay){LOG.arch=LOG.arch||{};LOG.arch[S.date]=Math.max(LOG.arch[S.date]||0,total());saveLog()}
+  render();submit()}
+async function submit(){
+  if(!ONLINE){S.net={state:'off'};return render()}
+  S.net={state:'sending'};const game=S;
+  const answers={};game.ps.forEach((p,i)=>{const r=game.res[i];if(r&&r.id)answers[pk(p)]=r.id.slice(0,80)});
+  const mode=game.mode==='daily'?(game.replay?'arch':'daily'):game.mode;
+  try{const r=await rpc('submit_play',{p_device:DEV,p_name:NAME,p_day:game.date,p_mode:mode,p_score:game.res.reduce((s,x)=>s+x.w,0),p_tiers:game.res.map(x=>x.w),p_answers:answers});
+    if(r&&r.ok)game.net={state:'ok',rank:r.rank,total:r.total};
+    else if(r&&r.error==='already'){const m=await rpc('my_rank',{p_day:game.date,p_device:DEV});game.net={state:'already',rank:m.rank,total:m.total,score:m.score}}
+    else if(r&&(r.error==='bad_name'||r.error==='name_format')){game.net={state:'badname'};NAME='';store.set('bocc.name','');liveLabel()}
+    else game.net={state:'error',why:r&&r.error}}
+  catch(e){game.net={state:'error'}}
+  if(mode==='daily'&&game.net.rank)LOG.days[game.date]&&(LOG.days[game.date].rank=game.net.rank,LOG.days[game.date].of=game.net.total,saveLog());
+  if(S===game&&game.phase==='end')render()}
 function voto(pt){return{v:Math.min(110,Math.round(66+44*pt/700)),lode:pt>=660}}
 function logUnknown(c,t){const u=store.get('bocc.unknown',[]);if(!u.some(x=>x.c===c&&K(x.t)===K(t))){u.unshift({c,t:t.trim().slice(0,80)});store.set('bocc.unknown',u.slice(0,60))}}
 const modeLabel=()=>S.mode==='daily'?`Appello #${dayNum(S.date)}${S.replay?' (archivio)':''}`:S.mode==='sfida'?'Sfida':'Partita libera';
@@ -337,38 +410,44 @@ const modeLabel=()=>S.mode==='daily'?`Appello #${dayNum(S.date)}${S.replay?' (ar
 // ---------- schermate ----------
 function untilMidnight(){const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);const s=Math.max(0,Math.floor((m-n)/1000));return[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,'0')).join(':')}
 setInterval(()=>{document.querySelectorAll('.cdv').forEach(e=>e.textContent=untilMidnight())},1000);
-function sideHome(){const st=logStats();
-  return `<div class="lib"><h2>Il tuo registro<span class="c">in questo browser</span></h2>
-   <div class="stats"><div><b>${st.streak}</b><span>giorni di fila</span></div><div><b>${st.played}</b><span>appelli</span></div><div><b>${st.avg}</b><span>media</span></div><div><b>${st.best}</b><span>record</span></div></div>
+function statsHtml(){const st=logStats();return `<div class="stats"><div><b>${st.streak}</b><span>giorni di fila</span></div><div><b>${st.played}</b><span>appelli</span></div><div><b>${st.avg}</b><span>media</span></div><div><b>${st.best}</b><span>record</span></div></div>`}
+function sideHome(){
+  return `<div class="lib"><h2>Il tuo registro<span class="c">in questo browser</span></h2>${statsHtml()}
    <div class="cd">Prossimo appello tra <b class="cdv">${untilMidnight()}</b></div></div>
-   <div class="lib"><h2>Come si calcola la rarità</h2><div class="cd">${CROWD.on?`Ogni risposta vale di più quanto meno giocatori l’hanno data alla stessa domanda. Per ora ci sono <b>${CROWD.players}</b> ${CROWD.players===1?'altro giocatore':'altri giocatori'}: finché sono pochi, contano anche i pesi stimati.`:'Qui non vedo le risposte degli altri giocatori, quindi uso i pesi stimati. Con il gioco aperto su claude.ai e condiviso agli amici, la rarità viene dalle risposte vere.'}</div></div>`}
+   <div class="lib"><h2>Classifica di oggi<button class="linkbtn" id="seeBoard" style="font-size:14px">vedi tutta</button></h2><ol class="board" id="miniBoard" style="margin:0;padding:4px 16px 10px"><li><span></span><span class="sub">${ONLINE?'Carico…':'La classifica non è disponibile qui.'}</span></li></ol></div>`}
+function boardRows(rows,me){return rows.map(r=>{const v=voto(Number(r.score)||0),isMe=me&&me.rank===r.pos&&me.score===r.score&&r.name===NAME;
+  return `<li class="${isMe?'me':''}"><span class="p">${Number(r.pos)||''}</span><span class="nm">${esc(r.name)}${isMe?' <span class="sub">(tu)</span>':''}</span><span class="vt">${v.v}/110${v.lode?' L':''}</span><span class="sc">${Number(r.score)||0}</span></li>`}).join('')}
+async function fillMini(id,day,n){const el=$(id);if(!el||!ONLINE)return;
+  try{const [rows,me]=await Promise.all([rpc('leaderboard',{p_day:day,p_limit:n}),rpc('my_rank',{p_day:day,p_device:DEV})]);if(!$(id))return;
+    $(id).innerHTML=rows.length?boardRows(rows,me):'<li><span></span><span class="sub">Ancora nessuno. Il primo posto è libero.</span></li>'}
+  catch(e){if($(id))$(id).innerHTML='<li><span></span><span class="sub">Classifica non raggiungibile al momento.</span></li>'}}
 function tierLegend(){return `<ul class="tiers">${TIERS.map(t=>`<li class="t${t.w}">${esc(t.n)} · ${t.w}<small>${esc(t.d)}</small></li>`).join('')}<li class="t0">Passata · 0<small>o tempo scaduto</small></li></ul>`}
 function renderHome(){
   const d=today(),n=dayNum(d),done=LOG.days[d];
-  $('stage').innerHTML=`${CH?`<div class="challenge">Sei stato sfidato${CH.target?`: da battere ${CH.target} punti`:''}. <button class="btn coral" id="goCh" style="min-height:40px;padding:6px 14px;margin-left:6px">Accetta la sfida</button></div>`:''}
+  $('stage').innerHTML=`${CH?`<div class="challenge">Sei stato sfidato${CH.target!=null?`: da battere ${CH.target} punti`:''}. <button class="btn coral" id="goCh" style="min-height:40px;padding:6px 14px;margin-left:6px">Accetta la sfida</button></div>`:''}
     <div class="meta"><span>Appello #${n} · ${esc(nice(d))}</span><span class="cat">7 domande · 25 s</span></div>
     <div class="big">Più la risposta è rara, più alto è il voto.</div>
-    <p class="sub" style="margin:0 0 18px;max-width:52ch">Ogni giorno le stesse 7 domande per tutti sulla vita in Bocconi. Le risposte che danno in tanti valgono 18, quelle che non dice nessuno valgono 30 e lode.</p>
-    ${done?`<div class="row"><button class="btn huge" id="seeRes">Rivedi il tuo appello (${done.pts} punti)</button><button class="btn ghost" id="goFree">Partita libera</button></div><p class="sub">Hai già fatto l’appello di oggi. Il prossimo tra <b class="cdv">${untilMidnight()}</b>.</p>`
+    <p class="sub" style="margin:0 0 18px;max-width:52ch">Ogni giorno le stesse 7 domande per tutti sulla vita in Bocconi. Le risposte che danno in tanti valgono 18, quelle che non dice nessuno valgono 30 e lode. Poi finisci nella classifica del giorno.</p>
+    ${done?`<div class="row"><button class="btn huge" id="seeRes">Rivedi il tuo appello (${done.pts} punti)</button><button class="btn ghost" id="goFree">Partita libera</button></div><p class="sub">Hai già fatto l’appello di oggi${done.rank?`: sei <b>${done.rank}°</b> su ${done.of}`:''}. Il prossimo tra <b class="cdv">${untilMidnight()}</b>.</p>`
       :`<div class="row"><button class="btn huge coral" id="begin">Inizia l’appello ▼</button><button class="btn ghost" id="goFree">Partita libera</button></div>`}
     <details class="how"><summary>Come si gioca</summary>
       <p>Hai 25 secondi per domanda. Scrivi una risposta e premi Invio. Le risposte sbagliate vengono rifiutate senza penalità, ma il tempo scorre. Se sbagli a scrivere ti propongo cosa intendevi. “Passa” vale zero.</p>
       <p>Le regole tra parentesi decidono cosa vale: “(niente finanza)” vuol dire niente finanza.</p>
       ${tierLegend()}
-      <p class="sub">A fine appello i punti (massimo 700) diventano un voto di laurea su 110. Da 660 punti in su c’è la lode.</p>
+      <p class="sub">I punti (massimo 700) diventano un voto di laurea su 110; da 660 c’è la lode. In classifica conta solo il primo appello del giorno.</p>
     </details>`;
-  $('side').innerHTML=sideHome();
-  $('begin')&&($('begin').onclick=()=>newGame('daily'));
-  $('seeRes')&&($('seeRes').onclick=()=>{S={mode:'daily',date:d,ps:done.ps,res:done.res,i:7,phase:'end'};show('game');render()});
-  $('goFree').onclick=()=>{setTab('free');newGame('free')};
-  $('goCh')&&($('goCh').onclick=()=>newGame('sfida',{seed:CH.seed,target:CH.target}))}
+  $('side').innerHTML=sideHome();fillMini('miniBoard',d,5);$('seeBoard').onclick=()=>setTab('board');
+  $('begin')&&($('begin').onclick=()=>needName(()=>newGame('daily')));
+  $('seeRes')&&($('seeRes').onclick=()=>{S={mode:'daily',date:d,ps:done.ps,res:done.res,i:7,phase:'end',net:done.rank?{state:'ok',rank:done.rank,total:done.of}:{state:'past'}};show('game');render()});
+  $('goFree').onclick=()=>needName(()=>{setTab('free',true);newGame('free')});
+  $('goCh')&&($('goCh').onclick=()=>needName(()=>newGame('sfida',{seed:CH.seed,target:CH.target})))}
 function render(){
   if(VIEW==='home')return renderHome();
   const st=$('stage');if(!S)return renderHome();
   const p=S.ps[Math.min(S.i,S.ps.length-1)],cat=catOf(p.c);
   if(S.phase==='end')renderEnd();
   else if(S.phase==='reveal'){const r=S.res[S.i],t=tier(r.w);
-    const crowd=r.id?(CROWD.on&&r.N>=3?`L’ha detta ${r.c===0?'nessun altro':r.c===1?'un altro giocatore':r.c+' giocatori'} su ${r.N}`:'Pochi dati su questa domanda: conta il peso stimato'):'';
+    const crowd=r.id?(r.on&&r.N>=3?`L’hanno detta ${r.c===0?'0':r.c} giocatori su ${r.N}`:'Ancora pochi dati su questa domanda: conta il peso di partenza'):'';
     st.innerHTML=`<div class="meta"><span>${esc(modeLabel())} · domanda ${S.i+1} di 7</span><span class="cat">${esc(cat.name)}</span></div><div class="q">${esc(p.q)}</div><div class="rule">${p.r?'('+esc(p.r)+')':''}</div>
       <div class="reveal"><div class="stamp c${r.w}">${r.w?esc(t.g):'0'}</div><div class="what">${esc(r.n)}</div>${r.typed?`<div class="sub">Hai scritto «${esc(r.typed)}»</div>`:''}<div class="sub">${r.w?esc(t.n)+' · +'+r.w+' punti':'Nessun punto'}</div>${crowd?`<div class="sub">${esc(crowd)}</div>`:''}<div class="row"><button class="btn ghost" id="nx">Avanti</button></div></div>`;
     $('nx').onclick=()=>{S.phase='x';next()}}
@@ -376,7 +455,7 @@ function render(){
     st.innerHTML=`<div class="meta"><span>${esc(modeLabel())} · domanda ${S.i+1} di 7</span><span class="cat">${esc(cat.name)}</span></div>
       <div class="q">${esc(p.q)}</div><div class="rule">${p.r?'('+esc(p.r)+')':''}</div>
       <div class="timer" id="tbar"><i></i></div><div class="secs" id="secs">25 s</div>
-      <form class="ans" id="f" autocomplete="off"><input id="in" aria-label="La tua risposta" placeholder="La risposta più rara che ti viene" enterkeyhint="send"><button class="btn">Invia</button></form>
+      <form class="ans" id="f" autocomplete="off"><input id="in" aria-label="La tua risposta" placeholder="La risposta più rara che ti viene" enterkeyhint="send" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn">Invia</button></form>
       <div class="msg" id="msg"></div><div class="row"><button class="btn ghost" id="pass">Passa</button></div>`;
     const inp=$('in');setTimeout(()=>inp.focus({preventScroll:true}),30);let lastTxt='';
     $('f').onsubmit=e=>{e.preventDefault();const used=S.res.map(r=>r.id).filter(Boolean),txt=inp.value,m=$('msg');m.className='msg';
@@ -394,45 +473,74 @@ function renderLib(){
     return `<li class="${now?'now':''}"><span class="n">${i+1}</span><span><span class="a">${r?esc(r.n):now?'In corso…':'—'}</span><br><span class="c">${esc(catOf(p.c)?catOf(p.c).name:'')}</span></span>${r?`<span class="pill t${r.w}">${r.w?esc(tier(r.w).g)+' · '+r.w:'0'}</span>`:'<span></span>'}</li>`}).join('')}</ol>
     <div class="tot"><span>Punti</span><b>${total()}</b></div></div>`}
 function shareText(){const pt=total(),v=voto(pt),title=S.mode==='daily'?`Bocconillion #${dayNum(S.date)}`:S.mode==='sfida'?'Bocconillion · sfida':'Bocconillion · libera';
-  return `${title} · ${v.v}/110${v.lode?' e lode':''}\n${S.res.map(r=>tier(r.w).e).join('')}\n${pt} punti`}
-function base(){return location.hostname.endsWith('github.io')?location.origin+location.pathname:ART_URL}
+  const r=S.net&&S.net.rank?` · ${S.net.rank}° su ${S.net.total}`:'';
+  return `${title} · ${v.v}/110${v.lode?' e lode':''}${r}\n${S.res.map(r=>tier(r.w).e).join('')}\n${pt} punti · ${base()}`}
+function base(){return CFG.siteUrl||(location.origin+location.pathname)}
 async function copy(txt,el){try{await navigator.clipboard.writeText(txt);el.textContent='Copiato.'}catch(e){el.textContent=txt}}
+function netLine(){const n=S.net||{};
+  if(S.mode!=='daily'||S.replay)return n.state==='sending'?'Salvo le risposte…':'';
+  if(n.state==='sending')return 'Ti metto in classifica…';
+  if(n.state==='ok'||n.state==='already'||n.rank)return n.rank?`Sei <b>${n.rank}°</b> su ${n.total} nella classifica di oggi${n.state==='already'?' (conta il tuo primo appello)':''}.`:'';
+  if(n.state==='badname')return 'Il tuo nome non è stato accettato: scegline un altro per entrare in classifica. <button class="linkbtn" id="fixName">Cambia nome</button>';
+  if(n.state==='error')return 'Non riesco a raggiungere la classifica adesso. Il punteggio resta salvato qui.';
+  if(n.state==='off')return 'Classifica non disponibile in questa versione.';return ''}
 function renderEnd(){
   const pt=total(),v=voto(pt),st=$('stage');
-  const others=S.mode==='daily'?(CROWD.scores[S.date]||[]):[];const better=others.length?Math.round(100*others.filter(x=>x<pt).length/others.length):null;
   const rows=S.ps.map((q,i)=>{const r=S.res[i]||{n:'—',w:0},key=pk(q),c=catOf(q.c);
     const pool=c?c.answers.filter(a=>fits(q,a)&&a.w!==15).map(a=>({a,t:tierOf(key,a),cc:crowdOf(key,a).c})).sort((x,y)=>y.t-x.t||x.cc-y.cc):[];
     const best=pool[0]||null;
-    const crowd=r.id?(CROWD.on&&r.N>=3?`detta da ${r.c} su ${r.N} altri giocatori`:'peso stimato'):'';
+    const crowd=r.id?(r.on&&r.N>=3?`detta da ${r.c} su ${r.N} giocatori`:'peso di partenza'):'';
     return `<li><span class="qq">${i+1}. ${esc(q.q)}${q.r?' ('+esc(q.r)+')':''}</span><span class="aa">${esc(r.n)}</span><span class="pill t${r.w}">${r.w?esc(tier(r.w).n)+' · '+r.w:'0'}</span>
       <span class="cc">${crowd?esc(crowd)+' · ':''}${best?'La più rara: '+esc(best.a.n):''}</span></li>`}).join('');
   st.innerHTML=`<div class="meta"><span>${esc(modeLabel())}${S.mode==='daily'?' · '+esc(nice(S.date)):''}</span><span class="cat">${pt} su 700</span></div>
     <div class="voto">${v.v}/110${v.lode?'<sup>e lode</sup>':''}</div>
     <div class="squares" aria-label="Riepilogo a quadratini">${S.res.map(r=>tier(r.w).e).join('')}</div>
-    <div>${pt<150?'Respinto. Ci vediamo al prossimo appello.':pt<350?'Laureato, senza infamia e senza lode.':pt<560?'Ottimo: si vede che in Bocconi ci vivi.':'Leggenda del Velodromo.'}
-     ${better!==null?` Meglio del <b>${better}%</b> dei ${others.length} giocatori di questo appello.`:''}${S.target?` La sfida era ${esc(S.target)} punti: ${pt>S.target?'<b>vinta</b>.':pt===S.target?'pareggio.':'persa.'}`:''}</div>
+    <div>${pt<150?'Respinto. Ci vediamo al prossimo appello.':pt<350?'Laureato, senza infamia e senza lode.':pt<560?'Ottimo: si vede che in Bocconi ci vivi.':'Leggenda del Velodromo.'}${S.target!=null?` La sfida era ${esc(S.target)} punti: ${pt>S.target?'<b>vinta</b>.':pt===S.target?'pareggio.':'persa.'}`:''}</div>
+    <div class="msg" id="netMsg" style="font-weight:500">${netLine()}</div>
     <div class="row"><button class="btn coral" id="share">Copia risultato</button><button class="btn" id="chal">Sfida un amico</button><button class="btn ghost" id="again">${S.mode==='daily'?'Partita libera':'Un’altra partita'}</button></div>
     <div class="msg" id="shareMsg"></div>
     <ul class="ans-list">${rows}</ul>`;
+  $('fixName')&&($('fixName').onclick=()=>askName(false,()=>{submit()}));
   $('share').onclick=()=>copy(shareText(),$('shareMsg'));
   $('chal').onclick=()=>{const txt=S.seed?`Ti sfido a Bocconillion: ho fatto ${pt} punti (${v.v}/110). Stesse 7 domande, prova a battermi: ${base()}#${S.seed}-${pt}`
       :`Ho fatto ${pt} punti (${v.v}/110) all’appello #${dayNum(S.date)} di Bocconillion. Riesci a fare meglio? ${base()}`;copy(txt,$('shareMsg'))};
-  $('again').onclick=()=>{setTab('free');newGame('free')};
-  $('side').innerHTML=sideHome()}
+  $('again').onclick=()=>{setTab('free',true);newGame('free')};
+  const day=S.mode==='daily'?S.date:today();
+  $('side').innerHTML=`<div class="lib"><h2>Classifica ${day===today()?'di oggi':'del '+esc(nice(day))}<button class="linkbtn" id="seeBoard" style="font-size:14px">vedi tutta</button></h2><ol class="board" id="miniBoard" style="margin:0;padding:4px 16px 10px"><li><span></span><span class="sub">${ONLINE?'Carico…':'Non disponibile qui.'}</span></li></ol></div>
+    <div class="lib"><h2>Il tuo registro</h2>${statsHtml()}<div class="cd">Prossimo appello tra <b class="cdv">${untilMidnight()}</b></div></div>`;
+  $('seeBoard').onclick=()=>setTab('board');
+  if(!(S.net&&S.net.state==='sending'))fillMini('miniBoard',day,10)}
+let BDAY='t';
+async function renderBoard(){
+  const day=BDAY==='t'?today():(()=>{const d=new Date();d.setDate(d.getDate()-1);return ymd(d)})();
+  $('bd-today').setAttribute('aria-pressed',BDAY==='t');$('bd-yday').setAttribute('aria-pressed',BDAY==='y');
+  $('boardTitle').textContent=`Appello #${dayNum(day)} · ${nice(day)}`;$('boardHead').textContent=BDAY==='t'?'Classifica di oggi':'Classifica di ieri';
+  $('boardSide').innerHTML=`<div class="lib"><h2>La tua posizione</h2><div class="cd" id="myPos">${ONLINE?'Carico…':'Non disponibile qui.'}</div></div><div class="lib"><h2>Il tuo registro</h2>${statsHtml()}<div class="cd">Prossimo appello tra <b class="cdv">${untilMidnight()}</b></div></div>`;
+  if(!ONLINE){$('boardList').innerHTML='<li><span></span><span class="sub">La classifica funziona solo nella versione pubblica del gioco.</span></li>';return}
+  $('boardList').innerHTML='<li><span></span><span class="sub">Carico la classifica…</span></li>';
+  try{const [rows,me]=await Promise.all([rpc('leaderboard',{p_day:day,p_limit:100}),rpc('my_rank',{p_day:day,p_device:DEV})]);
+    $('boardList').innerHTML=rows.length?boardRows(rows,me):'<li><span></span><span class="sub">Ancora nessuno in classifica. Il primo posto è libero.</span></li>';
+    $('boardSub').textContent=`${me.total||0} ${me.total===1?'giocatore':'giocatori'}. Una partita a testa: conta solo il primo appello del giorno.`;
+    $('myPos').innerHTML=me.rank?`Sei <b>${me.rank}°</b> su ${me.total} con ${me.score} punti.`:BDAY==='t'?'Non hai ancora fatto l’appello di oggi. <button class="btn coral" id="bPlay" style="margin-top:10px">Inizia l’appello</button>':'Ieri non hai giocato.';
+    $('bPlay')&&($('bPlay').onclick=()=>{setTab('home');needName(()=>newGame('daily'))})}
+  catch(e){$('boardList').innerHTML='<li><span></span><span class="sub">Classifica non raggiungibile al momento. Riprova tra poco.</span></li>';$('myPos').textContent='—'}}
+$('bd-today').onclick=()=>{BDAY='t';renderBoard()};$('bd-yday').onclick=()=>{BDAY='y';renderBoard()};
 function renderArch(){const t=dayNum(today()),items=[];
-  for(let n=t;n>=1&&n>t-30;n--){const d=dateOf(n),mine=LOG.days[d]?LOG.days[d].pts:(LOG.arch||{})[d],others=(CROWD.scores[d]||[]).length;
-    items.push(`<li><b>#${n}</b><span>${esc(nice(d))}${n===t?' · oggi':''}<br><span class="sub" style="font-size:14px">${mine!=null?'tu: '+mine+' punti':'non giocato'}${others?' · '+others+' giocatori':''}</span></span><button class="btn ${n===t&&!LOG.days[d]?'coral':'ghost'}" data-d="${d}">${n===t&&!LOG.days[d]?'Gioca':'Rigioca'}</button></li>`)}
+  for(let n=t;n>=1&&n>t-30;n--){const d=dateOf(n),mine=LOG.days[d]?LOG.days[d].pts:(LOG.arch||{})[d];
+    items.push(`<li><b>#${n}</b><span>${esc(nice(d))}${n===t?' · oggi':''}<br><span class="sub" style="font-size:14px">${mine!=null?'tu: '+mine+' punti':'non giocato'}</span></span><button class="btn ${n===t&&!LOG.days[d]?'coral':'ghost'}" data-d="${d}">${n===t&&!LOG.days[d]?'Gioca':'Rigioca'}</button></li>`)}
   $('archList').innerHTML=items.join('');
-  $('archList').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const d=b.dataset.d;setTab('home',true);newGame('daily',{date:d,replay:d!==today()||!!LOG.days[d]})});
-  const st=logStats();$('archStats').innerHTML=`<div class="stats"><div><b>${st.streak}</b><span>giorni di fila</span></div><div><b>${st.played}</b><span>appelli</span></div><div><b>${st.avg}</b><span>media</span></div><div><b>${st.best}</b><span>record</span></div></div>`}
+  $('archList').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const d=b.dataset.d;needName(()=>{setTab('home',true);newGame('daily',{date:d,replay:d!==today()||!!LOG.days[d]})})});
+  $('archStats').innerHTML=statsHtml()}
 
 // ---------- navigazione ----------
-function show(v){$('view-game').hidden=!(v==='game'||v==='home');$('view-arch').hidden=v!=='arch';$('view-edit').hidden=v!=='edit';VIEW=v}
-function setTab(t,quiet){['home','free','arch','edit'].forEach(x=>$('tab-'+x).setAttribute('aria-selected',x===t));if(quiet)return;
-  if(S&&S.phase==='play'&&t!=='free'){clearInterval(timer)}
-  if(t==='home'){S=null;show('home');render()}else if(t==='arch'){show('arch');renderArch()}else if(t==='edit'){show('edit');renderEd()}}
+const VIEWS=['game','board','arch','edit'];
+function show(v){$('view-game').hidden=!(v==='game'||v==='home');$('view-board').hidden=v!=='board';$('view-arch').hidden=v!=='arch';$('view-edit').hidden=v!=='edit';VIEW=v;window.scrollTo({top:0})}
+function setTab(t,quiet){['home','free','board','arch','edit'].forEach(x=>$('tab-'+x).setAttribute('aria-selected',x===t));if(quiet)return;
+  if(S&&S.phase==='play'){clearInterval(timer)}
+  if(t==='home'){S=null;show('home');render()}else if(t==='board'){show('board');renderBoard()}else if(t==='arch'){show('arch');renderArch()}else if(t==='edit'){show('edit');renderEd()}}
 $('tab-home').onclick=()=>setTab('home');
-$('tab-free').onclick=()=>{setTab('free',true);newGame('free')};
+$('tab-free').onclick=()=>needName(()=>{setTab('free',true);newGame('free')});
+$('tab-board').onclick=()=>setTab('board');
 $('tab-arch').onclick=()=>setTab('arch');
 $('tab-edit').onclick=()=>setTab('edit');
 
@@ -464,7 +572,8 @@ $('reset').onclick=()=>{if($('reset').dataset.sure){DATA=JSON.parse(JSON.stringi
 // ---------- avvio ----------
 function readHash(){const m=/^#sfida-([a-z0-9]{4,10})(?:-(\d{1,3}))?$/.exec(location.hash||'');CH=m?{seed:'sfida-'+m[1],target:m[2]?+m[2]:null}:null}
 readHash();window.addEventListener('hashchange',()=>{readHash();if(VIEW==='home')render()});
-show('home');render();liveLabel();initDb();
+if(location.hash==='#editor')$('tab-edit').hidden=false;
+show('home');render();liveLabel();if(!NAME)askName(false);
 }
 </script>
 </body>
