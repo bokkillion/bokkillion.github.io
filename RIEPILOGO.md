@@ -2,9 +2,37 @@
 
 Tutto quello che sappiamo finora sul gioco: da dove nasce, come funziona, come sono costruite categorie e rarità, da dove vengono i dati e cosa resta da verificare.
 
-- **Gioco online**: https://claude.ai/artifact/Mx64bruVsHWiQbm8Y8cvqB (privato finché non lo condividi)
-- **Codice**: `index.html` (il gioco) e `data.js` (categorie, domande, risposte, pesi di partenza)
-- **Versione**: MVP v2, 3 dicembre 2026
+- **Gioco pubblico**: https://amendolamikel77-afk.github.io/Bokkilion/
+- **Anteprima su claude.ai**: https://claude.ai/artifact/Mx64bruVsHWiQbm8Y8cvqB (senza classifica)
+- **Codice**: `index.html` (il gioco), `data.js` (categorie, domande, risposte, pesi), `filter.js` (filtro nomi), `config.js` (collegamento al database), `supabase/schema.sql` (database)
+- **Versione**: v3 pubblica, 4 dicembre 2026
+
+## 0. Versione pubblica (QR in biblioteca)
+
+- **Sito pubblico**: https://amendolamikel77-afk.github.io/Bokkilion/ (GitHub Pages dalla cartella principale del ramo `main`). Chiunque lo apre senza account.
+- **Poster**: `poster/Bocconillion-poster-A4.pdf` (A4 da stampare) e `poster/Bocconillion-QR.png` (solo QR). Il QR porta al sito pubblico. Si rigenerano con `tools/make_poster.py`.
+- **Database**: progetto Supabase gratuito `bocconillion` (Irlanda, eu-west-1). Il sito usa solo la chiave pubblica "publishable" in `config.js`; la tabella `plays` è chiusa e si usa solo attraverso 4 funzioni:
+  - `submit_play`: salva una partita. Controlla il nome (formato e filtro parolacce), il giorno (oggi o ieri per l'appello), che il punteggio sia la somma di livelli validi, le risposte, al massimo 40 partite al giorno per dispositivo e una sola partita in classifica al giorno per dispositivo.
+  - `leaderboard`: classifica di un giorno (solo appello del giorno, prime 100 posizioni).
+  - `my_rank`: la tua posizione.
+  - `get_counts`: quante persone diverse hanno dato ogni risposta (per la rarità dal vivo).
+- **Nome**: alla prima apertura si sceglie un soprannome (2-20 caratteri, lettere, numeri, spazi e `. _ ' -`), che si può cambiare dall'intestazione. Il filtro blocca parolacce, insulti, bestemmie, termini razzisti, omofobi o nazisti, anche scritti con numeri o simboli (`P0rc0 D10`, `Ka$$o`) o con lettere ripetute. Lo stesso filtro gira nel browser (`filter.js`) e nel database (`bocc_is_bad`), quindi non si aggira dal sito.
+- **Classifica**: scheda "Classifica" (oggi e ieri), le prime 5 nella home, le prime 10 e la tua posizione a fine appello. Conta solo il primo appello del giorno.
+- **Editor "Categorie e pesi"**: nascosto al pubblico; si apre con `#editor` in fondo all'indirizzo.
+- **Privacy**: si salvano solo soprannome, punteggi, risposte e un codice casuale del browser. Niente email né account. Nota in fondo alla pagina, con la dicitura "gioco non ufficiale, non affiliato all'Università Bocconi".
+- **Il link claude.ai** resta un'anteprima: lì la classifica non funziona, perché la pagina non può collegarsi a Supabase.
+
+### Moderazione
+
+- **Togliere qualcuno dalla classifica**: Supabase → Table Editor → `plays` → metti `hidden` a `true` sulla riga. Oppure nel SQL Editor: `update public.plays set hidden = true where name = 'Nome';`. Le righe nascoste spariscono anche dal calcolo della rarità.
+- **Aggiungere parole vietate**: modifica le liste in `tools/build_db.py`, esegui `python3 tools/build_db.py`, fai push (aggiorna `filter.js`) e rilancia `supabase/schema.sql` nel SQL Editor: non cancella dati.
+
+### Limiti da sapere
+
+- Il punteggio è calcolato nel browser: il database controlla che sia coerente, ma chi scrive uno script può inviarne uno falso. Si rimedia nascondendo la riga.
+- Chi cancella i dati del browser ottiene un nuovo codice e può rifare l'appello con un altro nome.
+- Supabase gratuito mette in pausa il progetto dopo circa una settimana senza nessuna richiesta: con gente che gioca ogni giorno non succede. Se succede, si riattiva dalla dashboard.
+- Prima di appendere il poster in biblioteca conviene chiedere il permesso.
 
 ## 1. Il modello: Krillion
 

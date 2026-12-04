@@ -11,5 +11,10 @@ Un gioco tipo [Krillion](https://krillion.cc/) a tema triennale Bocconi: l'**app
 File:
 - `index.html`: il gioco.
 - `data.js`: categorie, domande, risposte, alias e pesi di partenza.
+- `filter.js`, `config.js`: filtro nomi e collegamento al database.
+- `supabase/schema.sql`: database (classifica, rarità, filtro).
+- `tools/`: generatori del filtro/database e del poster.
+
+**Gioca**: https://amendolamikel77-afk.github.io/Bokkilion/ · poster con QR in `poster/`.
 
 Per giocare in locale apri `index.html` nel browser (con `data.js` nella stessa cartella). Senza database la rarità usa solo i pesi di partenza.
