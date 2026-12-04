@@ -54,7 +54,7 @@ h1 small{display:block;font-family:'Instrument Sans',system-ui,sans-serif;font-s
       <h1>Bokkillion<span class="live" id="live"></span></h1>
     </div>
     <div class="tabs" role="tablist">
-      <button class="tab" role="tab" id="tab-home" aria-selected="true">Appello del giorno</button>
+      <button class="tab" role="tab" id="tab-home" aria-selected="true">Appello<span class="lg"> del giorno</span></button>
       <button class="tab" role="tab" id="tab-board" aria-selected="false">Classifica</button>
       <button class="tab" role="tab" id="tab-arch" aria-selected="false">Archivio</button>
       <button class="tab" role="tab" id="tab-edit" aria-selected="false" hidden>Categorie e pesi</button>
@@ -445,6 +445,7 @@ function renderHome(){
   $('seeRes')&&($('seeRes').onclick=()=>{S={mode:'daily',date:d,ps:done.ps,res:done.res,i:7,phase:'end',
     net:done.rank?{state:'ok',rank:done.rank,total:done.of}:done.sent?{state:done.sent}:NAME?{state:'past'}:{state:'ask'}};show('game');render()})}
 function render(){
+  $('view-game').classList.toggle('solo',VIEW==='home'||!!(S&&S.phase!=='end'));
   if(VIEW==='home')return renderHome();
   const st=$('stage');if(!S)return renderHome();
   const p=S.ps[Math.min(S.i,S.ps.length-1)],cat=catOf(p.c);
@@ -471,11 +472,8 @@ function render(){
       m.className='msg err';m.textContent=j.err||'Non la conosco. Prova un altro nome, o un’altra risposta.';inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake');inp.select()};
     $('pass').onclick=()=>answer(null,'Passata')}
   if(S.phase!=='end')renderLib()}
-function renderLib(){
-  $('side').innerHTML=`<div class="lib"><h2><span>Libretto</span><span class="c">${esc(modeLabel())}</span></h2><ol>${S.ps.map((p,i)=>{const r=S.res[i],now=i===S.i&&S.phase!=='end';
-    return `<li class="${now?'now':''}"><span class="n">${i+1}</span><span><span class="a">${r?esc(r.n):now?'In corso…':'—'}</span><br><span class="c">${esc(catOf(p.c)?catOf(p.c).name:'')}</span></span>${r?`<span class="pill t${r.w}">${r.w?esc(tier(r.w).g)+' · '+r.w:'0'}</span>`:'<span></span>'}</li>`}).join('')}</ol>
-    <div class="tot"><span>Punti</span><b id="libTot">${total()}</b></div></div>`;
-  BK.set(total(),true)}
+// niente libretto durante l'appello: mostrava le categorie delle domande successive. I punti si vedono sull'orologio.
+function renderLib(){$('side').innerHTML='';BK.set(total(),true)}
 function shareText(){const pt=total();
   const r=S.net&&S.net.rank?` · ${S.net.rank}° su ${S.net.total}`:'';
   return `Bokkillion #${dayNum(S.date)} · libri chiusi alle ${BK.at(pt)}${r}\n${S.res.map(r=>tier(r.w).e).join('')}\n${pt} punti · ${base()}`}

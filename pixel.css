@@ -276,3 +276,43 @@ footer b{color:#fff;font-weight:400}
 .home-next{font-size:20px;color:var(--soft);margin-top:22px}
 .home-next b{font-weight:400;color:var(--coral)}
 h1 .live:empty{display:none}
+
+/* ---------- schermi: telefono, tablet, schermi bassi, schermi grandi ---------- */
+.two.solo{grid-template-columns:minmax(0,680px)}
+@media(min-width:1600px){.two.solo{grid-template-columns:minmax(0,760px)}.q{font-size:54px}}
+/* portatili bassi: meno cielo, così la domanda sta sopra la piega */
+@media(max-height:760px) and (min-width:641px){header{min-height:260px}.hd{padding-block:12px 0}.tabs{margin-top:8px}main{padding-block:20px 40px}.card{min-height:0}}
+/* telefono: titolo e orologio sulla stessa riga, schede in una riga sola */
+@media(max-width:640px){
+  header{min-height:0;padding-bottom:64px}
+  .hd{flex-direction:row;align-items:center;flex-wrap:nowrap;gap:10px;padding-block:12px 0}
+  h1{font-size:clamp(22px,7vw,30px);text-shadow:2px 0 0 var(--navy),-2px 0 0 var(--navy),0 2px 0 var(--navy),0 -2px 0 var(--navy),4px 4px 0 var(--coral)}
+  .clock{display:block;margin:0 0 0 auto;min-width:0;padding:4px 10px 3px;text-align:right}
+  .ck-l{font-size:12px;letter-spacing:.14em}
+  .ck-t{font-size:34px}
+  .ck-x{bottom:-28px;font-size:20px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;gap:8px;margin-top:12px;padding:4px 4px 8px}
+  .tab{font-size:17px;padding:2px 10px;min-height:36px}
+  main{margin-top:-6px;padding-block:14px 32px}
+  .card{min-height:0;padding:16px}
+  .card:has(.reveal){min-height:330px}
+  .meta{font-size:16px}
+  .cat{font-size:16px}
+  .q{font-size:30px;margin-top:12px}
+  .rule{font-size:20px;margin-bottom:12px}
+  form.ans input{font-size:24px;min-width:0}
+  .btn{font-size:20px;min-height:44px;padding:4px 14px}
+  .home{padding:6px 0 4px}
+  .home-facts{margin-top:18px;gap:8px}
+  .home-facts span{font-size:17px;padding:5px 10px}
+  .home-tip{font-size:25px;margin:18px 0 22px}
+  .home .btn.go{font-size:28px;min-height:58px;padding:8px 40px}
+  .de-t{font-size:64px}
+  .stamp{font-size:56px}
+  .reveal .what{font-size:26px;margin-top:14px}
+}
+@media(max-width:360px){h1{font-size:20px}.ck-t{font-size:28px}.q{font-size:27px}}
+@media(max-width:640px){.tab .lg{display:none}.tabs{overflow:visible}}
+/* il timbro del voto copre la domanda: la scheda deve essere alta abbastanza per contenerlo */
+.two.solo .card:has(.reveal){min-height:440px}
+@media(max-width:640px){.two.solo .card:has(.reveal){min-height:420px}.reveal{padding-top:34px}}

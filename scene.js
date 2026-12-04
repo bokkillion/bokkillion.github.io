@@ -88,7 +88,7 @@ const scene=D.createElement('div');scene.className='scene';scene.setAttribute('a
 scene.innerHTML=`<svg viewBox="0 0 480 112" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges">${build()}</svg>`;
 header.prepend(scene);
 const clock=D.createElement('div');clock.className='clock';clock.setAttribute('role','status');
-clock.innerHTML='<div class="ck-l">Ore di studio</div><div class="ck-t"><span id="ckT">07:00</span><span class="ck-d" id="ckD"></span></div><div class="ck-s" id="ckS"></div><div class="ck-x" id="ckX"></div>';
+clock.innerHTML='<div class="ck-l">Ora</div><div class="ck-t"><span id="ckT">07:00</span><span class="ck-d" id="ckD"></span></div><div class="ck-x" id="ckX"></div>';
 D.querySelector('.hd').append(clock);
 
 const svg=scene.querySelector('svg'),winsEl=[...svg.querySelectorAll('.win')],sun=$('sun'),moon=$('moon'),tram=$('tram');
@@ -111,7 +111,7 @@ function paint(m){
   // finestre: le case si spengono dopo l'una, il campus resta acceso
   const late=clamp((m-1500)/120,0,1);
   for(const w of winsEl){const t=+w.dataset.t,b=w.dataset.k==='b';const on=b?n>t*.6:(n>t&&t<1-late*.75);w.classList.toggle('on',on)}
-  $('ckT').textContent=hhmm(m);$('ckD').textContent=m>=1440?'+1':'';$('ckS').textContent=mood(m);
+  $('ckT').textContent=hhmm(m);$('ckD').textContent=m>=1440?'+1':'';
 }
 
 // --- animazione verso l'ora nuova ---
