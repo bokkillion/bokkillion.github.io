@@ -1075,7 +1075,7 @@ prompts:[
  {c:'exchange',q:'Dimmi un’università dove andare in exchange',r:'negli Stati Uniti',tag:'usa'},
  {c:'exchange',q:'Dimmi un’università dove andare in exchange',r:'in Asia o Oceania',tag:['asia','oce']},
  {c:'famosi',q:'Dimmi un bocconiano famoso',r:'studenti, docenti o rettori'},
- {c:'famosi',q:'Dimmi un bocconiano famoso',r:'niente economisti né politici',nt:['eco','pol']},
+ {c:'famosi',q:'Dimmi un bocconiano famoso'},
  {c:'sport',q:'Dimmi uno sport che si fa in Bocconi'},
  {c:'sport',q:'Dimmi uno sport che si fa al Bocconi Sport Center',tag:'bsc'},
  {c:'eventi',q:'Dimmi un evento dell’anno in Bocconi'},
