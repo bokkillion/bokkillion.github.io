@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&family=Caveat:wght@700&display=swap");
 /* il "4" del Silkscreen grassetto sembra una bandierina: lo prendiamo dal Silkscreen normale */
 @font-face{font-family:Four4;src:url(https://fonts.gstatic.com/s/silkscreen/v6/m8JXjfVPf62XiF7kO-i9YLNla0GA1dM.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0034}
 /* Bokkillion · pixel art e caratteri retrò
@@ -401,3 +401,7 @@ h1 .live:empty{display:none}
 .dv-room .ibook.t10{fill:#dfe4ea}.dv-room .ibook.t15{fill:#ff8a1f}.dv-room .ibook.t30{fill:#3d7be0}.dv-room .ibook.t60{fill:#e5383b}.dv-room .ibook.t85{fill:#8a4dd6}.dv-room .ibook.t100{fill:#f5b800}
 .ck-s{display:none}
 @media(max-width:640px){.snd{top:3px;left:auto;right:4px;font-size:12px;padding:1px 4px;border-width:1px}.clock{position:relative;padding-top:14px}}
+
+/* firma dei creatori, in alto a destra come la firma su un quadro */
+.sig{position:absolute;top:2px;right:max(1.2vw,10px);z-index:3;font-family:Caveat,"Segoe Script","Bradley Hand",cursive;font-weight:700;font-size:22px;line-height:1;letter-spacing:.03em;color:rgb(255 255 255/.88);text-shadow:1px 1px 0 rgb(14 20 48/.7);transform:rotate(-6deg);transform-origin:right top;pointer-events:none;user-select:none}
+@media(max-width:640px){.sig{font-size:17px;top:1px;right:8px}.hd{padding-top:20px}}
