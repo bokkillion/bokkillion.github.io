@@ -38,6 +38,7 @@ create or replace function public.bocc_today() returns date language sql stable 
 $$;
 
 -- 3. Salva una partita. Controlla nome, giorno, punteggio e risposte; una sola partita al giorno in classifica per dispositivo.
+--    Il nome è facoltativo: con nome vuoto la partita conta per la rarità ma non entra in classifica.
 create or replace function public.submit_play(p_device uuid, p_name text, p_day date, p_mode text, p_score int, p_tiers int[], p_answers jsonb)
 returns jsonb language plpgsql security definer set search_path = public as $$
 declare
@@ -46,10 +47,12 @@ declare
   v_id bigint;
   v_rank int; v_total int;
 begin
-  if char_length(v_name) < 2 or char_length(v_name) > 20 or v_name !~ '^[[:alpha:][:digit:] ._''-]+$' then
-    return jsonb_build_object('ok',false,'error','name_format');
+  if v_name <> '' then
+    if char_length(v_name) < 2 or char_length(v_name) > 20 or v_name !~ '^[[:alpha:][:digit:] ._''-]+$' then
+      return jsonb_build_object('ok',false,'error','name_format');
+    end if;
+    if bocc_is_bad(v_name) then return jsonb_build_object('ok',false,'error','bad_name'); end if;
   end if;
-  if bocc_is_bad(v_name) then return jsonb_build_object('ok',false,'error','bad_name'); end if;
   if p_mode not in ('daily','free','sfida','arch') then return jsonb_build_object('ok',false,'error','mode'); end if;
   if p_day is null or p_day > v_today or (p_mode = 'daily' and p_day < v_today - 1) or p_day < date '2026-12-01' then
     return jsonb_build_object('ok',false,'error','day');
@@ -72,9 +75,9 @@ begin
   values (p_day, p_device, v_name, p_mode, p_score, p_answers)
   on conflict do nothing returning id into v_id;
   if v_id is null then return jsonb_build_object('ok',false,'error','already'); end if;
-  if p_mode = 'daily' then
+  if p_mode = 'daily' and v_name <> '' then
     select count(*) filter (where score > p_score) + 1, count(*) into v_rank, v_total
-      from plays where day = p_day and mode = 'daily' and not hidden;
+      from plays where day = p_day and mode = 'daily' and not hidden and name <> '';
   end if;
   return jsonb_build_object('ok',true,'rank',v_rank,'total',v_total);
 end $$;
@@ -92,11 +95,11 @@ returns table(k text, a text, n int) language sql stable security definer set se
   select k, '' as a, count(distinct device)::int from e group by k;
 $$;
 
--- 5. Classifica di un giorno (solo appello del giorno, una partita per dispositivo).
+-- 5. Classifica di un giorno (solo appello del giorno con un soprannome, una partita per dispositivo).
 create or replace function public.leaderboard(p_day date, p_limit int default 100)
 returns table(pos int, name text, score int) language sql stable security definer set search_path = public as $$
   select (rank() over (order by score desc))::int, name, score
-  from plays where day = p_day and mode = 'daily' and not hidden
+  from plays where day = p_day and mode = 'daily' and not hidden and name <> ''
   order by score desc, created_at asc
   limit least(greatest(coalesce(p_limit,100),1),200);
 $$;
@@ -104,12 +107,12 @@ $$;
 -- 6. La tua posizione in un giorno.
 create or replace function public.my_rank(p_day date, p_device uuid)
 returns jsonb language sql stable security definer set search_path = public as $$
-  select case when me.score is null then jsonb_build_object('total',(select count(*) from plays where day=p_day and mode='daily' and not hidden))
+  select case when me.score is null then jsonb_build_object('total',(select count(*) from plays where day=p_day and mode='daily' and not hidden and name <> ''))
     else jsonb_build_object(
       'score', me.score,
-      'rank', (select count(*) from plays where day=p_day and mode='daily' and not hidden and score > me.score) + 1,
-      'total', (select count(*) from plays where day=p_day and mode='daily' and not hidden)) end
-  from (select (select score from plays where day=p_day and mode='daily' and device=p_device and not hidden limit 1) as score) me;
+      'rank', (select count(*) from plays where day=p_day and mode='daily' and not hidden and name <> '' and score > me.score) + 1,
+      'total', (select count(*) from plays where day=p_day and mode='daily' and not hidden and name <> '')) end
+  from (select (select score from plays where day=p_day and mode='daily' and device=p_device and not hidden and name <> '' limit 1) as score) me;
 $$;
 
 revoke all on function public.submit_play(uuid,text,date,text,int,int[],jsonb) from public;

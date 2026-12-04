@@ -1,15 +1,17 @@
 # Bocconillion
 
-Un gioco tipo [Krillion](https://krillion.cc/) a tema triennale Bocconi: l'**appello quotidiano** con 7 domande, 25 secondi ciascuna. Più la risposta è rara, più alto è il voto.
+Un gioco tipo [Krillion](https://krillion.cc/) a tema triennale Bocconi: l'**appello quotidiano** con 7 domande, 25 secondi ciascuna. Più la risposta è rara, più a lungo resti a studiare.
 
+- **Giornata di studio**: si parte alle 7:00 e ogni punto manda avanti l’orologio, con lo skyline di Milano in pixel che va dall’alba alla notte. 420 punti = sera, 595 = mezzanotte, 700 = alba del giorno dopo.
 - **Livelli**: Banale 10, Furbetto 15, Comune 30, Rara 60, Chicca 85, 30 e lode 100.
-- **Rarità**: calcolata dalle risposte vere dei giocatori (dove c'è il database), mescolata con i pesi di partenza in `data.js`.
-- **Voto finale**: i punti (max 700) diventano un voto di laurea su 110.
-- **Modalità**: appello del giorno, partita libera, archivio degli appelli, sfida un amico.
-- **16 categorie**, circa 750 risposte: vedi [RIEPILOGO.md](RIEPILOGO.md).
+- **Rarità**: calcolata dalle risposte vere dei giocatori (dove c’è il database), mescolata con i pesi di partenza in `data.js`.
+- **Modalità**: appello del giorno e archivio degli appelli. Classifica del giorno ordinata per ora di fine giornata.
+- **Soprannome facoltativo**: si chiede solo a fine appello. Chi non lo mette gioca lo stesso e le sue risposte contano per la rarità, ma non entra in classifica.
+- **18 categorie**, circa 1.000 risposte: le 16 di Mikel più Professori e Muro delle donazioni, con i nomi corti, gli alias e le risposte in più della versione di Giack.
 
 File:
 - `index.html`: il gioco.
+- `pixel.css`, `scene.js`: grafica pixel, skyline e orologio della giornata di studio.
 - `data.js`: categorie, domande, risposte, alias e pesi di partenza.
 - `filter.js`, `config.js`: filtro nomi e collegamento al database.
 - `supabase/schema.sql`: database (classifica, rarità, filtro).
