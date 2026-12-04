@@ -81,7 +81,7 @@ Rimangono dalla v1: libretto laterale, trappole, editor "Categorie e pesi", risp
 | Residenze ed edifici | 20 | 2 |
 | Sigle e gergo | 20 | 1 |
 | Associazioni | 52 | 2 |
-| Aperitivo e serate | 17 | 2 |
+| Aperitivo e serate | 27 | 2 |
 | Modelli e teoremi | 70 | 5 |
 | Aziende per lo stage | 88 | 4 |
 | Lauree magistrali | 20 | 2 |
@@ -89,7 +89,7 @@ Rimangono dalla v1: libretto laterale, trappole, editor "Categorie e pesi", risp
 | Bocconiani famosi | 40 | 2 |
 | Sport | 15 | 2 |
 | Eventi Bocconi | 14 | 1 |
-| **Totale** | **756** | **45** |
+| **Totale** | **766** | **45** |
 
 Categorie 1-9 dalla v1; 10-16 aggiunte nella v2 (modelli e teoremi, aziende per lo stage, lauree magistrali, exchange, bocconiani famosi, sport, eventi).
 
@@ -421,7 +421,7 @@ Domande:
 | Bocconi Students Badminton Community | 100 · 30 e lode | badminton | hobby |
 | Associazione Studentesca Letteraria Bocconi d’Inchiostro | 100 · 30 e lode | bocconi dinchiostro, dinchiostro | arte |
 
-### Aperitivo e serate (17 risposte)
+### Aperitivo e serate (27 risposte)
 
 Domande:
 
@@ -436,19 +436,31 @@ Domande:
 | Magazzini Generali | 30 · Comune | magazzini | club |
 | Gattullo | 30 · Comune | — | ape |
 | Fonderie Milanesi | 30 · Comune | fonderie | ape |
+| TOM | 30 · Comune | tom milano | club |
+| MOM | 30 · Comune | mom milano | club |
+| Circle | 30 · Comune | circle milano, the circle | club |
+| Volt | 30 · Comune | volt milano, volt club | club |
+| Gattopardo | 30 · Comune | gattopardo cafe, il gattopardo | club |
 | Maravea | 60 · Rara | — | ape |
 | Dahlia Lab | 60 · Rara | dahlia | ape |
 | Bagni Misteriosi | 60 · Rara | bagni misteriosi | ape |
 | Taxi Blues | 60 · Rara | taxi blues | ape |
+| Fabrique | 60 · Rara | fabrique milano | club |
+| Desco | 60 · Rara | il desco, desco milano | club |
+| Dazi | 60 · Rara | dazi milano, i dazi | ape, club |
+| Terrazza Duomo | 60 · Rara | terraza duomo, terrazza duomo 21, terrazza del duomo | ape |
 | Vipi | 85 · Chicca | — | ape |
 | VIVA (Porta Lodovica) | 85 · Chicca | viva | ape |
 | La Boutique del panino e della birra | 85 · Chicca | boutique del panino, boutique della birra | ape |
 | Mo.Sto Bistrot | 85 · Chicca | mosto, mo sto | ape |
 | Lacerba | 85 · Chicca | — | ape |
 | The Spirit | 85 · Chicca | spirit | ape |
+| Patuscino | 85 · Chicca | patuscino milano | club |
 | Pravda | 100 · 30 e lode | — | ape |
 
 Trappola: biblioteca, library → «In biblioteca non si fa serata. Ci hai provato.»
+
+TOM, MOM, Circle, Volt, Desco, Terrazza Duomo, Dazi, Gattopardo, Fabrique e Patuscino aggiunti su indicazione dell'utente (4 dicembre); pesi stimati, etichette da confermare.
 
 ### Modelli e teoremi (70 risposte)
 

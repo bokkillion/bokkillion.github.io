@@ -199,7 +199,18 @@ const DEFAULT={cats:[
   A('Mo.Sto Bistrot',['mosto','mo sto'],85,['ape']),
   A('Lacerba',[],85,['ape']),
   A('The Spirit',['spirit'],85,['ape']),
-  A('Pravda',[],100,['ape'])],
+  A('Pravda',[],100,['ape']),
+  // aggiunte su indicazione dell'utente (4 dicembre)
+  A('TOM',['tom milano'],30,['club']),
+  A('MOM',['mom milano'],30,['club']),
+  A('Circle',['circle milano','the circle'],30,['club']),
+  A('Volt',['volt milano','volt club'],30,['club']),
+  A('Gattopardo',['gattopardo cafe','il gattopardo'],30,['club']),
+  A('Fabrique',['fabrique milano'],60,['club']),
+  A('Desco',['il desco','desco milano'],60,['club']),
+  A('Dazi',['dazi milano','i dazi'],60,['ape','club']),
+  A('Terrazza Duomo',['terraza duomo','terrazza duomo 21','terrazza del duomo'],60,['ape']),
+  A('Patuscino',['patuscino milano'],85,['club'])],
   traps:[{a:['biblioteca','library'],m:'In biblioteca non si fa serata. Ci hai provato.'}]}
 ],
 prompts:[
