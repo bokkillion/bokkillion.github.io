@@ -17,6 +17,6 @@ File:
 - `supabase/schema.sql`: database (classifica, rarità, filtro).
 - `tools/`: generatori del filtro/database e del poster.
 
-**Gioca**: https://amendolamikel77-afk.github.io/Bokkilion/ · poster con QR in `poster/`.
+**Gioca**: https://bokkillion.github.io/ · poster con QR in `poster/`.
 
 Per giocare in locale apri `index.html` nel browser (con `data.js` nella stessa cartella). Senza database la rarità usa solo i pesi di partenza.

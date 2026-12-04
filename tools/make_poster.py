@@ -5,7 +5,7 @@ import functools, http.server, pathlib, subprocess, threading
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 POSTER = ROOT / "poster"
-URL = "https://amendolamikel77-afk.github.io/Bokkilion/"
+URL = "https://bokkillion.github.io/"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 qr_png = POSTER / "Bokkillion-QR.png"

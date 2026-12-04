@@ -3,5 +3,5 @@
 window.BOCC_CONFIG = {
   supabaseUrl: 'https://zddekqetiehpzmpvwzrl.supabase.co',
   supabaseKey: 'sb_publishable_ZuAWZQwafvwDOyLWOrstOw_tPZ9TowG',
-  siteUrl: 'https://amendolamikel77-afk.github.io/Bokkilion/'
+  siteUrl: 'https://bokkillion.github.io/'
 };

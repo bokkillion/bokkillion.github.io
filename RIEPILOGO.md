@@ -2,8 +2,8 @@
 
 Il gioco, come funziona, come sono costruite categorie e rarità, da dove vengono i dati e cosa resta da fare.
 
-- **Gioco**: https://amendolamikel77-afk.github.io/Bokkilion/ (GitHub Pages dal ramo `main`, cartella principale)
-- **Repo**: `amendolamikel77-afk/Bokkilion`, un solo ramo: `main`
+- **Gioco**: https://bokkillion.github.io/ (GitHub Pages dal ramo `main`, cartella principale)
+- **Repo**: `bokkillion/bokkillion.github.io` (organizzazione GitHub `bokkillion`), un solo ramo: `main`
 - **Versione**: unione della versione di Mikel e di Giack, online dal 4 dicembre 2026 (Appello #1)
 
 ## 0. File
