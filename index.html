@@ -51,7 +51,7 @@ h1 small{display:block;font-family:'Instrument Sans',system-ui,sans-serif;font-s
 <header>
   <div class="wrap">
     <div class="hd">
-      <h1>Bokkillion<small>Una giornata sui libri in Bocconi. Più rara è la risposta, più a lungo resti a studiare.</small><span class="live" id="live"></span></h1>
+      <h1>Bokkillion<span class="live" id="live"></span></h1>
     </div>
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" id="tab-home" aria-selected="true">Appello del giorno</button>
@@ -241,8 +241,7 @@ textarea.field{min-height:120px;font:13px/1.4 ui-monospace,monospace}
   </section>
 </main>
 <footer class="wrap">
-  <p><b>Gioco non ufficiale</b>, fatto da studenti per gli studenti. Non è affiliato né approvato dall’Università Bocconi.</p>
-  <p>Salviamo i punteggi e le risposte date, legati a un codice casuale di questo browser, più il soprannome se scegli di metterlo. Niente email, niente account. Il soprannome è facoltativo e compare nella classifica pubblica: i nomi offensivi vengono bloccati e possono essere tolti.</p>
+  <p><b>Gioco non ufficiale</b>, non affiliato all’Università Bocconi. Salviamo solo punteggi, risposte e il soprannome se lo metti.</p>
 </footer>
 <div class="dlg" id="nameDlg" hidden role="dialog" aria-modal="true" aria-labelledby="nameTitle">
   <form class="card" id="nameForm" autocomplete="off">
@@ -262,7 +261,7 @@ textarea.field{min-height:120px;font:13px/1.4 ui-monospace,monospace}
 <script>
 {
 // ---------- base ----------
-const START='2026-12-03', ART_URL='https://claude.ai/artifact/Mx64bruVsHWiQbm8Y8cvqB', DUR=25000;
+const START='2026-12-04', ART_URL='https://claude.ai/artifact/Mx64bruVsHWiQbm8Y8cvqB', DUR=25000;
 const TIERS=[{w:10,n:'Banale',g:'18',e:'⬜',d:'la dicono quasi tutti'},{w:15,n:'Furbetto',g:'21',e:'🟧',d:'giusta, ma paracula'},{w:30,n:'Comune',g:'24',e:'🟦',d:'la dice tanta gente'},{w:60,n:'Rara',g:'27',e:'🟥',d:'la dicono in pochi'},{w:85,n:'Chicca',g:'30',e:'🟪',d:'quasi nessuno'},{w:100,n:'30 e lode',g:'30L',e:'🟨',d:'una su mille'}];
 const tier=w=>TIERS.find(t=>t.w===w)||{w:0,n:'Zero',g:'—',e:'⬛'};
 const A=(n,a,w,t)=>({n,a:a||[],w,t:t||[]});
@@ -352,8 +351,8 @@ const uuid=()=>(crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-x
 let DEV=store.get('bocc.device',null);if(!DEV){DEV=uuid();store.set('bocc.device',DEV)}
 let NAME=store.get('bocc.name','');if(NAME&&F.nameProblem(NAME))NAME='';
 function liveLabel(){const el=$('live');
-  el.innerHTML=NAME?`In classifica come <b></b> · <button class="linkbtn" id="chName">cambia</button>`:`<button class="linkbtn" id="chName">Scegli un soprannome</button>`;
-  if(NAME)el.querySelector('b').textContent=NAME;$('chName').onclick=()=>askName()}
+  el.innerHTML=NAME?`<b></b> · <button class="linkbtn" id="chName">cambia</button>`:'';
+  if(NAME){el.querySelector('b').textContent=NAME;$('chName').onclick=()=>askName()}}
 function askName(){$('nameDlg').hidden=false;$('nameIn').value=NAME||'';$('nameErr').textContent='';$('nameClear').hidden=!NAME;setTimeout(()=>$('nameIn').focus(),30)}
 const setName=v=>{NAME=v;store.set('bocc.name',NAME);liveLabel()};
 $('nameForm').onsubmit=e=>{e.preventDefault();const v=$('nameIn').value.trim().replace(/\s+/g,' '),err=F.nameProblem(v);
@@ -420,34 +419,29 @@ function sideHome(){
   return `<div class="lib"><h2>Il tuo registro<span class="c">in questo browser</span></h2>${statsHtml()}
    <div class="cd">Prossimo appello tra <b class="cdv">${untilMidnight()}</b></div></div>
    <div class="lib"><h2>Classifica di oggi<button class="linkbtn" id="seeBoard">vedi tutta</button></h2><ol class="board" id="miniBoard"><li><span></span><span class="sub">${ONLINE?'Carico…':'La classifica non è disponibile qui.'}</span></li></ol></div>`}
+const HIDE=new Set(['giacomovilla']);
+function cleanRows(rows){const ok=(rows||[]).filter(r=>!HIDE.has(K(r.name)));ok.forEach(r=>{r.pos=ok.filter(x=>Number(x.score)>Number(r.score)).length+1});ok.gone=(rows||[]).length-ok.length;return ok}
 function boardRows(rows,me){return rows.map(r=>{const sc=Number(r.score)||0,isMe=me&&me.rank===r.pos&&me.score===r.score&&r.name===NAME;
   return `<li class="${isMe?'me':''}"><span class="p">${Number(r.pos)||''}</span><span class="nm">${esc(r.name)}${isMe?' <span class="sub">(tu)</span>':''}</span><span class="vt">${esc(BK.at(sc))}</span><span class="sc">${sc}</span></li>`}).join('')}
 async function fillMini(id,day,n){const el=$(id);if(!el||!ONLINE)return;
   try{const [rows,me]=await Promise.all([rpc('leaderboard',{p_day:day,p_limit:n}),rpc('my_rank',{p_day:day,p_device:DEV})]);if(!$(id))return;
-    $(id).innerHTML=rows.length?boardRows(rows,me):'<li><span></span><span class="sub">Ancora nessuno. Il primo posto è libero.</span></li>'}
+    const ok=cleanRows(rows);$(id).innerHTML=ok.length?boardRows(ok,me):'<li><span></span><span class="sub">Ancora nessuno. Il primo posto è libero.</span></li>'}
   catch(e){if($(id))$(id).innerHTML='<li><span></span><span class="sub">Classifica non raggiungibile al momento.</span></li>'}}
 function tierLegend(){return `<ul class="tiers">${TIERS.map(t=>`<li class="t${t.w}">${esc(t.n)} · ${t.w}<small>${esc(t.d)}</small></li>`).join('')}<li class="t0">Passata · 0<small>o tempo scaduto</small></li></ul>`}
 function renderHome(){
   const d=today(),n=dayNum(d),done=LOG.days[d];
   BK.set(done?done.pts:0,false);
-  $('stage').innerHTML=`<div class="intro"><div class="meta"><span>Appello #${n} · ${esc(nice(d))}</span><span class="cat">7 domande · 25 s</span></div>
-    ${done?`<div class="intro-t">Libri chiusi alle ${esc(BK.at(done.pts))}.</div>
-      <p class="sub">${esc(BK.verdict(BK.toMin(done.pts)))} ${done.rank?`Sei <b>${done.rank}°</b> su ${done.of} nella classifica di oggi.`:''}</p>
-      <div class="row"><button class="btn coral" id="seeRes">Rivedi il tuo appello</button><button class="btn ghost" id="goArch">Archivio</button></div>
-      <p class="sub">Il prossimo appello tra <b class="cdv">${untilMidnight()}</b>.</p>`
-    :`<div class="intro-t">Sveglia alle 7:00.<br>Quanto reggi sui libri?</div>
-      <ul class="rules"><li>7 domande, 25 secondi per ognuna.</li><li>Le risposte che danno tutti valgono poco. Quelle che non dice nessuno ti tengono in Bocconi.</li><li>Ogni punto manda avanti l’orologio.</li><li>Tutte rare: fino a sera. Tutte 30 e lode: notte in bianco.</li><li>Un appello al giorno, uguale per tutti.</li></ul>
-      <button class="btn coral go" id="begin">▼ Inizia a studiare ▼</button>`}
-    <details class="how"><summary>Come si gioca</summary>
-      <p>Scrivi una risposta e premi Invio. Le risposte sbagliate vengono rifiutate senza penalità, ma il tempo scorre. Se sbagli a scrivere ti propongo cosa intendevi. “Passa” vale zero.</p>
-      <p>Le regole tra parentesi decidono cosa vale: “(niente finanza)” vuol dire niente finanza.</p>
-      <p>Quanto vale una risposta lo decidono i giocatori: più gente la dà, meno vale. Finché ci sono pochi dati contano i pesi di partenza.</p>
-      ${tierLegend()}
-      <p class="sub">Si parte alle 7:00 e ogni punto manda avanti l’orologio: 420 punti = sera, 595 = mezzanotte, 700 = alba del giorno dopo. In classifica conta solo il primo appello del giorno, e il soprannome è facoltativo.</p>
-    </details></div>`;
-  $('side').innerHTML=sideHome();fillMini('miniBoard',d,5);$('seeBoard').onclick=()=>setTab('board');
+  $('stage').innerHTML=`<div class="home"><div class="home-n">Appello #${n} · ${esc(nice(d))}</div>
+    ${done?`<div class="home-l">Libri chiusi alle</div><div class="de-t">${esc(BK.at(done.pts))}</div>
+      ${done.rank?`<p class="home-tip">${done.rank}° su ${done.of}</p>`:''}
+      <div class="home-go"><button class="btn coral" id="seeRes">Rivedi</button><button class="btn ghost" id="goBoard">Classifica</button></div>
+      <div class="home-next">Prossimo appello tra <b class="cdv">${untilMidnight()}</b></div>`
+    :`<div class="home-facts"><span>7 domande</span><span>25 secondi ognuna</span></div>
+      <p class="home-tip">Scegli la più niche che ti viene in mente.</p>
+      <div class="home-go"><button class="btn coral go" id="begin">Gioca</button></div>`}</div>`;
+  $('side').innerHTML='';
   $('begin')&&($('begin').onclick=()=>newGame());
-  $('goArch')&&($('goArch').onclick=()=>setTab('arch'));
+  $('goBoard')&&($('goBoard').onclick=()=>setTab('board'));
   $('seeRes')&&($('seeRes').onclick=()=>{S={mode:'daily',date:d,ps:done.ps,res:done.res,i:7,phase:'end',
     net:done.rank?{state:'ok',rank:done.rank,total:done.of}:done.sent?{state:done.sent}:NAME?{state:'past'}:{state:'ask'}};show('game');render()})}
 function render(){
@@ -538,9 +532,10 @@ async function renderBoard(){
   if(!ONLINE){$('boardList').innerHTML='<li><span></span><span class="sub">La classifica funziona solo nella versione pubblica del gioco.</span></li>';return}
   $('boardList').innerHTML='<li><span></span><span class="sub">Carico la classifica…</span></li>';
   try{const [rows,me]=await Promise.all([rpc('leaderboard',{p_day:day,p_limit:100}),rpc('my_rank',{p_day:day,p_device:DEV})]);
-    $('boardList').innerHTML=rows.length?boardRows(rows,me):'<li><span></span><span class="sub">Ancora nessuno in classifica. Il primo posto è libero.</span></li>';
-    $('boardSub').textContent=`${me.total||0} ${me.total===1?'giocatore':'giocatori'}. Ordinati per ora di fine giornata: conta solo il primo appello del giorno.`;
-    $('myPos').innerHTML=me.rank?`Sei <b>${me.rank}°</b> su ${me.total}: libri chiusi alle ${esc(BK.at(me.score))}.`:BDAY==='t'?(LOG.days[day]?'Oggi hai giocato senza soprannome: non sei in classifica.':'Non hai ancora fatto l’appello di oggi. <button class="btn coral" id="bPlay" style="margin-top:10px">Inizia a studiare</button>'):'Ieri non sei in classifica.';
+    const ok=cleanRows(rows);if(me.total)me.total-=ok.gone;if(me.rank&&ok.gone)me.rank=ok.filter(x=>Number(x.score)>Number(me.score)).length+1;
+    $('boardList').innerHTML=ok.length?boardRows(ok,me):'<li><span></span><span class="sub">Ancora nessuno in classifica. Il primo posto è libero.</span></li>';
+    $('boardSub').textContent=`${me.total||0} ${me.total===1?'giocatore':'giocatori'}`;
+    $('myPos').innerHTML=me.rank?`Sei <b>${me.rank}°</b> su ${me.total}: libri chiusi alle ${esc(BK.at(me.score))}.`:BDAY==='t'?(LOG.days[day]?'Oggi hai giocato senza soprannome: non sei in classifica.':'Non hai ancora fatto l’appello di oggi. <button class="btn coral" id="bPlay" style="margin-top:10px">Gioca</button>'):'Ieri non sei in classifica.';
     $('bPlay')&&($('bPlay').onclick=()=>{setTab('home',true);newGame()})}
   catch(e){$('boardList').innerHTML='<li><span></span><span class="sub">Classifica non raggiungibile al momento. Riprova tra poco.</span></li>';$('myPos').textContent='—'}}
 $('bd-today').onclick=()=>{BDAY='t';renderBoard()};$('bd-yday').onclick=()=>{BDAY='y';renderBoard()};
@@ -552,7 +547,7 @@ function renderArch(){const t=dayNum(today()),items=[];
   $('archStats').innerHTML=statsHtml()}
 
 // ---------- navigazione ----------
-function show(v){$('view-game').hidden=!(v==='game'||v==='home');$('view-board').hidden=v!=='board';$('view-arch').hidden=v!=='arch';$('view-edit').hidden=v!=='edit';VIEW=v;window.scrollTo({top:0})}
+function show(v){$('view-game').hidden=!(v==='game'||v==='home');$('view-game').classList.toggle('solo',v==='home');$('view-board').hidden=v!=='board';$('view-arch').hidden=v!=='arch';$('view-edit').hidden=v!=='edit';VIEW=v;window.scrollTo({top:0})}
 function setTab(t,quiet){['home','board','arch','edit'].forEach(x=>$('tab-'+x).setAttribute('aria-selected',x===t));if(quiet)return;
   if(S&&S.phase==='play'){clearInterval(timer)}
   if(t==='home'){S=null;show('home');render()}else if(t==='board'){show('board');renderBoard()}else if(t==='arch'){show('arch');renderArch()}else if(t==='edit'){show('edit');renderEd()}}

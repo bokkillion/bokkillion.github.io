@@ -259,3 +259,20 @@ footer b{color:#fff;font-weight:400}
   .board .sc{display:none}
   .stats b{font-size:24px}
 }
+
+/* ---------- pagina iniziale, pulita come Krillion ---------- */
+.two.solo{grid-template-columns:minmax(0,620px);justify-content:center}
+.two.solo .side{display:none}
+.two.solo .card{min-height:0}
+.home{text-align:center;padding:18px 0 10px}
+.home-n{font-size:20px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.home-facts{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:28px 0 6px}
+.home-facts span{font-family:var(--pix);font-weight:700;font-size:clamp(20px,3vw,26px);text-transform:uppercase;background:var(--ink);color:var(--paper);padding:6px 14px}
+.home-tip{font-size:clamp(26px,3.6vw,34px);line-height:1.1;margin:24px 0 30px}
+.home-go{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.home .btn.go{font-size:34px;padding:10px 48px;min-height:68px}
+.home-l{font-size:20px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-top:24px}
+.home .de-t{margin:8px 0 14px}
+.home-next{font-size:20px;color:var(--soft);margin-top:22px}
+.home-next b{font-weight:400;color:var(--coral)}
+h1 .live:empty{display:none}
