@@ -385,7 +385,10 @@ function startQ(){S.deadline=Date.now()+DUR;S.phase='play';pending=null;render()
 function tick(){clearInterval(timer);timer=setInterval(()=>{if(!S||S.phase!=='play')return clearInterval(timer);const left=S.deadline-Date.now(),bar=$('tbar');if(bar){bar.firstChild.style.width=Math.max(0,left/DUR*100)+'%';bar.classList.toggle('low',left<6000);$('secs').textContent=Math.max(0,Math.ceil(left/1000))+' s'}if(left<=0){clearInterval(timer);answer(null,'Tempo scaduto')}},100)}
 function answer(a,why,typed){clearInterval(timer);const p=S.ps[S.i],key=pk(p);
   S.res.push(a?{id:a.id,n:a.n,w:tierOf(key,a),...crowdOf(key,a),on:CROWD.on,typed:typed&&K(typed)!==K(a.n)?typed.trim().slice(0,60):null}:{n:why||'Passata',w:0});
-  S.phase='reveal';const id=++revId;render();setTimeout(()=>{if(S&&S.phase==='reveal'&&id===revId)next()},2600)}
+  S.phase='reveal';const id=++revId;render();
+  const r=S.res[S.i],t=tier(r.w);
+  BK.dive&&BK.dive({prev:total()-r.w,pts:total(),w:r.w,stamp:r.w?t.g:'0',tier:r.w?t.n+' · +'+r.w+' punti':'Nessun punto',what:r.n,shelf:S.res.map(x=>x.w)});
+  setTimeout(()=>{if(S&&S.phase==='reveal'&&id===revId)next()},4900)}
 function next(){S.i++;if(S.i>=S.ps.length)finish();else startQ()}
 const total=()=>S.res.reduce((s,r)=>s+r.w,0);
 const counts=()=>!S.replay;
@@ -473,7 +476,7 @@ function render(){
     $('pass').onclick=()=>answer(null,'Passata')}
   if(S.phase!=='end')renderLib()}
 // niente libretto durante l'appello: mostrava le categorie delle domande successive. I punti si vedono sull'orologio.
-function renderLib(){$('side').innerHTML='';BK.set(total(),true)}
+function renderLib(){$('side').innerHTML='';if(S.phase==='play')BK.set(total(),false)}
 function shareText(){const pt=total();
   const r=S.net&&S.net.rank?` · ${S.net.rank}° su ${S.net.total}`:'';
   return `Bokkillion #${dayNum(S.date)} · libri chiusi alle ${BK.at(pt)}${r}\n${S.res.map(r=>tier(r.w).e).join('')}\n${pt} punti · ${base()}`}
@@ -502,13 +505,14 @@ function renderEnd(){
     return `<li><span class="qq">${i+1}. ${esc(q.q)}${q.r?' ('+esc(q.r)+')':''}</span><span class="aa">${esc(r.n)}</span><span class="pill t${r.w}">${r.w?esc(tier(r.w).n)+' · '+r.w:'0'}</span>
       <span class="cc">${crowd?esc(crowd)+' · ':''}${best?'La più rara: '+esc(best.a.n):''}</span></li>`}).join('');
   st.innerHTML=`<div class="end"><div class="meta"><span>${esc(modeLabel())} · ${esc(nice(S.date))}</span><span class="cat">${pt} su 700</span></div>
-    <div class="dayend"><div class="de-l">Libri chiusi alle</div><div class="de-t">${esc(BK.hhmm(m))}${m>=1440?'<small>+1</small>':''}</div><div class="de-v">${esc(BK.verdict(m))}</div></div>
+    <div class="dayend" id="dayEnd"></div>
     <div class="squares" aria-label="Riepilogo a quadratini">${S.res.map(r=>tier(r.w).e).join('')}</div>
     ${nameBox()}
     <div class="msg" id="netMsg">${netLine()}</div>
     <div class="row"><button class="btn coral" id="share">Copia risultato</button><button class="btn ghost" id="toArch">Archivio</button></div>
     <div class="msg" id="shareMsg"></div>
     <ul class="ans-list">${rows}</ul></div>`;
+  BK.fillEnd&&BK.fillEnd(pt);
   $('share').onclick=()=>copy(shareText(),$('shareMsg'));
   $('toArch').onclick=()=>setTab('arch');
   if($('join')){setTimeout(()=>$('joinIn').focus({preventScroll:true}),30);

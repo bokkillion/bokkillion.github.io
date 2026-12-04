@@ -1,4 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&display=swap");
+/* il "4" del Silkscreen grassetto sembra una bandierina: lo prendiamo dal Silkscreen normale */
+@font-face{font-family:Four4;src:url(https://fonts.gstatic.com/s/silkscreen/v6/m8JXjfVPf62XiF7kO-i9YLNla0GA1dM.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0034}
 /* Bokkillion · pixel art e caratteri retrò
    Il cielo, i palazzi e la strada li colora scene.js in base all'ora di studio.
    Pannelli color carta da libretto, bordi a gradini, VT323 per tutto ciò che si legge in gioco. */
@@ -7,7 +9,7 @@ html:root{color-scheme:light;
   --bg:#fbf3dc;--paper:#fbf3dc;--paper2:#f2e5c2;--ink:#1a2340;--line:#1a2340;--soft:#5e6584;--chip:#efe0b8;
   --navy:#17306e;--navy2:#17306e;--coral:#ff5a4a;--gold:#f2b01e;
   --t10:#8f97a6;--t30:#3a78e0;--t60:#0f9e8c;--t85:#e0a000;--t100:#ff4b3e;
-  --px:4px;--vt:VT323,ui-monospace,monospace;--pix:Silkscreen,VT323,monospace}
+  --px:4px;--vt:VT323,ui-monospace,monospace;--pix:Four4,Silkscreen,VT323,monospace}
 body{background:var(--ground);color:var(--ink);font-family:var(--vt);font-size:21px;line-height:1.25;transition:background-color .4s}
 /* scanlines leggere */
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,rgb(0 0 0/.05) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
@@ -120,14 +122,91 @@ form.ans input::placeholder{color:#9b9fb3}
 
 /* ---------- fine partita ---------- */
 .end h2{font-size:20px;font-weight:400;text-transform:uppercase;letter-spacing:.06em}
-.voto{font-family:var(--pix);font-weight:700;font-stretch:100%;font-size:clamp(56px,10vw,100px);letter-spacing:0;color:var(--navy);text-shadow:5px 5px 0 var(--gold)}
-.voto sup{font-family:var(--vt);font-size:.32em;font-weight:400}
-.verdict{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0 10px;padding:10px 14px;background:#0e1430;color:#c9d3f5;font-size:22px}
-.verdict .vt{font-size:46px;line-height:1;color:#ffd36b;text-shadow:0 0 10px rgb(255 211 107/.45)}
-.verdict small{font-size:20px;color:var(--coral);margin-left:2px;vertical-align:top}
 .miss{font-size:20px}
 .miss li{border-top:2px dashed rgb(26 35 64/.22)}
 .note{font-size:17px}
+
+/* giornata finita */
+.dayend{margin:10px 0 18px}
+.de-l{font-size:20px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.de-t{font-family:var(--pix);font-weight:700;font-size:clamp(64px,12vw,120px);line-height:1;color:var(--navy);text-shadow:6px 6px 0 var(--gold);margin:6px 0 10px}
+.de-t small{font-family:var(--vt);font-weight:400;font-size:.3em;color:var(--coral);vertical-align:top;margin-left:8px;text-shadow:none}
+.de-v{font-size:26px;margin-bottom:18px}
+.daybar{position:relative;height:22px;margin:0 3px;box-shadow:0 -3px 0 var(--ink),0 3px 0 var(--ink),-3px 0 0 var(--ink),3px 0 0 var(--ink)}
+.daybar i{position:absolute;top:-10px;bottom:-10px;width:6px;margin-left:-3px;background:var(--coral);box-shadow:0 0 0 2px var(--paper);animation:blink 1s steps(2) infinite}
+.dbl{display:flex;justify-content:space-between;font-size:18px;color:var(--soft);margin-top:8px}
+
+/* schermata iniziale */
+.intro-t{font-size:clamp(38px,5vw,56px);line-height:1;margin:26px 0 18px}
+.rules{list-style:none;padding:0;margin:0 0 26px;font-size:22px}
+.rules li{padding:4px 0 4px 26px;position:relative}
+.rules li::before{content:"▸";position:absolute;left:0;color:var(--coral)}
+.btn.go{font-size:28px;padding:10px 26px;min-height:60px;animation:pulse 1.2s steps(2) infinite}
+@keyframes pulse{50%{filter:brightness(1.18)}}
+.cur{display:inline-block;width:.45em;height:.85em;margin-left:3px;background:var(--coral);vertical-align:-.05em;animation:blink .5s steps(2) infinite}
+
+/* suono */
+.snd{position:absolute;top:6px;left:8px;font-family:var(--vt);font-size:16px;line-height:1;padding:3px 6px;background:transparent;color:#8ea0d8;border:2px solid #34437a;border-radius:0}
+.snd[aria-pressed=false]{color:#5b6488;text-decoration:line-through}
+
+/* ---------- dentro il campus ---------- */
+.dive{position:fixed;inset:0;z-index:40;cursor:pointer;background:transparent;overflow:hidden;opacity:1;transition:opacity .45s ease}
+.dive::before{content:"";position:absolute;inset:0;z-index:0;background:#050817;opacity:0;transition:opacity .7s ease}
+.dive.go::before{opacity:1}
+.dive[hidden]{display:none}
+.dive.out{opacity:0}
+.dv-zoom{position:absolute;inset:auto;z-index:1;background:none;overflow:hidden}
+.dv-zoom svg{position:absolute;inset:0;width:100%;height:100%}
+.dv-zoom .win.pick{fill:#fff1b8}
+.dv-room{position:absolute;inset:0;z-index:2;opacity:0;transform:scale(1.18)}
+.dv-room svg{width:100%;height:100%;display:block}
+.dv-room::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 160px rgb(0 0 0/.6);pointer-events:none}
+.dive.inside .dv-room{opacity:1;transform:none;transition:opacity .55s ease,transform 1.2s cubic-bezier(.16,1,.3,1)}
+.dive.quake .dv-room{animation:quake .6s cubic-bezier(.36,.07,.19,.97)}
+@keyframes quake{0%,100%{translate:0 0}20%{translate:-10px 6px}40%{translate:8px -8px}60%{translate:-6px -4px}80%{translate:6px 6px}}
+.dv-card{position:absolute;z-index:3;transition:opacity .5s ease,translate .7s cubic-bezier(.16,1,.3,1);left:50%;bottom:4vh;translate:-50% 0;width:min(92vw,560px);text-align:center;color:#fbf3dc;background:rgb(10 14 36/.88);padding:12px 20px 10px;opacity:0;margin-bottom:-18px;
+  box-shadow:0 -4px 0 #fbf3dc,0 4px 0 #fbf3dc,-4px 0 0 #fbf3dc,4px 0 0 #fbf3dc,10px 12px 0 rgb(0 0 0/.4)}
+.dive.stamped .dv-card{opacity:1;margin-bottom:0;transition:opacity .5s ease,margin .7s cubic-bezier(.16,1,.3,1)}
+.dv-stamp{font-family:var(--pix);font-weight:700;font-size:clamp(56px,9vw,100px);line-height:1;display:inline-block;rotate:-5deg;text-shadow:6px 6px 0 rgb(0 0 0/.55)}
+.dive.stamped .dv-stamp{animation:slam .6s cubic-bezier(.34,1.56,.64,1)}
+@keyframes slam{from{scale:2.4;opacity:0}40%{opacity:1}to{scale:1;opacity:1}}
+.dv-stamp.c0{color:#8f97a6}.dv-stamp.c10{color:#b9c0cc}.dv-stamp.c30{color:#6fa3ff}.dv-stamp.c60{color:#2fd1b8}.dv-stamp.c85{color:#ffc21a}.dv-stamp.c100{color:#ff5a4a}
+.dv-tier{font-size:24px;letter-spacing:.12em;text-transform:uppercase;color:#c9d3f5;margin-top:6px}
+.dv-what{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:4px 0 8px;overflow-wrap:anywhere}
+.dv-time{font-size:clamp(42px,6vw,60px);line-height:1;color:#ffd36b;text-shadow:0 0 12px rgb(255 211 107/.5);font-variant-numeric:tabular-nums}
+.dv-plus{font-size:26px;margin-left:12px;vertical-align:middle;background:var(--gold);color:var(--ink);padding:0 8px;text-shadow:none}
+.dv-skip{font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:#7f8bb8;margin-top:4px;animation:blink 1s steps(2) infinite}
+.dv-fx{position:absolute;z-index:4;left:50%;bottom:24vh;pointer-events:none}
+.dv-fx i{position:absolute;width:10px;height:10px;opacity:0;animation:spark 1.2s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes spark{0%{transform:translate(0,0);opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+/* aula: colori */
+.dv-room .iwall{fill:color-mix(in srgb,#e9d7ae calc(100% - var(--n)*82%),#121732)}
+.dv-room .istripe{fill:rgb(0 0 0/.05)}
+.dv-room .iwain{fill:color-mix(in srgb,#9a6a44 calc(100% - var(--n)*70%),#1a1420)}
+.dv-room .iwood{fill:color-mix(in srgb,#6b4026 calc(100% - var(--n)*65%),#140d10)}
+.dv-room .ifr{fill:color-mix(in srgb,#f6f0e2 calc(100% - var(--n)*70%),#2a2f4c)}.dv-room .ifr2{fill:color-mix(in srgb,#ddd3bd calc(100% - var(--n)*70%),#222640)}
+.dv-room .iskl{fill:var(--bf)}.dv-room .iwl{fill:color-mix(in srgb,var(--bf) 60%,#dfeeff)}.dv-room .iwl.on{fill:#ffd36b}
+.dv-room .star{fill:#fff;opacity:var(--n)}.dv-room .imoon{fill:#f3f0d8;opacity:var(--n)}
+.dv-room .iclk{fill:#1a2340}.dv-room .iface{fill:color-mix(in srgb,#fbf3dc calc(100% - var(--n)*50%),#5a5f78)}.dv-room .ihand{fill:#1a2340}.dv-room .ihand2{fill:#ff4b3e}
+.dv-room .ipaper{fill:color-mix(in srgb,#fffdf4 calc(100% - var(--n)*60%),#3a3f5a)}.dv-room .ired,.dv-room .ix{fill:#e2463a}.dv-room .icell{fill:#d9cfb4}
+.dv-room .ibk{opacity:calc(1 - var(--n)*.55)}
+.dv-room .iplant{fill:color-mix(in srgb,#3f9a4c calc(100% - var(--n)*65%),#0d2318)}.dv-room .ipot{fill:#b5562f}
+.dv-room .idark{fill:#050817;opacity:calc(var(--n)*.25)}
+.dv-room .idesk{fill:color-mix(in srgb,#b07445 calc(100% - var(--n)*45%),#3a2414)}.dv-room .idesk2{fill:color-mix(in srgb,#83502c calc(100% - var(--n)*55%),#22150c)}.dv-room .idesk3{fill:rgb(0 0 0/.25)}
+.dv-room .ibook.t10{fill:#8f97a6}.dv-room .ibook.t30{fill:#3a78e0}.dv-room .ibook.t60{fill:#0f9e8c}.dv-room .ibook.t85{fill:#e0a000}.dv-room .ibook.t100{fill:#ff4b3e}
+.dv-room .ipage{fill:#fffdf4}.dv-room .ispine{fill:rgb(0 0 0/.25)}
+.dv-room .ilap{fill:#2a3048}.dv-room .iscr{fill:#3a78e0}.dv-room .iscrl{fill:#cfe4fa;opacity:.85}
+.dv-room .ilamp{fill:#1a2340}.dv-room .ibulb{fill:#fff3b0}
+.dv-room .icone{fill:#ffe39a;opacity:calc(.06 + var(--n)*.38)}.dv-room .ipool{opacity:calc(.25 + var(--n)*.75)}
+.dv-room .icup{fill:#fffdf4}.dv-room .icof{fill:#5a3418}.dv-room .ism{fill:#fff;opacity:.6}
+.dv-room .steam{animation:steam 1.2s steps(3) infinite}
+@keyframes steam{50%{transform:translateY(-2px);opacity:.3}}
+.dv-room .ivig{fill:none}
+.dive.tall .dv-room{top:5vh}
+.dive.tall .dv-card{bottom:auto;top:calc(5vh + 92vw + 18px)}
+.dive.tall:not(.stamped) .dv-card{margin-top:18px}
+.dive.tall .dv-fx{bottom:auto;top:calc(5vh + 92vw + 60px)}
+.dive.tall .dv-room::after{box-shadow:none}
 
 /* ---------- editor e test ---------- */
 #view-edit>div:first-child{background:var(--paper);padding:22px}
@@ -316,3 +395,9 @@ h1 .live:empty{display:none}
 /* il timbro del voto copre la domanda: la scheda deve essere alta abbastanza per contenerlo */
 .two.solo .card:has(.reveal){min-height:440px}
 @media(max-width:640px){.two.solo .card:has(.reveal){min-height:420px}.reveal{padding-top:34px}}
+
+/* l'aula e il timbro usano i colori dei livelli della versione pubblica (Furbetto compreso) */
+.dv-stamp.c10{color:#dfe4ea}.dv-stamp.c15{color:#ff8a1f}.dv-stamp.c30{color:#6fa3ff}.dv-stamp.c60{color:#ff5a5d}.dv-stamp.c85{color:#b783ff}.dv-stamp.c100{color:#f5b800}
+.dv-room .ibook.t10{fill:#dfe4ea}.dv-room .ibook.t15{fill:#ff8a1f}.dv-room .ibook.t30{fill:#3d7be0}.dv-room .ibook.t60{fill:#e5383b}.dv-room .ibook.t85{fill:#8a4dd6}.dv-room .ibook.t100{fill:#f5b800}
+.ck-s{display:none}
+@media(max-width:640px){.snd{top:3px;left:auto;right:4px;font-size:12px;padding:1px 4px;border-width:1px}.clock{position:relative;padding-top:14px}}
