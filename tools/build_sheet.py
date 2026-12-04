@@ -96,5 +96,5 @@ g[f'B{last+1}']='Total';g[f'B{last+1}'].font=B
 g[f'C{last+1}']=f'=SUM(C23:C{last})';g[f'D{last+1}']=f'=SUM(D23:D{last})'
 wb.defined_names['Categories']=DefinedName('Categories',attr_text=f'Guide!$B$23:$B${last}')
 for col,w in zip('BCDEF',[30,20,16,30,40]): g.column_dimensions[col].width=w
-wb.save('Bocconillion answers and weights.xlsx')
+wb.save('Bokkillion answers and weights.xlsx')
 print(n-2,'answers',m-2,'questions')

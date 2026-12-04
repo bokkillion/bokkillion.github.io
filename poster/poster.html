@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Bokkillion · poster A4</title>
+<!-- Poster A4 da stampare. Il PDF si rifà con: python3 tools/make_poster.py -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&display=block">
+<style>
+@font-face{font-family:Four4;src:url(https://fonts.gstatic.com/s/silkscreen/v6/m8JXjfVPf62XiF7kO-i9YLNla0GA1dM.woff2) format("woff2");font-weight:100 900;unicode-range:U+0034}
+@page{size:A4;margin:0}
+:root{--ink:#1a2340;--navy:#17306e;--paper:#fbf3dc;--paper2:#f2e5c2;--coral:#ff5a4a;--gold:#f2b01e;--sky1:#2f3f7c;--sky2:#f0a08a;--road:#3d424e;--ground:#545a68;
+  --pix:Four4,Silkscreen,monospace;--vt:VT323,monospace;--px:2.2mm}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:210mm;height:297mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:#ccc;font-family:var(--vt);color:var(--ink)}
+.page{width:210mm;height:297mm;margin:0 auto;position:relative;overflow:hidden;background:var(--paper);display:flex;flex-direction:column}
+@media screen{body{padding:10mm 0}.page{box-shadow:0 6px 30px rgb(0 0 0/.35)}}
+
+/* cielo e skyline */
+.sky{position:relative;height:118mm;background:linear-gradient(var(--sky1) 8%,var(--sky2) 82%);overflow:hidden}
+.sky svg{position:absolute;left:0;bottom:0;width:100%;height:58mm;display:block;shape-rendering:crispEdges}
+.stars i{position:absolute;width:1.1mm;height:1.1mm;background:#fff;opacity:.8}
+.title{position:relative;z-index:2;text-align:center;padding-top:30mm}
+h1{font-family:var(--pix);font-weight:700;font-size:19mm;line-height:1;letter-spacing:.02em;text-transform:uppercase;color:#fff;
+  text-shadow:1.2mm 0 0 var(--navy),-1.2mm 0 0 var(--navy),0 1.2mm 0 var(--navy),0 -1.2mm 0 var(--navy),2.4mm 2.4mm 0 var(--coral)}
+.sub{margin-top:6mm;font-size:9.5mm;color:#fff;text-shadow:.6mm .6mm 0 rgb(10 15 40/.7)}
+.clock{position:absolute;z-index:2;right:10mm;top:8mm;background:#0e1430;color:#ffd36b;padding:2mm 4mm 1.5mm;text-align:right;
+  box-shadow:0 calc(-1*var(--px)) 0 0 var(--ink),0 var(--px) 0 0 var(--ink),calc(-1*var(--px)) 0 0 0 var(--ink),var(--px) 0 0 0 var(--ink)}
+.clock small{display:block;font-size:4.2mm;letter-spacing:.2em;color:#8ea0d8}
+.clock b{font-weight:400;font-size:13mm;line-height:.9}
+.road{height:9mm;background:var(--road);position:relative}
+.road::after{content:"";position:absolute;left:0;right:0;top:4mm;height:1mm;background:repeating-linear-gradient(90deg,var(--gold) 0 8mm,transparent 8mm 16mm)}
+
+/* corpo */
+.body{flex:1;display:flex;flex-direction:column;align-items:center;padding-top:8mm}
+.facts{display:flex;gap:5mm;margin-bottom:7mm}
+.facts span{font-family:var(--pix);font-size:6.2mm;text-transform:uppercase;background:var(--paper2);padding:1.5mm 4mm;
+  box-shadow:0 -.8mm 0 0 var(--ink),0 .8mm 0 0 var(--ink),-.8mm 0 0 0 var(--ink),.8mm 0 0 0 var(--ink)}
+.qr{background:#fff;padding:6mm;
+  box-shadow:0 calc(-1*var(--px)) 0 0 var(--ink),0 var(--px) 0 0 var(--ink),calc(-1*var(--px)) 0 0 0 var(--ink),var(--px) 0 0 0 var(--ink),calc(2*var(--px)) calc(2.5*var(--px)) 0 0 rgb(5 8 25/.35)}
+.qr img{display:block;width:70mm;height:70mm;image-rendering:pixelated}
+.cta{margin-top:9mm;font-family:var(--pix);font-weight:700;font-size:9mm;text-transform:uppercase;color:#fff;background:var(--coral);padding:2.5mm 7mm 2mm;
+  box-shadow:0 -1mm 0 0 var(--ink),0 1mm 0 0 var(--ink),-1mm 0 0 0 var(--ink),1mm 0 0 0 var(--ink),2mm 2mm 0 0 var(--ink)}
+.tip{margin-top:6mm;font-size:8.6mm;text-align:center}
+.url{margin-top:2mm;font-size:6.2mm;color:#5e6584}
+.squares{display:flex;gap:2.2mm;margin-top:7mm}
+.squares i{width:6mm;height:6mm;box-shadow:0 0 0 .6mm var(--ink)}
+.foot{font-size:4.6mm;color:#5e6584;text-align:center;padding:4mm 0 7mm}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="sky">
+    <div class="stars" id="stars"></div>
+    <div class="clock"><small>Ora</small><b>07:00</b></div>
+    <div class="title">
+      <h1>Bokkillion</h1>
+      <p class="sub">L’appello quotidiano della Bocconi</p>
+    </div>
+    <svg id="city" viewBox="0 0 210 58" preserveAspectRatio="none" aria-hidden="true"></svg>
+  </div>
+  <div class="road"></div>
+  <div class="body">
+    <div class="facts"><span>7 domande</span><span>25 secondi</span></div>
+    <div class="qr"><img src="Bokkillion-QR.png" alt="QR del gioco"></div>
+    <div class="cta">Inquadra e gioca</div>
+    <p class="tip">Scegli la più niche che ti viene in mente.</p>
+    <p class="url">amendolamikel77-afk.github.io/Bokkilion</p>
+    <div class="squares">
+      <i style="background:#dfe4ea"></i><i style="background:#ff8a1f"></i><i style="background:#3d7be0"></i><i style="background:#0f9e8c"></i><i style="background:#e0a000"></i><i style="background:#ff4b3e"></i>
+    </div>
+  </div>
+  <p class="foot">Gioco non ufficiale, non affiliato all’Università Bocconi.</p>
+</div>
+<script>
+// skyline a pixel: palazzi con finestre, sempre uguale (seme fisso)
+(function(){
+  let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+  const svg=document.getElementById('city'),NS='http://www.w3.org/2000/svg';
+  const add=(x,y,w,h,f)=>{const e=document.createElementNS(NS,'rect');e.setAttribute('x',x);e.setAttribute('y',y);e.setAttribute('width',w);e.setAttribute('height',h);e.setAttribute('fill',f);svg.appendChild(e)};
+  // fila dietro
+  for(let x=0;x<210;){const w=8+Math.floor(r()*14),h=14+Math.floor(r()*22);add(x,58-h,w,h,'#8ea4c8');x+=w}
+  // fila davanti con finestre
+  for(let x=-2;x<212;){const w=12+Math.floor(r()*18),h=10+Math.floor(r()*20),y=58-h,dark=r()<.5;
+    add(x,y,w,h,dark?'#5a6d94':'#6f82aa');add(x,y,w,1.2,'#f4f6fa');
+    for(let wy=y+3;wy<56;wy+=4)for(let wx=x+2;wx<x+w-2;wx+=4)add(wx,wy,2,2,r()<.35?'#ffd36b':'#9fc3e6');
+    x+=w+Math.floor(r()*3)}
+  const st=document.getElementById('stars');
+  for(let i=0;i<26;i++){const e=document.createElement('i');e.style.left=(r()*100)+'%';e.style.top=(r()*40)+'%';st.appendChild(e)}
+})();
+</script>
+</body>
+</html>

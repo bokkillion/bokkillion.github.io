@@ -1,142 +1,134 @@
-# Bocconillion: riepilogo del progetto
+# Bokkillion: riepilogo del progetto
 
-Tutto quello che sappiamo finora sul gioco: da dove nasce, come funziona, come sono costruite categorie e rarità, da dove vengono i dati e cosa resta da verificare.
+Il gioco, come funziona, come sono costruite categorie e rarità, da dove vengono i dati e cosa resta da fare.
 
-- **Gioco pubblico**: https://amendolamikel77-afk.github.io/Bokkilion/
-- **Anteprima su claude.ai**: https://claude.ai/artifact/Mx64bruVsHWiQbm8Y8cvqB (senza classifica)
-- **Codice**: `index.html` (il gioco), `data.js` (categorie, domande, risposte, pesi), `filter.js` (filtro nomi), `config.js` (collegamento al database), `supabase/schema.sql` (database)
-- **Versione**: v3 pubblica, 4 dicembre 2026
+- **Gioco**: https://amendolamikel77-afk.github.io/Bokkilion/ (GitHub Pages dal ramo `main`, cartella principale)
+- **Repo**: `amendolamikel77-afk/Bokkilion`, un solo ramo: `main`
+- **Versione**: unione della versione di Mikel e di Giack, online dal 4 dicembre 2026 (Appello #1)
 
-## 0. Versione pubblica (QR in biblioteca)
+## 0. File
 
-- **Sito pubblico**: https://amendolamikel77-afk.github.io/Bokkilion/ (GitHub Pages dalla cartella principale del ramo `main`). Chiunque lo apre senza account.
-- **Poster**: `poster/Bocconillion-poster-A4.pdf` (A4 da stampare) e `poster/Bocconillion-QR.png` (solo QR). Il QR porta al sito pubblico. Si rigenerano con `tools/make_poster.py`.
-- **Database**: progetto Supabase gratuito `bocconillion` (Irlanda, eu-west-1). Il sito usa solo la chiave pubblica "publishable" in `config.js`; la tabella `plays` è chiusa e si usa solo attraverso 4 funzioni:
-  - `submit_play`: salva una partita. Controlla il nome (formato e filtro parolacce), il giorno (oggi o ieri per l'appello), che il punteggio sia la somma di livelli validi, le risposte, al massimo 40 partite al giorno per dispositivo e una sola partita in classifica al giorno per dispositivo.
-  - `leaderboard`: classifica di un giorno (solo appello del giorno, prime 100 posizioni).
-  - `my_rank`: la tua posizione.
-  - `get_counts`: quante persone diverse hanno dato ogni risposta (per la rarità dal vivo).
-- **Nome**: alla prima apertura si sceglie un soprannome (2-20 caratteri, lettere, numeri, spazi e `. _ ' -`), che si può cambiare dall'intestazione. Il filtro blocca parolacce, insulti, bestemmie, termini razzisti, omofobi o nazisti, anche scritti con numeri o simboli (`P0rc0 D10`, `Ka$$o`) o con lettere ripetute. Lo stesso filtro gira nel browser (`filter.js`) e nel database (`bocc_is_bad`), quindi non si aggira dal sito.
-- **Classifica**: scheda "Classifica" (oggi e ieri), le prime 5 nella home, le prime 10 e la tua posizione a fine appello. Conta solo il primo appello del giorno.
-- **Editor "Categorie e pesi"**: nascosto al pubblico; si apre con `#editor` in fondo all'indirizzo.
-- **Privacy**: si salvano solo soprannome, punteggi, risposte e un codice casuale del browser. Niente email né account. Nota in fondo alla pagina, con la dicitura "gioco non ufficiale, non affiliato all'Università Bocconi".
-- **Il link claude.ai** resta un'anteprima: lì la classifica non funziona, perché la pagina non può collegarsi a Supabase.
-
-### Moderazione
-
-- **Togliere qualcuno dalla classifica**: Supabase → Table Editor → `plays` → metti `hidden` a `true` sulla riga. Oppure nel SQL Editor: `update public.plays set hidden = true where name = 'Nome';`. Le righe nascoste spariscono anche dal calcolo della rarità.
-- **Aggiungere parole vietate**: modifica le liste in `tools/build_db.py`, esegui `python3 tools/build_db.py`, fai push (aggiorna `filter.js`) e rilancia `supabase/schema.sql` nel SQL Editor: non cancella dati.
-
-### Limiti da sapere
-
-- Il punteggio è calcolato nel browser: il database controlla che sia coerente, ma chi scrive uno script può inviarne uno falso. Si rimedia nascondendo la riga.
-- Chi cancella i dati del browser ottiene un nuovo codice e può rifare l'appello con un altro nome.
-- Supabase gratuito mette in pausa il progetto dopo circa una settimana senza nessuna richiesta: con gente che gioca ogni giorno non succede. Se succede, si riattiva dalla dashboard.
-- Prima di appendere il poster in biblioteca conviene chiedere il permesso.
-
-## 1. Il modello: Krillion
-
-**Krillion** ("The Daily Dive", krillion.cc) è il gioco da cui partiamo:
-
-- 7 domande aperte al giorno, 25 secondi ciascuna, una risposta scritta per domanda; "Pass" vale zero.
-- La rarità dipende da quanti giocatori danno la stessa risposta, quindi i livelli cambiano man mano che si gioca.
-- Sei livelli: Plankton 10, Too clever 15, Schooler 30, Rare 60, Deep cut 85, One in a krillion 100. Ogni punto = 10 m di profondità (700 punti = 7.000 m).
-- Risposte sbagliate rifiutate senza penalità; per gli errori di battitura propone la correzione.
-- A fine partita: quanti altri giocatori hanno dato ogni risposta, il confronto con tutti, il conto alla rovescia al prossimo appello, "Challenge a friend".
-- Condivisione a quadratini colorati (bianco, arancione, blu, rosso, viola, giallo, nero) senza svelare le risposte.
-- Serie di giorni e registro salvati nel browser, modalità Unlimited, archivio dei giorni passati (non allunga la serie), pacchetti a tema, stanze private multigiocatore, pagina con le risposte dei giorni chiusi.
-
-## 2. Come funziona Bocconillion (v2)
-
-Cosa abbiamo preso da Krillion e come l'abbiamo adattato:
-
-| Krillion | Bocconillion |
+| File | Cosa contiene |
 |---|---|
-| The Daily Dive #N | **Appello #N** (il #1 è il 3 dicembre 2026), uguale per tutti, si chiude a mezzanotte (ora italiana) |
-| Begin descent | "Inizia l'appello" |
-| Profondità in metri | **Voto di laurea**: 66 + 44 × punti / 700, max 110, lode da 660 punti |
-| 6 livelli + miss | Banale 10, **Furbetto 15**, Comune 30, Rara 60, Chicca 85, 30 e lode 100, Passata 0 |
-| Rarità dalle risposte dei giocatori | Uguale, mescolata con i pesi di partenza (sotto) |
-| "Quanti l'hanno detta" | Dopo ogni risposta e a fine appello: "detta da X su N altri giocatori" |
-| Confronto con tutti | "Meglio del X% dei giocatori di questo appello" |
-| Countdown | "Prossimo appello tra hh:mm:ss" |
-| Challenge a friend | "Sfida un amico": link con le stesse 7 domande e i punti da battere (`#sfida-codice-punti`) |
-| Share a quadratini | Stessi colori: ⬜ 🟧 🟦 🟥 🟪 🟨 ⬛ |
-| Logbook e streak | Registro nel browser: giorni di fila, appelli giocati, media, record |
-| Archive | Archivio degli ultimi 30 appelli, rigiocabili, non contano per la serie |
-| Unlimited | Partita libera (domande a caso da tutte le categorie) |
+| `index.html` | Il gioco: appello del giorno, Classifica, Archivio, editor nascosto (`#editor`) |
+| `data.js` | Categorie, domande, risposte, alias, etichette e pesi di partenza |
+| `scene.js` | La scena pixel: cielo e skyline che cambiano con l'ora, orologio "Ora", zoom nel campus dopo ogni risposta, suoni |
+| `pixel.css` | Lo stile pixel (caricato per ultimo, sopra lo stile base di `index.html`) |
+| `config.js` | Collegamento a Supabase (indirizzo e chiave pubblica "publishable") |
+| `filter.js` | Filtro dei soprannomi, generato da `tools/build_db.py` |
+| `supabase/schema.sql` | Database: tabella `plays` e 4 funzioni, generato da `tools/build_db.py` |
+| `poster/` | Poster A4 con QR: `poster.html` (sorgente), `Bokkillion-poster-A4.pdf`, `Bokkillion-QR.png` |
+| `tools/` | `build_db.py` (filtro + database), `make_poster.py` (PDF del poster), `build_riepilogo.js` (tabelle di questo file), `build_sheet.py` e `tr.py` (foglio in inglese) |
 
-Rimangono dalla v1: libretto laterale, trappole, editor "Categorie e pesi", risposte non riconosciute.
+## 1. Come si gioca
 
-### La rarità dalle risposte vere
+- **Appello del giorno**: 7 domande, 25 secondi ciascuna, una risposta scritta per domanda; "Passa" vale zero. Il #1 è il 4 dicembre 2026, uguale per tutti, si chiude a mezzanotte (ora italiana).
+- **Pagina iniziale**: solo "Appello #N · data", "7 domande", "25 secondi ognuna", "Scegli la più niche che ti viene in mente." e il bottone Gioca. Se l'hai già fatto: l'ora a cui hai chiuso i libri, Rivedi, Classifica e il conto alla rovescia al prossimo appello.
+- **Il punteggio è un orario**: la giornata di studio parte alle 07:00 e ogni punto ti tiene sui libri più a lungo. 0 punti = 07:00, 70 = 09:00, 210 = 14:00, 420 = 20:00, 560 = mezzanotte, 650 = 04:00, 700 = 07:00 del giorno dopo. A fine appello: "Libri chiusi alle hh:mm".
+- **Dopo ogni risposta**: zoom su una finestra a caso del campus, l'orologio "Ora" avanza dal vivo, timbro con il livello e il voto, suono (si spegne dal bottone in alto). Si passa da soli alla domanda dopo.
+- **Durante il gioco** non c'è il libretto con le categorie (faceva vedere in anticipo le domande dopo).
+- **A fine appello**: le 7 risposte con livello e "detta da X su N giocatori", i quadratini da condividere, la classifica del giorno. Il soprannome si chiede solo qui ed è facoltativo: "Entra" o "No grazie".
+- **Classifica**: oggi e ieri, solo appelli del giorno con un soprannome, una partita per dispositivo.
+- **Archivio**: gli ultimi 30 appelli, rigiocabili; non contano per la classifica né per la serie.
+- **Registro nel browser**: giorni di fila, appelli giocati, media e record (in orario).
+- **Condivisione**: `Bokkillion #N · libri chiusi alle hh:mm`, i quadratini ⬜ 🟧 🟦 🟥 🟪 🟨 ⬛ e il link, senza svelare le risposte.
+- Non ci sono partita libera né "Sfida un amico".
 
-- Ogni giocatore che ha l'accesso in scrittura salva un solo documento `plays/<suo id>` con l'ultima risposta data a ogni domanda e i punti di ogni appello.
-- Per ogni domanda si conta quante persone (escluso te) hanno dato ciascuna risposta.
-- **Mescola con i pesi di partenza**: ogni peso vale come 6 giocatori finti (10 → 35% dei giocatori, 30 → 16%, 60 → 7%, 85 → 3%, 100 → 1%). Quota = (persone che l'hanno detta + 6 × quota del peso) / (persone che hanno risposto + 6).
-- Soglie: da 25% in su Banale, da 11% Comune, da 5% Rara, da 2% Chicca, sotto 30 e lode. I "Furbetti" valgono sempre 15.
-- Con zero giocatori il gioco usa esattamente i pesi di partenza; più gente gioca, più contano i dati veri.
-
-**Chi può contribuire**: sul link claude.ai i dati li legge chiunque possa aprire il gioco, ma li scrive solo chi è Contributor o Editor (per chi è fuori dall'organizzazione: invitato via email come Editor). Chi ha solo la visualizzazione gioca con i pesi di partenza e la rarità calcolata dagli altri, ma le sue risposte non vengono contate. Su GitHub Pages il database non c'è: il gioco funziona solo con i pesi di partenza.
-
-### Riconoscimento delle risposte
-
-- Minuscole, accenti, spazi e punteggiatura non contano (`E1.01` = `e101`).
-- Prefissi ignorati: "aula", "esame di", "corso di", "BSc in", "bar", "pizzeria", "trattoria", "il/la/lo", "in", "al/alla"…
-- Ogni risposta ha una lista di alias (sigle, nomi in inglese, soprannomi).
-- **Autocorrezione**:
-  - Confronto "largo": doppie, h, y/i, k/c, j/i, x/cs non contano (`Javote` = `Javotte`).
-  - Errori di battitura (lettere invertite, mancanti, in più): 1 errore fino a 5 lettere, 2 fino a 11, 3 oltre.
-  - Parole a metà (`econometr`), parole parziali o in ordine diverso (`trattoria amici`, `women finance`). Parole vuote ("di", "Bocconi Students", "university", "aula", "via"…) ignorate.
-  - Un solo candidato chiaro: accettato in automatico, con "Hai scritto «…»" nella schermata del voto.
-  - Più candidati: fino a 3 bottoni "Intendevi…"; Invio di nuovo sceglie il primo.
-  - Codici con numeri (aule) devono essere esatti.
-  - Se la risposta esiste ma la regola tra parentesi la esclude, lo dice.
-
-### Domande e regole
-
-- Ogni domanda può chiedere una o più etichette (es. solo aule "del Velodromo", exchange "in Asia o Oceania"), escluderne (es. "niente economisti né politici") o escludere risposte precise (es. "non IM, Finance o DSBA").
-- L'appello del giorno sceglie 7 categorie diverse su 16, una domanda per categoria, con un seme basato sulla data: è uguale per tutti.
-
-## 3. Le 16 categorie
-
-| Categoria | Risposte | Domande possibili |
-|---|---|---|
-| Corsi triennali | 17 | 3 |
-| Dove mangiare | 18 | 4 |
-| Aule | 140 | 4 |
-| Esami | 47 | 5 |
-| Dove studiare | 15 | 2 |
-| Residenze ed edifici | 20 | 2 |
-| Sigle e gergo | 20 | 1 |
-| Associazioni | 52 | 2 |
-| Aperitivo e serate | 27 | 2 |
-| Modelli e teoremi | 70 | 5 |
-| Aziende per lo stage | 88 | 4 |
-| Lauree magistrali | 20 | 2 |
-| Exchange | 163 | 4 |
-| Bocconiani famosi | 40 | 2 |
-| Sport | 15 | 2 |
-| Eventi Bocconi | 14 | 1 |
-| **Totale** | **766** | **45** |
-
-Categorie 1-9 dalla v1; 10-16 aggiunte nella v2 (modelli e teoremi, aziende per lo stage, lauree magistrali, exchange, bocconiani famosi, sport, eventi).
-
-## 4. I pesi di partenza
+### Livelli
 
 | Peso | Nome | Voto | Quadratino | Significato |
 |---|---|---|---|---|
 | 0 | Passata | — | ⬛ | Passata o tempo scaduto |
 | 10 | Banale | 18 | ⬜ | La dicono quasi tutti |
-| 15 | Furbetto | 21 | 🟧 | Giusta ma paracula (es. la schiscetta, "la sessione d'esame", Ferdinando Bocconi); vale sempre 15 |
+| 15 | Furbetto | 21 | 🟧 | Giusta ma paracula (es. la schiscetta, Ferdinando Bocconi); vale sempre 15 |
 | 30 | Comune | 24 | 🟦 | La dice tanta gente |
 | 60 | Rara | 27 | 🟥 | La dicono in pochi |
 | 85 | Chicca | 30 | 🟪 | Quasi nessuno |
 | 100 | 30 e lode | 30L | 🟨 | Una su mille |
 
-**Sono tutti una mia stima**. Criteri: 10 = le prime cose che vengono in mente; 30 = note quasi a tutti ma non le prime; 60 = serve conoscere bene il campus o il proprio corso; 85 = specifiche di un solo corso o angolo; 100 = quasi nessuno le sa. Con la rarità dal vivo pesano sempre meno.
+### La rarità dalle risposte vere
+
+- Il database conta quante persone diverse (dispositivi) hanno dato ogni risposta a ogni domanda. Contano anche le partite senza soprannome.
+- **Mescola con i pesi di partenza**: ogni peso vale come 6 giocatori finti (10 → 35% dei giocatori, 30 → 16%, 60 → 7%, 85 → 3%, 100 → 1%). Quota = (persone che l'hanno detta + 6 × quota del peso) / (persone che hanno risposto + 6).
+- Soglie: da 25% in su Banale, da 11% Comune, da 5% Rara, da 2% Chicca, sotto 30 e lode. I Furbetti valgono sempre 15.
+- Con zero giocatori valgono esattamente i pesi di partenza; più gente gioca, più contano i dati veri.
+- I pesi di partenza sono stime: 10 = le prime cose che vengono in mente; 30 = note quasi a tutti ma non le prime; 60 = serve conoscere bene il campus o il proprio corso; 85 = specifiche di un solo corso o angolo; 100 = quasi nessuno le sa.
+
+### Riconoscimento delle risposte
+
+- Minuscole, accenti, spazi e punteggiatura non contano (`E1.01` = `e101`).
+- Ogni risposta ha una lista di alias (sigle, nomi in inglese, soprannomi). Parole vuote ("di", "aula", "via", "Bocconi Students"…) ignorate.
+- **Autocorrezione**: confronto "largo" (doppie, h, y/i, k/c non contano), errori di battitura (1 fino a 5 lettere, 2 fino a 11, 3 oltre), parole a metà o in ordine diverso. Un solo candidato chiaro: accettato con "Hai scritto «…»"; più candidati: bottoni "Intendevi…". I codici con numeri (aule) devono essere esatti.
+- **Trappole**: risposte sbagliate ma frequenti (es. Draghi tra i bocconiani famosi) danno un messaggio e non tolgono punti.
+- Se la risposta esiste ma la regola tra parentesi la esclude, lo dice.
+
+### Come si scelgono le domande
+
+- Il seme è la data: 7 categorie diverse, una domanda per categoria, uguale per tutti.
+- Ogni domanda può chiedere un'etichetta (es. exchange "in Asia o Oceania"), escluderne una o escludere risposte precise.
+- **Domande tolte** (`DROP` in `index.html`): se il seme ne pesca una, al suo posto esce una domanda di una categoria non ancora uscita, e le altre 6 restano uguali. Per ora: "Dimmi una parola o una sigla che capisce solo chi studia in Bocconi" (tolta il 4 dicembre: la capisce solo chi studia lì).
+
+## 2. Database (Supabase)
+
+- Progetto Supabase gratuito (Irlanda, eu-west-1). Il sito usa solo la chiave "publishable" in `config.js`; la tabella `plays` è chiusa e si usa solo attraverso 4 funzioni:
+  - `submit_play`: salva una partita. Controlla il soprannome se c'è (formato e filtro parolacce), il giorno, che il punteggio sia la somma di livelli validi, le risposte, al massimo 40 partite al giorno per dispositivo e una sola partita del giorno per dispositivo.
+  - `leaderboard`: classifica di un giorno (solo appello del giorno con soprannome, prime 100).
+  - `my_rank`: la tua posizione.
+  - `get_counts`: quante persone diverse hanno dato ogni risposta (per la rarità dal vivo).
+- **Soprannome**: 2-20 caratteri, lettere, numeri, spazi e `. _ ' -`. Il filtro blocca parolacce, insulti, bestemmie, termini razzisti, omofobi o nazisti, anche scritti con numeri o simboli. Gira sia nel browser (`filter.js`) sia nel database (`bocc_is_bad`).
+- Niente email né account: le partite sono legate a un codice casuale del browser.
+
+### Moderazione
+
+- **Togliere qualcuno dalla classifica**: nel SQL Editor di Supabase `update public.plays set hidden = true where name = 'Nome';` (o Table Editor → `plays` → `hidden` = true). Le righe nascoste spariscono anche dalla rarità.
+- C'è anche una lista nel gioco (`HIDE` in `index.html`) che nasconde un nome lato sito; serve solo finché la riga non è nascosta nel database.
+- **Aggiungere parole vietate**: modifica le liste in `tools/build_db.py`, esegui `python3 tools/build_db.py`, fai push (aggiorna `filter.js`) e rilancia `supabase/schema.sql` nel SQL Editor: non cancella dati.
+
+### Limiti da sapere
+
+- Il punteggio è calcolato nel browser: il database controlla che sia coerente, ma uno script può inviarne uno falso. Si rimedia nascondendo la riga.
+- Chi cancella i dati del browser ottiene un nuovo codice e può rifare l'appello.
+- Supabase gratuito va in pausa dopo circa una settimana senza richieste; si riattiva dalla dashboard.
+
+## 3. Poster
+
+- `poster/Bokkillion-poster-A4.pdf`: A4 nello stile pixel del gioco (cielo, skyline, orologio 07:00), "7 domande · 25 secondi", QR, "Inquadra e gioca", "Scegli la più niche che ti viene in mente.", indirizzo e nota "gioco non ufficiale".
+- Si modifica `poster/poster.html` e si rifà il PDF con `python3 tools/make_poster.py` (serve Google Chrome).
+- Prima di appenderlo in biblioteca conviene chiedere il permesso.
+
+## 4. Le categorie
+
+<!-- categorie:inizio -->
+| Categoria | Risposte | Domande possibili |
+|---|---|---|
+| Corsi triennali | 17 | 3 |
+| Dove mangiare | 55 | 5 |
+| Aule | 140 | 4 |
+| Esami | 47 | 5 |
+| Dove studiare | 24 | 2 |
+| Residenze ed edifici | 20 | 2 |
+| Sigle e gergo | 20 | 0 |
+| Associazioni | 123 | 2 |
+| Aperitivo e serate | 44 | 2 |
+| Modelli e teoremi | 70 | 5 |
+| Aziende per lo stage | 103 | 4 |
+| Lauree magistrali | 20 | 2 |
+| Exchange | 163 | 4 |
+| Bocconiani famosi | 55 | 4 |
+| Sport | 23 | 2 |
+| Eventi Bocconi | 14 | 1 |
+| Professori | 45 | 1 |
+| Muro delle donazioni | 24 | 1 |
+| **Totale** | **1007** | **49** |
+<!-- categorie:fine -->
+
+Le domande tolte (sezione 1) non sono contate. "Sigle e gergo" resta nei dati ma oggi non ha domande attive.
 
 ## 5. Tutte le risposte, categoria per categoria
 
+Generato da `data.js` con `node tools/build_riepilogo.js`: non modificarlo a mano.
+
+<!-- risposte:inizio -->
 ### Corsi triennali (17 risposte)
 
 Domande:
@@ -147,29 +139,29 @@ Domande:
 
 | Risposta | Peso di partenza | Altri modi di scriverla | Etichette |
 |---|---|---|---|
-| CLEAM – Economia aziendale e management | 10 · Banale | cleam, economia aziendale e management, economia aziendale | it |
-| BIEM – International Economics and Management | 10 · Banale | biem, international economics and management | en |
-| BIEF – International Economics and Finance | 10 · Banale | bief, international economics and finance | en |
-| BEMACS – Economics, Management and Computer Science | 30 · Comune | bemacs, economics management and computer science | en |
-| CLEACC – Arte, Cultura e Comunicazione | 30 · Comune | cleacc, economics and management for arts culture and communication, economia e management per arte cultura e comunicazione, arte cultura e comunicazione | it, en |
-| BSc in Management | 30 · Comune | management, bsc in management | en |
-| BSc in Finance | 30 · Comune | finance, bsc in finance | en |
-| BESS – Economic and Social Sciences | 60 · Rara | bess, economic and social sciences | en |
-| BIG – International Politics and Government | 60 · Rara | big, ipg, international politics and government, politics and government | en |
-| BAI – Mathematical and Computing Sciences for AI | 60 · Rara | bai, mathematical and computing sciences for artificial intelligence, mathematical and computing sciences for ai, artificial intelligence, ai | en |
-| BSc in Economics | 60 · Rara | economics, bsc in economics | en |
-| BSc in Management and Computer Science | 60 · Rara | management and computer science | en |
-| BSc in Management for the Arts and Cultures | 85 · Chicca | management for the arts and cultures, arts and cultures | en |
-| WBB – World Bachelor in Business | 85 · Chicca | wbb, world bachelor in business, world bachelor | en |
-| Bachelor in Global Law | 85 · Chicca | global law, bgl, bachelor in global law | en |
-| CLEF – Economia e finanza | 85 · Chicca | clef, economia e finanza | it |
-| Double Degree HEC-Bocconi (Data, Society and Organisations) | 100 · 30 e lode | hec, hec bocconi, double degree hec, data society and organisations, double degree | en |
+| CLEAM | 10 · Banale | CLEAM – Economia aziendale e management, cleam, economia aziendale e management, economia aziendale | it |
+| BIEM | 10 · Banale | BIEM – International Economics and Management, biem, international economics and management | en |
+| BIEF | 10 · Banale | BIEF – International Economics and Finance, bief, international economics and finance | en |
+| BEMACS | 30 · Comune | BEMACS – Economics, Management and Computer Science, bemacs, economics management and computer science | en |
+| CLEACC | 30 · Comune | CLEACC – Arte, Cultura e Comunicazione, cleacc, economics and management for arts culture and communication, economia e management per arte cultura e comunicazione, arte cultura e comunicazione | it, en |
+| Management | 30 · Comune | management, bsc in management | en |
+| Finance | 30 · Comune | finance, bsc in finance | en |
+| BESS | 60 · Rara | BESS – Economic and Social Sciences, bess, economic and social sciences | en |
+| BIG | 60 · Rara | BIG – International Politics and Government, big, ipg, international politics and government, politics and government | en |
+| BAI | 60 · Rara | BAI – Mathematical and Computing Sciences for AI, bai, mathematical and computing sciences for artificial intelligence, mathematical and computing sciences for ai, artificial intelligence, ai | en |
+| Economics | 60 · Rara | economics, bsc in economics | en |
+| Management and Computer Science | 60 · Rara | BSc in Management and Computer Science, management and computer science | en |
+| Arts and Cultures | 85 · Chicca | BSc in Management for the Arts and Cultures, management for the arts and cultures, arts and cultures | en |
+| WBB | 85 · Chicca | WBB – World Bachelor in Business, wbb, world bachelor in business, world bachelor | en |
+| Global Law | 85 · Chicca | global law, bgl, bachelor in global law | en |
+| CLEF | 85 · Chicca | CLEF – Economia e finanza, clef, economia e finanza | it |
+| Double Degree HEC | 100 · 30 e lode | Double Degree HEC-Bocconi (Data, Society and Organisations), hec, hec bocconi, double degree hec, data society and organisations, double degree | en |
 
 Trappola: giurisprudenza, legge, law → «Giurisprudenza è a ciclo unico: 5 anni, non vale come triennale.»
 
 Trappola: emit, acme, ess, msc, magistrale, im, mm, afc, dsba → «Quella è una magistrale: qui si gioca solo in triennale.»
 
-### Dove mangiare (18 risposte)
+### Dove mangiare (55 risposte)
 
 Domande:
 
@@ -177,27 +169,65 @@ Domande:
 - Dimmi un posto dove mangiare vicino alla Bocconi — regola: (fuori dal campus); solo etichetta `fuori`
 - Dimmi dove fare colazione prima di lezione — solo etichetta `colazione`
 - Dimmi una pizza vicino alla Bocconi — solo etichetta `pizza`
+- Dimmi una mensa o un bar del campus — solo etichetta `mensa`
 
 | Risposta | Peso di partenza | Altri modi di scriverla | Etichette |
 |---|---|---|---|
-| Mensa di via Bocconi 12 (Pellegrini) | 10 · Banale | mensa, mensa bocconi, bocconi 12, pellegrini, self service, mensa pellegrini, mensa via bocconi | campus |
-| Bar di Sarfatti 25 | 10 · Banale | bar sarfatti, sarfatti 25, bar sarfatti 25, compass, bar compass, bar del sarfatti, paninoteca sarfatti, bar sotto | campus, colazione |
+| Mensa Pellegrini | 10 · Banale | Mensa di via Bocconi 12 (Pellegrini), mensa, mensa bocconi, bocconi 12, pellegrini, self service, mensa pellegrini, mensa via bocconi, mensa bocconi 12, mensa di via bocconi, mensa pelegrini | campus, mensa |
+| Bar Sarfatti | 10 · Banale | Bar di Sarfatti 25, bar sarfatti, sarfatti 25, bar sarfatti 25, compass, bar compass, bar del sarfatti, paninoteca sarfatti, bar sotto, sarfatti, bar sarfati, bar di sarfatti | campus, colazione, mensa |
 | Schiscetta nell’area self-catering (Bocconi 12, piano -1) | 15 · Furbetto | schiscetta, self catering, area self catering, pranzo al sacco, baracchino | campus |
-| GUD | 30 · Comune | gud, bar gud | campus, colazione |
+| GUD | 30 · Comune | gud, bar gud, gud roentgen, gud bocconi, good, gudd | campus, colazione, mensa |
 | Green Mill | 30 · Comune | green mill, greenmill | fuori, colazione |
 | Bocconi Giusti | 30 · Comune | bocconi giusti, giusti | fuori, pizza |
-| Pizzeria Italia 1 | 60 · Rara | italia 1, italia uno, pizzeria italia, pizzeria italia 1 | fuori, pizza |
-| La Centrale (Castelbarco 27) | 60 · Rara | la centrale, centrale, castelbarco | campus, colazione |
-| Trattoria Amici Miei | 60 · Rara | amici miei | fuori |
-| Il Fortino | 60 · Rara | fortino, il fortino | fuori |
+| Mensa Sarfatti | 30 · Comune | mensa leoni, mensa sotto i leoni, mensa sotto leoni, sotto i leoni, leoni, mensa sarfatti 25, mensa di sarfatti, mensa sarfati | campus, mensa |
+| Bar Bocconi 12 | 30 · Comune | bar pellegrini, bar della mensa, bar mensa, bar via bocconi | campus, mensa, colazione |
+| Miscusi | 30 · Comune | — | fuori |
+| Positano Street | 30 · Comune | positano, pizzeria positano, positano pizza | fuori, pizza |
+| Italia 1 | 60 · Rara | italia 1, italia uno, pizzeria italia, pizzeria italia 1 | fuori, pizza |
+| La Centrale | 60 · Rara | La Centrale (Castelbarco 27), la centrale, centrale, castelbarco | campus, colazione, fuori |
+| Amici Miei | 60 · Rara | Trattoria Amici Miei, amici miei | fuori |
+| Il Fortino | 60 · Rara | fortino, il fortino | fuori, colazione |
 | Meatcrew | 60 · Rara | meatcrew, meat crew | fuori |
 | Misushi | 60 · Rara | misushi, mi sushi | fuori |
 | Pizza AM | 60 · Rara | pizza am, pizzaam | fuori, pizza |
-| Caffè Letterario (SDA) | 85 · Chicca | caffe letterario, letterario | campus, colazione |
-| Delicious Baobing | 85 · Chicca | baobing, bao bing, delicious baobing | fuori |
+| Gattullo | 60 · Rara | pasticceria gattullo | fuori, colazione |
+| Mo.Sto | 60 · Rara | mosto, mo sto, mo.sto bistrot | fuori, colazione |
+| Fahrad | 60 · Rara | farhad, fahrad pizza, farad, fahad | fuori, pizza |
+| Ham Holy Burger | 60 · Rara | ham, ham holy | fuori |
+| Bun | 60 · Rara | bun burgers, bun burger | fuori |
+| Barbruto | 60 · Rara | — | fuori |
+| Panini Durini | 60 · Rara | durini | fuori |
+| Poke House | 60 · Rara | poke, poke house parco | fuori |
+| Bar SDA | 85 · Chicca | Caffè Letterario (SDA), caffe letterario, letterario, sda, bar della sda, bar sarfatti 10, caffe sda | campus, colazione, mensa |
+| Baobing | 85 · Chicca | baobing, bao bing, delicious baobing | fuori |
 | Taxi Blues | 85 · Chicca | taxi blues | fuori |
 | Momondo | 85 · Chicca | momondo | fuori, pizza |
 | Giodocet | 85 · Chicca | giodocet | fuori, colazione |
+| Mensa Rettoria | 85 · Chicca | rettoria, cucina rettoria, mensa della rettoria, mensa san ferdinando, san ferdinando | campus, mensa |
+| Acai Sisters | 85 · Chicca | acai, acai sister | fuori, colazione |
+| Margellina | 85 · Chicca | margellina bakery | fuori, colazione |
+| Macha Café | 85 · Chicca | macha, macha cafe | fuori, colazione |
+| Oca Giuliva | 85 · Chicca | pizzeria oca giuliva, osteria oca giuliva | fuori, pizza |
+| Tegamino’s | 85 · Chicca | tegamino, tegaminos | fuori, pizza |
+| Casa Festa | 85 · Chicca | pizzeria alcolica | fuori, pizza |
+| Quei Due | 85 · Chicca | pizzeria quei due | fuori, pizza |
+| Al Mercato | 85 · Chicca | al mercato noodle bar, noodle bar | fuori |
+| Bones | 85 · Chicca | bones pub, bones public house | fuori |
+| Virgin Active Café | 85 · Chicca | virgin, virgin active, bar sport center, bar dello sport center, cafe del campo sportivo | campus, mensa |
+| Chiosco del parco | 85 · Chicca | chiosco, chioschetto, chiosco ravizza, chiosco beethoven, chiosco algida | fuori, colazione |
+| Amygdala | 100 · 30 e lode | amygdala cafe | fuori, colazione |
+| Antica Pizzeria Fiorentina | 100 · 30 e lode | pizzeria fiorentina, fiorentina | fuori, pizza |
+| Dersett | 100 · 30 e lode | — | fuori |
+| Meat Art | 100 · 30 e lode | meatart | fuori |
+| J’s Hiro | 100 · 30 e lode | js hiro, hiro | fuori |
+| Bommarè | 100 · 30 e lode | bommare | fuori |
+| Sapori Solari | 100 · 30 e lode | bisteccheria | fuori |
+| MediTéra | 100 · 30 e lode | meditera | fuori |
+| Montesoprano | 100 · 30 e lode | — | fuori |
+| Los Cebollines | 100 · 30 e lode | cebollines | fuori |
+| Shalimar | 100 · 30 e lode | — | fuori |
+| Trattoria del Pescatore | 100 · 30 e lode | pescatore | fuori |
+| Paninoteca al 19 | 100 · 30 e lode | al 19 | fuori |
 
 Trappola: casa, a casa, mamma, da mamma → «Bel tentativo, ma deve essere in Bocconi o lì attorno.»
 
@@ -212,20 +242,98 @@ Domande:
 
 | Risposta | Peso di partenza | Altri modi di scriverla | Etichette |
 |---|---|---|---|
-| Aule 1, 2, 3, 4, 5, 11, 12, 13, 14, 15, 16, 101, 21, 22, 23, 24, 25, 26, 201, 202, 203, 204, 205, 31, 32, 33, 34, 35, 36, 301, 302, 41, 42, 43, 44 | 30 · Comune | — | sarfatti,numero |
-| Aule N01, N02, N03, N04, N05, N06, N07, N08, N10, N11, N12, N13, N14, N15, N16, N17, N18, N19, N20, N21, N22, N23, N24, N25, N26, N27, N28, N29, N30, N31, N32, N33, N34, N35, N36, N37 | 30 · Comune | — | velodromo,numero |
-| Aule 4a, 4b, 4c | 60 · Rara | — | sarfatti,numero |
-| Aule A, B, C, D, E, F | 60 · Rara | — | sarfatti,lettera |
-| Aule AS01, AS03 | 60 · Rara | — | roentgen |
-| Aule N38, N39 | 85 · Chicca | — | velodromo,numero |
-| Aule U02, U03 | 85 · Chicca | — | sarfatti |
-| Aule E1.01, E1.02, E1.03, E1.04, E1.05, E1.06, E1.07, E1.08, E2.01, E2.02, E2.03, E2.04, E2.05, E2.06, E2.07, E2.08, E3.01, E3.02, E3.03, E3.04, E3.05, E3.06, M0.02, M0.03, M0.04, M0.05, M0.06, M1.01, M1.02, M1.03, M1.04, M1.05, M1.06, M2.02, M2.03, M2.04, M2.05, M2.06 | 100 · 30 e lode | — | sarfatti10 |
 | Aula Magna | 10 · Banale | magna, aula magna roentgen | nome, roentgen |
+| Aula 1 | 30 · Comune | 1 | sarfatti, numero |
+| Aula 2 | 30 · Comune | 2 | sarfatti, numero |
+| Aula 3 | 30 · Comune | 3 | sarfatti, numero |
+| Aula 4 | 30 · Comune | 4 | sarfatti, numero |
+| Aula 5 | 30 · Comune | 5 | sarfatti, numero |
+| Aula 11 | 30 · Comune | 11 | sarfatti, numero |
+| Aula 12 | 30 · Comune | 12 | sarfatti, numero |
+| Aula 13 | 30 · Comune | 13 | sarfatti, numero |
+| Aula 14 | 30 · Comune | 14 | sarfatti, numero |
+| Aula 15 | 30 · Comune | 15 | sarfatti, numero |
+| Aula 16 | 30 · Comune | 16 | sarfatti, numero |
+| Aula 101 | 30 · Comune | 101 | sarfatti, numero |
+| Aula 21 | 30 · Comune | 21 | sarfatti, numero |
+| Aula 22 | 30 · Comune | 22 | sarfatti, numero |
+| Aula 23 | 30 · Comune | 23 | sarfatti, numero |
+| Aula 24 | 30 · Comune | 24 | sarfatti, numero |
+| Aula 25 | 30 · Comune | 25 | sarfatti, numero |
+| Aula 26 | 30 · Comune | 26 | sarfatti, numero |
+| Aula 201 | 30 · Comune | 201 | sarfatti, numero |
+| Aula 202 | 30 · Comune | 202 | sarfatti, numero |
+| Aula 203 | 30 · Comune | 203 | sarfatti, numero |
+| Aula 204 | 30 · Comune | 204 | sarfatti, numero |
+| Aula 205 | 30 · Comune | 205 | sarfatti, numero |
+| Aula 31 | 30 · Comune | 31 | sarfatti, numero |
+| Aula 32 | 30 · Comune | 32 | sarfatti, numero |
+| Aula 33 | 30 · Comune | 33 | sarfatti, numero |
+| Aula 34 | 30 · Comune | 34 | sarfatti, numero |
+| Aula 35 | 30 · Comune | 35 | sarfatti, numero |
+| Aula 36 | 30 · Comune | 36 | sarfatti, numero |
+| Aula 301 | 30 · Comune | 301 | sarfatti, numero |
+| Aula 302 | 30 · Comune | 302 | sarfatti, numero |
+| Aula 41 | 30 · Comune | 41 | sarfatti, numero |
+| Aula 42 | 30 · Comune | 42 | sarfatti, numero |
+| Aula 43 | 30 · Comune | 43 | sarfatti, numero |
+| Aula 44 | 30 · Comune | 44 | sarfatti, numero |
+| Aula N01 | 30 · Comune | N01 | velodromo, numero |
+| Aula N02 | 30 · Comune | N02 | velodromo, numero |
+| Aula N03 | 30 · Comune | N03 | velodromo, numero |
+| Aula N04 | 30 · Comune | N04 | velodromo, numero |
+| Aula N05 | 30 · Comune | N05 | velodromo, numero |
+| Aula N06 | 30 · Comune | N06 | velodromo, numero |
+| Aula N07 | 30 · Comune | N07 | velodromo, numero |
+| Aula N08 | 30 · Comune | N08 | velodromo, numero |
+| Aula N10 | 30 · Comune | N10 | velodromo, numero |
+| Aula N11 | 30 · Comune | N11 | velodromo, numero |
+| Aula N12 | 30 · Comune | N12 | velodromo, numero |
+| Aula N13 | 30 · Comune | N13 | velodromo, numero |
+| Aula N14 | 30 · Comune | N14 | velodromo, numero |
+| Aula N15 | 30 · Comune | N15 | velodromo, numero |
+| Aula N16 | 30 · Comune | N16 | velodromo, numero |
+| Aula N17 | 30 · Comune | N17 | velodromo, numero |
+| Aula N18 | 30 · Comune | N18 | velodromo, numero |
+| Aula N19 | 30 · Comune | N19 | velodromo, numero |
+| Aula N20 | 30 · Comune | N20 | velodromo, numero |
+| Aula N21 | 30 · Comune | N21 | velodromo, numero |
+| Aula N22 | 30 · Comune | N22 | velodromo, numero |
+| Aula N23 | 30 · Comune | N23 | velodromo, numero |
+| Aula N24 | 30 · Comune | N24 | velodromo, numero |
+| Aula N25 | 30 · Comune | N25 | velodromo, numero |
+| Aula N26 | 30 · Comune | N26 | velodromo, numero |
+| Aula N27 | 30 · Comune | N27 | velodromo, numero |
+| Aula N28 | 30 · Comune | N28 | velodromo, numero |
+| Aula N29 | 30 · Comune | N29 | velodromo, numero |
+| Aula N30 | 30 · Comune | N30 | velodromo, numero |
+| Aula N31 | 30 · Comune | N31 | velodromo, numero |
+| Aula N32 | 30 · Comune | N32 | velodromo, numero |
+| Aula N33 | 30 · Comune | N33 | velodromo, numero |
+| Aula N34 | 30 · Comune | N34 | velodromo, numero |
+| Aula N35 | 30 · Comune | N35 | velodromo, numero |
+| Aula N36 | 30 · Comune | N36 | velodromo, numero |
+| Aula N37 | 30 · Comune | N37 | velodromo, numero |
+| Aula 4a | 60 · Rara | 4a | sarfatti, numero |
+| Aula 4b | 60 · Rara | 4b | sarfatti, numero |
+| Aula 4c | 60 · Rara | 4c | sarfatti, numero |
+| Aula A | 60 · Rara | A | sarfatti, lettera |
+| Aula B | 60 · Rara | B | sarfatti, lettera |
+| Aula C | 60 · Rara | C | sarfatti, lettera |
+| Aula D | 60 · Rara | D | sarfatti, lettera |
+| Aula E | 60 · Rara | E | sarfatti, lettera |
+| Aula F | 60 · Rara | F | sarfatti, lettera |
 | Aula Manfredini | 60 · Rara | Manfredini | nome, sarfatti |
 | Aula Zappa | 60 · Rara | Zappa | nome, sarfatti |
+| Aula AS01 | 60 · Rara | AS01 | roentgen |
+| Aula AS03 | 60 · Rara | AS03 | roentgen |
+| Aula N38 | 85 · Chicca | N38 | velodromo, numero |
+| Aula N39 | 85 · Chicca | N39 | velodromo, numero |
 | Aula Notari | 85 · Chicca | Notari | nome, sarfatti |
 | Aula Perego | 85 · Chicca | Perego | nome, sarfatti |
 | Aula Franceschi | 85 · Chicca | Franceschi | nome, sarfatti |
+| Aula U02 | 85 · Chicca | U02 | sarfatti |
+| Aula U03 | 85 · Chicca | U03 | sarfatti |
 | Aula Info U01 | 85 · Chicca | u01, info u01 | sarfatti |
 | Aula Deutsche Bank (AS02) | 85 · Chicca | as02, deutsche bank | nome, roentgen |
 | Aula Info AS04 | 85 · Chicca | as04, info as04 | roentgen |
@@ -236,6 +344,44 @@ Domande:
 | Aula Foglia | 100 · 30 e lode | foglia, antonio foglia | nome, velodromo |
 | Lab 1 (Gobbi 5) | 100 · 30 e lode | lab 1, lab1, laboratorio 1 | — |
 | Lab 2 (Gobbi 5) | 100 · 30 e lode | lab 2, lab2, laboratorio 2 | — |
+| Aula E1.01 | 100 · 30 e lode | E1.01 | sarfatti10 |
+| Aula E1.02 | 100 · 30 e lode | E1.02 | sarfatti10 |
+| Aula E1.03 | 100 · 30 e lode | E1.03 | sarfatti10 |
+| Aula E1.04 | 100 · 30 e lode | E1.04 | sarfatti10 |
+| Aula E1.05 | 100 · 30 e lode | E1.05 | sarfatti10 |
+| Aula E1.06 | 100 · 30 e lode | E1.06 | sarfatti10 |
+| Aula E1.07 | 100 · 30 e lode | E1.07 | sarfatti10 |
+| Aula E1.08 | 100 · 30 e lode | E1.08 | sarfatti10 |
+| Aula E2.01 | 100 · 30 e lode | E2.01 | sarfatti10 |
+| Aula E2.02 | 100 · 30 e lode | E2.02 | sarfatti10 |
+| Aula E2.03 | 100 · 30 e lode | E2.03 | sarfatti10 |
+| Aula E2.04 | 100 · 30 e lode | E2.04 | sarfatti10 |
+| Aula E2.05 | 100 · 30 e lode | E2.05 | sarfatti10 |
+| Aula E2.06 | 100 · 30 e lode | E2.06 | sarfatti10 |
+| Aula E2.07 | 100 · 30 e lode | E2.07 | sarfatti10 |
+| Aula E2.08 | 100 · 30 e lode | E2.08 | sarfatti10 |
+| Aula E3.01 | 100 · 30 e lode | E3.01 | sarfatti10 |
+| Aula E3.02 | 100 · 30 e lode | E3.02 | sarfatti10 |
+| Aula E3.03 | 100 · 30 e lode | E3.03 | sarfatti10 |
+| Aula E3.04 | 100 · 30 e lode | E3.04 | sarfatti10 |
+| Aula E3.05 | 100 · 30 e lode | E3.05 | sarfatti10 |
+| Aula E3.06 | 100 · 30 e lode | E3.06 | sarfatti10 |
+| Aula M0.02 | 100 · 30 e lode | M0.02 | sarfatti10 |
+| Aula M0.03 | 100 · 30 e lode | M0.03 | sarfatti10 |
+| Aula M0.04 | 100 · 30 e lode | M0.04 | sarfatti10 |
+| Aula M0.05 | 100 · 30 e lode | M0.05 | sarfatti10 |
+| Aula M0.06 | 100 · 30 e lode | M0.06 | sarfatti10 |
+| Aula M1.01 | 100 · 30 e lode | M1.01 | sarfatti10 |
+| Aula M1.02 | 100 · 30 e lode | M1.02 | sarfatti10 |
+| Aula M1.03 | 100 · 30 e lode | M1.03 | sarfatti10 |
+| Aula M1.04 | 100 · 30 e lode | M1.04 | sarfatti10 |
+| Aula M1.05 | 100 · 30 e lode | M1.05 | sarfatti10 |
+| Aula M1.06 | 100 · 30 e lode | M1.06 | sarfatti10 |
+| Aula M2.02 | 100 · 30 e lode | M2.02 | sarfatti10 |
+| Aula M2.03 | 100 · 30 e lode | M2.03 | sarfatti10 |
+| Aula M2.04 | 100 · 30 e lode | M2.04 | sarfatti10 |
+| Aula M2.05 | 100 · 30 e lode | M2.05 | sarfatti10 |
+| Aula M2.06 | 100 · 30 e lode | M2.06 | sarfatti10 |
 
 Trappola: biblioteca, library → «La biblioteca non è un’aula. Tienila per “dove studiare”.»
 
@@ -251,57 +397,57 @@ Domande:
 
 | Risposta | Peso di partenza | Altri modi di scriverla | Etichette |
 |---|---|---|---|
-| Matematica – Modulo 1 (Generale) | 10 · Banale | matematica, mate, matematica generale, matematica 1, mathematics, maths, math, matematica modulo 1, matematica generale e finanziaria | quant |
-| Microeconomia | 10 · Banale | micro, microeconomics, economia modulo 1, economics module 1 | eco |
-| Macroeconomia | 10 · Banale | macro, macroeconomics, economia modulo 2, economics module 2 | eco |
+| Matematica | 10 · Banale | Matematica – Modulo 1 (Generale), matematica, mate, matematica generale, matematica 1, mathematics, maths, math, matematica modulo 1, matematica generale e finanziaria | quant |
+| Micro | 10 · Banale | Microeconomia, micro, microeconomics, economia modulo 1, economics module 1 | eco |
+| Macro | 10 · Banale | Macroeconomia, macro, macroeconomics, economia modulo 2, economics module 2 | eco |
 | Statistica | 10 · Banale | statistics, stat, stats | quant |
-| Economia aziendale e gestione delle imprese | 10 · Banale | economia aziendale, gestione delle imprese, management, fundamentals of management, principles of management | — |
-| Bilancio (Financial Accounting) | 10 · Banale | bilancio, financial accounting, accounting, contabilita, ragioneria | — |
-| Matematica – Modulo 2 (Applicata) | 30 · Comune | matematica applicata, matematica 2, mate 2, applied mathematics, matematica modulo 2 | quant |
-| Diritto privato | 30 · Comune | private law, privato, diritto modulo 1, private and business law | law |
-| Diritto pubblico | 30 · Comune | public law, pubblico, diritto modulo 2 | law |
-| Diritto commerciale | 30 · Comune | commerciale, business law | law |
+| Economia aziendale | 10 · Banale | Economia aziendale e gestione delle imprese, economia aziendale, gestione delle imprese, management, fundamentals of management, principles of management, eag | — |
+| Bilancio | 10 · Banale | Bilancio (Financial Accounting), bilancio, financial accounting, accounting, contabilita, ragioneria | — |
+| Matematica 2 | 30 · Comune | Matematica – Modulo 2 (Applicata), matematica applicata, matematica 2, mate 2, applied mathematics, matematica modulo 2 | quant |
+| Privato | 30 · Comune | Diritto privato, private law, privato, diritto modulo 1, private and business law | law |
+| Pubblico | 30 · Comune | Diritto pubblico, public law, pubblico, diritto modulo 2 | law |
+| Commerciale | 30 · Comune | Diritto commerciale, commerciale, business law | law |
 | Computer Science | 30 · Comune | informatica, cs, coding, programmazione | quant |
-| Sistema finanziario (Financial Markets and Institutions) | 30 · Comune | sistema finanziario, financial markets and institutions, fmi, financial markets | — |
-| Finanza aziendale | 30 · Comune | corporate finance | — |
+| Sistema finanziario | 30 · Comune | Sistema finanziario (Financial Markets and Institutions), sistema finanziario, financial markets and institutions, fmi, financial markets | — |
+| Finanza aziendale | 30 · Comune | corporate finance, finanza | — |
 | Marketing | 30 · Comune | — | — |
-| Lingua straniera | 30 · Comune | inglese, english, business english, lingua inglese, francese, spagnolo, tedesco, cinese, portoghese, russo, arabo, seconda lingua | — |
-| Introduction to the Legal System | 60 · Rara | legal system, intro to the legal system | law |
-| Storia economica | 60 · Rara | economic history | — |
-| Scienza delle finanze | 60 · Rara | public economics | eco |
+| Lingua | 30 · Comune | Lingua straniera, inglese, english, business english, lingua inglese, francese, spagnolo, tedesco, cinese, portoghese, russo, arabo, seconda lingua | — |
+| Legal System | 60 · Rara | Introduction to the Legal System, legal system, intro to the legal system | law |
+| Storia economica | 60 · Rara | economic history, storia | — |
+| Scienza delle finanze | 60 · Rara | public economics, sdf | eco |
 | Econometria | 60 · Rara | econometrics | quant |
-| Seminario di Critical Thinking | 60 · Rara | critical thinking, critical thinking seminar | seminar |
-| Seminari di Business Ethics | 60 · Rara | business ethics, etica, business ethics e responsabilita sociale | seminar |
-| Seminario di Leadership e competenze manageriali | 60 · Rara | leadership, leadership and managerial skills, competenze manageriali, leadership seminar | seminar |
+| Critical Thinking | 60 · Rara | Seminario di Critical Thinking, critical thinking, critical thinking seminar | seminar |
+| Business Ethics | 60 · Rara | Seminari di Business Ethics, business ethics, etica, business ethics e responsabilita sociale, seminario di business ethics | seminar |
+| Leadership | 60 · Rara | Seminario di Leadership e competenze manageriali, leadership, leadership and managerial skills, competenze manageriali, leadership seminar, seminario di leadership | seminar |
 | Machine Learning | 60 · Rara | ml | quant |
-| Computer Programming | 60 · Rara | — | quant |
-| Mathematical Analysis | 60 · Rara | analisi, analisi matematica, analisi 1, calculus | quant |
-| Probability | 60 · Rara | probabilita, calcolo delle probabilita | quant |
-| Estetica (Philosophy of Art) | 85 · Chicca | estetica, philosophy of art | — |
-| Political Science and Comparative Politics | 85 · Chicca | political science, comparative politics, scienza politica | — |
+| Programming | 60 · Rara | Computer Programming | quant |
+| Analisi | 60 · Rara | Mathematical Analysis, analisi, analisi matematica, analisi 1, calculus | quant |
+| Probabilità | 60 · Rara | Probability, probabilita, calcolo delle probabilita | quant |
+| Estetica | 85 · Chicca | Estetica (Philosophy of Art), estetica, philosophy of art | — |
+| Political Science | 85 · Chicca | Political Science and Comparative Politics, political science, comparative politics, scienza politica | — |
 | Policy Evaluation | 85 · Chicca | — | — |
-| Logic and Methodology of Social Sciences | 85 · Chicca | logic and methodology | — |
-| Strategic Decision Making and Markets | 85 · Chicca | strategic decision making | eco |
-| Quantitative Methods for Social Sciences | 85 · Chicca | quantitative methods | quant |
-| Macroeconomics and Economic Policy | 85 · Chicca | — | eco |
-| Foundations of Economic Sciences | 85 · Chicca | — | eco |
-| Algebra and Geometry | 85 · Chicca | algebra e geometria, algebra, linear algebra | quant |
-| Metodo, critica e ricerca nelle discipline artistiche | 100 · 30 e lode | metodo critica e ricerca, method and research in arts | — |
+| Logic and Methodology | 85 · Chicca | Logic and Methodology of Social Sciences, logic and methodology | — |
+| Strategic Decision Making | 85 · Chicca | Strategic Decision Making and Markets, strategic decision making | eco |
+| Quantitative Methods | 85 · Chicca | Quantitative Methods for Social Sciences, quantitative methods | quant |
+| Economic Policy | 85 · Chicca | Macroeconomics and Economic Policy | eco |
+| Foundations of Economics | 85 · Chicca | Foundations of Economic Sciences | eco |
+| Algebra | 85 · Chicca | Algebra and Geometry, algebra e geometria, algebra, linear algebra | quant |
+| Metodo, critica e ricerca | 100 · 30 e lode | Metodo, critica e ricerca nelle discipline artistiche, metodo critica e ricerca, method and research in arts | — |
 | Mind and Society | 100 · 30 e lode | intro to cognitive sciences, cognitive sciences | — |
-| Incentives Design and Policy | 100 · 30 e lode | incentives design | eco |
-| Foundations of Physics | 100 · 30 e lode | fisica, physics | quant |
-| Digital Ethics Seminar | 100 · 30 e lode | digital ethics | seminar |
-| Behavioural Skills Seminar | 100 · 30 e lode | behavioral skills seminar, behavioural skills | seminar |
-| Technological Innovation Seminars | 100 · 30 e lode | technological innovation seminar, tech innovation seminar | seminar |
+| Incentives Design | 100 · 30 e lode | Incentives Design and Policy, incentives design | eco |
+| Fisica | 100 · 30 e lode | Foundations of Physics, fisica, physics | quant |
+| Digital Ethics | 100 · 30 e lode | Digital Ethics Seminar, digital ethics | seminar |
+| Behavioural Skills | 100 · 30 e lode | Behavioural Skills Seminar, behavioral skills seminar, behavioural skills, behavioral skills | seminar |
+| Tech Innovation | 100 · 30 e lode | Technological Innovation Seminars, technological innovation seminar, tech innovation seminar, technological innovation | seminar |
 | AI Lab | 100 · 30 e lode | — | quant |
-| Fundamentals of IT Law | 100 · 30 e lode | fundamentals of information technology law, it law, information technology law | law |
-| General Jurisprudence | 100 · 30 e lode | jurisprudence | law |
-| Transnational Constitutional Law | 100 · 30 e lode | — | law |
-| Historical Foundations of Law | 100 · 30 e lode | — | law |
+| IT Law | 100 · 30 e lode | Fundamentals of IT Law, fundamentals of information technology law, it law, information technology law | law |
+| Jurisprudence | 100 · 30 e lode | General Jurisprudence, jurisprudence | law |
+| Constitutional Law | 100 · 30 e lode | Transnational Constitutional Law | law |
+| Historical Foundations of Law | 100 · 30 e lode | historical foundations | law |
 
 Trappola: tesi, prova finale, thesis → «La tesi non è un esame (purtroppo o per fortuna).»
 
-### Dove studiare (15 risposte)
+### Dove studiare (24 risposte)
 
 Domande:
 
@@ -310,21 +456,30 @@ Domande:
 
 | Risposta | Peso di partenza | Altri modi di scriverla | Etichette |
 |---|---|---|---|
-| Biblioteca (via Gobbi 5) | 10 · Banale | biblioteca, library, biblio, gobbi 5, sala lettura | — |
-| Un’aula vuota | 15 · Furbetto | aula vuota, aula libera, aule libere, aula | — |
-| Aule studio di Sarfatti 25 | 30 · Comune | aule studio sarfatti, aula studio sarfatti, sarfatti 25, aule studio, aula studio | — |
-| Velodromo (Leonardo Del Vecchio Building) | 30 · Comune | velodromo, leonardo del vecchio, del vecchio, sraffa 13, piazza sraffa | — |
-| Aule studio di via Gobbi 1 (aperte fino alle 2) | 60 · Rara | gobbi 1, aule studio gobbi 1, aula studio gobbi, aula studio notturna | — |
-| Aule studio di via Bocconi 12 | 60 · Rara | bocconi 12, aule studio bocconi 12, aula studio bocconi 12 | — |
-| Parco Ravizza | 60 · Rara | ravizza | — |
-| Parco del nuovo campus (SANAA) | 60 · Rara | parco bocconi, nuovo campus, campus sanaa, sanaa, parco del campus, campus nuovo | — |
-| In residenza | 60 · Rara | residenza, camera, residenza bocconi, dubini, spadolini, castiglioni, isonzo, javotte, bligny | — |
-| Phone booth della biblioteca | 85 · Chicca | phone booth, booth | — |
-| Sale per lavori di gruppo | 85 · Chicca | sala lavori di gruppo, sale lavori di gruppo, group room, group work room, sala gruppi | — |
-| Atrio del Roentgen (Grafton) | 85 · Chicca | roentgen, rontgen, grafton, grafton building | — |
-| Masters building (Sarfatti 10) | 85 · Chicca | sarfatti 10, masters building, sda, building executive | — |
-| Green Mill | 85 · Chicca | green mill, greenmill | — |
-| Named study rooms della biblioteca | 100 · 30 e lode | named study rooms, sale dedicate | — |
+| Biblioteca | 10 · Banale | Biblioteca (via Gobbi 5), biblioteca, library, biblio, gobbi 5, sala lettura, bibblioteca, bibloteca, la biblio | — |
+| Aula libera | 15 · Furbetto | Un’aula vuota, aula vuota, aula libera, aule libere, aula, aule vuote, un aula libera, aula a caso | — |
+| Aule studio Sarfatti | 30 · Comune | Aule studio di Sarfatti 25, aule studio sarfatti, aula studio sarfatti, sarfatti 25, aule studio, aula studio, aule studio di sarfatti, sarfatti, aule sarfatti, aulette sarfatti, aule studio sarfati | — |
+| Velodromo | 30 · Comune | Velodromo (Leonardo Del Vecchio Building), velodromo, leonardo del vecchio, del vecchio, sraffa 13, piazza sraffa, velo, velodrome, aule studio velodromo | — |
+| Gobbi 1 | 60 · Rara | Aule studio di via Gobbi 1 (aperte fino alle 2), gobbi 1, aule studio gobbi 1, aula studio gobbi, aula studio notturna, gobbi uno | — |
+| Parco Ravizza | 60 · Rara | ravizza, parco, parco bocconi ravizza | — |
+| Campus SANAA | 60 · Rara | Parco del nuovo campus (SANAA), parco bocconi, nuovo campus, campus sanaa, sanaa, parco del campus, campus nuovo, sana, sanna, sannaa, campus sana, campus sanna, sanaa campus, new campus, viale toscana, edificio sanaa, sanaa building | — |
+| Residenza | 60 · Rara | In residenza, residenza, camera, residenza bocconi, dubini, spadolini, castiglioni, isonzo, javotte, bligny, in camera, stanza, aula studio residenza, aule studio residenza | — |
+| Cubi Sarfatti | 60 · Rara | cubi, cubo, cubi di sarfatti, cubi sarfati, i cubi, cubicoli, pod, pods, box sarfatti, cubetti | — |
+| Rettoria | 60 · Rara | rettoria san ferdinando, san ferdinando, chiesa, aula studio rettoria, aule studio rettoria | — |
+| Phone booth | 85 · Chicca | Phone booth della biblioteca, phone booth, booth, phone booths, cabine | — |
+| Sale gruppi | 85 · Chicca | Sale per lavori di gruppo, sala lavori di gruppo, sale lavori di gruppo, group room, group work room, sala gruppi, group study room | — |
+| Roentgen | 85 · Chicca | Atrio del Roentgen (Grafton), roentgen, rontgen, grafton, grafton building, rongten, roengten, atrio roentgen | — |
+| Sarfatti 10 | 85 · Chicca | Masters building (Sarfatti 10), sarfatti 10, masters building, sda, building executive | — |
+| Green Mill | 85 · Chicca | green mill, greenmill, green mil | — |
+| Aula studio Bligny | 85 · Chicca | residenza bligny, aula studio residenza bligny, aule studio bligny | — |
+| Aula studio Isonzo | 85 · Chicca | residenza isonzo, aula studio residenza isonzo, aule studio isonzo | — |
+| Aula studio Castiglioni | 85 · Chicca | residenza castiglioni, aula studio residenza castiglioni, aule studio castiglioni | — |
+| Aula studio Dubini | 85 · Chicca | residenza dubini, aula studio residenza dubini, aule studio dubini | — |
+| Aula studio Spadolini | 85 · Chicca | residenza spadolini, aula studio residenza spadolini, aule studio spadolini | — |
+| Aula studio Residenza Bocconi | 85 · Chicca | aula studio residenza bocconi | — |
+| Aula studio Javotte | 100 · 30 e lode | residenza javotte, aula studio residenza javotte, aule studio javotte | — |
+| Aula studio Villaggio Olimpico | 100 · 30 e lode | villaggio olimpico, residenza villaggio olimpico, aula studio residenza villaggio olimpico, aule studio villaggio olimpico | — |
+| Aula studio Aparto | 100 · 30 e lode | aparto, residenza aparto, aula studio residenza aparto, aule studio aparto | — |
 
 Trappola: casa, a casa, letto, sport center, bocconi sport center, palestra → «Lì non si studia, dai. Riprova.»
 
@@ -337,32 +492,32 @@ Domande:
 
 | Risposta | Peso di partenza | Altri modi di scriverla | Etichette |
 |---|---|---|---|
-| Residenza Bocconi (via Bocconi 12) | 10 · Banale | residenza bocconi | res |
-| Velodromo (Leonardo Del Vecchio Building) | 10 · Banale | velodromo, velo, leonardo del vecchio, sraffa 13 | edif |
+| Residenza Bocconi | 10 · Banale | Residenza Bocconi (via Bocconi 12), residenza bocconi, bocconi | res |
+| Velodromo | 10 · Banale | Velodromo (Leonardo Del Vecchio Building), velodromo, velo, leonardo del vecchio, sraffa 13 | edif |
 | Sarfatti 25 | 10 · Banale | sarfatti, via sarfatti, sarfatti 25, edificio storico | edif |
-| Residenza Bligny | 30 · Comune | bligny | res |
-| Residenza Isonzo | 30 · Comune | isonzo | res |
-| Residenza Castiglioni | 30 · Comune | castiglioni | res |
-| Roentgen (Grafton Building) | 30 · Comune | roentgen, rontgen, grafton, via roentgen | edif |
-| Biblioteca (Gobbi 5) | 30 · Comune | biblioteca, library, gobbi 5 | edif |
-| Nuovo campus SANAA (viale Toscana) | 30 · Comune | sanaa, nuovo campus, campus sanaa, viale toscana, viale toscana 30 | edif |
-| Residenza Dubini | 60 · Rara | dubini | res |
-| Residenza Spadolini | 60 · Rara | spadolini | res |
-| Sarfatti 10 (Master e Executive building) | 60 · Rara | sarfatti 10, masters building, building executive, sda | edif |
-| Bocconi Sport Center | 60 · Rara | sport center, piscina, palestra | edif |
-| Residenza Javotte | 85 · Chicca | javotte | res |
+| Bligny | 30 · Comune | Residenza Bligny, bligny | res |
+| Isonzo | 30 · Comune | Residenza Isonzo, isonzo | res |
+| Castiglioni | 30 · Comune | Residenza Castiglioni, castiglioni | res |
+| Roentgen | 30 · Comune | Roentgen (Grafton Building), roentgen, rontgen, grafton, via roentgen | edif |
+| Biblioteca | 30 · Comune | Biblioteca (Gobbi 5), biblioteca, library, gobbi 5 | edif |
+| Campus SANAA | 30 · Comune | Nuovo campus SANAA (viale Toscana), sanaa, nuovo campus, campus sanaa, viale toscana, viale toscana 30 | edif |
+| Dubini | 60 · Rara | Residenza Dubini, dubini | res |
+| Spadolini | 60 · Rara | Residenza Spadolini, spadolini | res |
+| Sarfatti 10 | 60 · Rara | Sarfatti 10 (Master e Executive building), sarfatti 10, masters building, building executive, sda | edif |
+| Sport Center | 60 · Rara | Bocconi Sport Center, sport center, piscina, palestra | edif |
+| Javotte | 85 · Chicca | Residenza Javotte, javotte | res |
 | Villaggio Olimpico | 85 · Chicca | villaggio olimpico, olympic village, villaggio | res |
 | Gobbi 1 | 85 · Chicca | via gobbi 1 | edif |
 | Sraffa 11 | 85 · Chicca | piazza sraffa 11 | edif |
-| Aparto Giovenale | 100 · 30 e lode | aparto, giovenale, aparto giovenale | res |
-| Sraffa 15 (Bocconi Alumni) | 100 · 30 e lode | sraffa 15, alumni, bocconi alumni | edif |
-| Chiesa del campus (Rettoria San Ferdinando) | 100 · 30 e lode | chiesa, san ferdinando, rettoria san ferdinando | edif |
+| Aparto | 100 · 30 e lode | aparto, giovenale, aparto giovenale | res |
+| Sraffa 15 | 100 · 30 e lode | Sraffa 15 (Bocconi Alumni), sraffa 15, alumni, bocconi alumni, alumni clubhouse | edif |
+| Chiesa | 100 · 30 e lode | Chiesa del campus (Rettoria San Ferdinando), chiesa, san ferdinando, rettoria san ferdinando | edif |
 
 ### Sigle e gergo (20 risposte)
 
 Domande:
 
-- Dimmi una parola o una sigla che capisce solo chi studia in Bocconi
+- Dimmi una parola o una sigla che capisce solo chi studia in Bocconi — **tolta dall’appello del giorno**
 
 | Risposta | Peso di partenza | Altri modi di scriverla | Etichette |
 |---|---|---|---|
@@ -387,69 +542,140 @@ Domande:
 | Comitato CASA | 100 · 30 e lode | casa, comitato casa | — |
 | JobGate | 100 · 30 e lode | job gate | — |
 
-### Associazioni (52 risposte)
+### Associazioni (123 risposte)
 
 Domande:
 
 - Dimmi un’associazione studentesca Bocconi
-- Dimmi un’associazione studentesca Bocconi — regola: (niente finanza); esclude `fin`
+- Dimmi un’associazione studentesca Bocconi — regola: (niente finanza); niente etichetta `fin`
 
 | Risposta | Peso di partenza | Altri modi di scriverla | Etichette |
 |---|---|---|---|
-| JEME Bocconi Studenti | 10 · Banale | jeme | man |
-| Bocconi Students Consulting Club | 10 · Banale | bscc, consulting club | man |
-| Bocconi Students Investment Club | 10 · Banale | bsic, investment club | fin |
-| Bocconi Students Finance Society | 10 · Banale | bsfs, finance society | fin |
-| ESN Milano Bocconi (Erasmus Student Network) | 30 · Comune | esn, erasmus student network | int |
-| Tortuga Studenti Bocconi | 30 · Comune | tortuga | eco |
-| Bocconi Students Debate Club | 30 · Comune | debate club, debate | pol |
-| Bocconi Students Women in Finance | 30 · Comune | wif, women in finance | fin |
-| Bocconi Students Private Equity Club | 30 · Comune | private equity club, bspec | fin |
-| Starting Finance Club Studenti Bocconi | 30 · Comune | starting finance, starting finance club | fin |
-| Bocconi Students M&A Circle | 30 · Comune | bsmac, m&a circle, ma circle | fin |
-| Bocconi Students Marketing Society | 30 · Comune | marketing society | man |
-| Bocconi Students Management Club | 30 · Comune | management club | man |
-| Entrepreneurship Club Bocconi Students | 30 · Comune | entrepreneurship club | man |
-| Bocconi Economics Student Association | 30 · Comune | besa | eco |
-| Minerva Investment Management Society | 60 · Rara | minerva | fin |
-| Black Swan Student Society | 60 · Rara | black swan | fin |
-| Bocconi Students Quantitative Finance | 60 · Rara | quantitative finance | fin |
-| Bocconi Students for Fashion and Luxury | 60 · Rara | fashion and luxury | man |
-| Aleph - Analisi Strategiche | 60 · Rara | aleph | pol |
-| Politeia Bocconi Students | 60 · Rara | politeia | pol |
-| European Generation | 60 · Rara | — | pol |
-| Gruppo Teatro Studenti Bocconi | 60 · Rara | gruppo teatro, teatro | arte |
-| Marmalade Music | 60 · Rara | marmalade | arte |
-| B.Wine | 60 · Rara | bwine, b wine | hobby |
-| Bocconi Students Ski Club | 60 · Rara | ski club | hobby |
-| Bocconi Students Sailing Team | 60 · Rara | sailing team, vela | hobby |
-| theHackLab Bocconi Students | 60 · Rara | hacklab, the hack lab | tech |
-| Bocconi Students for Machine Learning | 60 · Rara | bsml, machine learning | tech |
-| B.Lab | 60 · Rara | blab, b lab | pol |
-| Astra Bocconi | 60 · Rara | astra | pol |
-| IUS@B | 60 · Rara | iusb, ius at b | law |
-| Studenti Pendolari Bocconi | 60 · Rara | pendolari | — |
-| Bocconi Students Chess Club: Ruy Lopez Society | 85 · Chicca | ruy lopez, chess club, scacchi | hobby |
-| Excel Skate Club | 85 · Chicca | excel skate, skate club | hobby |
-| Bocconi Baking Students Association | 85 · Chicca | baking | hobby |
-| Bocconi Students Surf Club | 85 · Chicca | surf club | hobby |
-| Keiron - La Casa del Penalista | 85 · Chicca | keiron | law |
-| Hephaestus Applied Artificial Intelligence Association | 85 · Chicca | hephaestus | tech |
-| Bocconi Students Opera Society | 85 · Chicca | opera society | arte |
-| NOUS Bocconi Students for Philosophy | 85 · Chicca | nous | arte |
-| DEA - Dancing, Expressing, Assembling | 85 · Chicca | dea | arte |
-| Bocconi Students against Organized Crime | 85 · Chicca | organized crime | — |
-| Associazione il Caffè Studenti Bocconi | 85 · Chicca | il caffe, associazione il caffe | hobby |
+| JEME | 10 · Banale | JEME Bocconi Studenti, jeme | man |
+| BSCC | 10 · Banale | Bocconi Students Consulting Club, bscc, consulting club | man |
+| BSIC | 10 · Banale | Bocconi Students Investment Club, bsic, investment club | fin |
+| BSFS | 10 · Banale | Bocconi Students Finance Society, bsfs, finance society | fin |
+| ESN | 30 · Comune | ESN Milano Bocconi (Erasmus Student Network), esn, erasmus student network, esn milano bocconi | int |
+| Tortuga | 30 · Comune | Tortuga Studenti Bocconi, tortuga, bstsb, btsb, tsb | eco |
+| Debate Club | 30 · Comune | Bocconi Students Debate Club, debate club, debate, bsdc, bdc | pol |
+| WIF | 30 · Comune | Bocconi Students Women in Finance, wif, women in finance, bswif | fin |
+| BSPEC | 30 · Comune | Bocconi Students Private Equity Club, private equity club, bspec, bspe | fin |
+| Starting Finance | 30 · Comune | Starting Finance Club Studenti Bocconi, starting finance, starting finance club, sfc, bssf, bsf, bssfc, bsfc | fin |
+| BSMAC | 30 · Comune | Bocconi Students M&A Circle, bsmac, m&a circle, ma circle, m&a | fin |
+| Marketing Society | 30 · Comune | Bocconi Students Marketing Society, marketing society, bsms | man |
+| Management Club | 30 · Comune | Bocconi Students Management Club, management club, bsmc, bmc | man |
+| Entrepreneurship Club | 30 · Comune | Entrepreneurship Club Bocconi Students, entrepreneurship club, eclub, bsec, bec | man |
+| BESA | 30 · Comune | Bocconi Economics Student Association, besa | eco |
+| Minerva | 60 · Rara | Minerva Investment Management Society, minerva, bsmims, bmims, mims | fin |
+| Black Swan | 60 · Rara | Black Swan Student Society, black swan, bsss, bss | fin |
+| BSQF | 60 · Rara | Bocconi Students Quantitative Finance, quantitative finance, quant finance | fin |
+| Fashion and Luxury | 60 · Rara | Bocconi Students for Fashion and Luxury, fashion and luxury, bsfl, bfl | man |
+| Aleph | 60 · Rara | Aleph - Analisi Strategiche, aleph, analisi strategiche | pol |
+| Politeia | 60 · Rara | Politeia Bocconi Students, politeia | pol |
+| European Generation | 60 · Rara | eg, bseg, beg | pol |
+| Gruppo Teatro | 60 · Rara | Gruppo Teatro Studenti Bocconi, gruppo teatro, teatro, bgt | arte |
+| Marmalade | 60 · Rara | Marmalade Music, marmalade | arte |
+| B.Wine | 60 · Rara | bwine, b wine, bsbw, bbw | hobby |
+| Ski Club | 60 · Rara | Bocconi Students Ski Club, ski club, bssc ski, sci | hobby |
+| Sailing Team | 60 · Rara | Bocconi Students Sailing Team, sailing team, vela, sailing, bsst, bst | hobby |
+| HackLab | 60 · Rara | theHackLab Bocconi Students, hacklab, the hack lab, bshl, bhl | tech |
+| BSML | 60 · Rara | Bocconi Students for Machine Learning, bsml, machine learning | tech |
+| B.Lab | 60 · Rara | blab, b lab, bbl | pol |
+| Astra | 60 · Rara | Astra Bocconi, astra | pol |
+| IUS@B | 60 · Rara | iusb, ius at b, ius | law |
+| Pendolari | 60 · Rara | Studenti Pendolari Bocconi, pendolari, studenti pendolari | — |
+| Strategy Club | 60 · Rara | bssc | man |
+| Asset Management Club | 60 · Rara | bsamc, asset management, bamc, amc, bsam, bam | fin |
+| Venture Capital | 60 · Rara | bsvc, vc, bvc | fin |
+| Real Estate | 60 · Rara | bsre | fin |
+| Women in Business | 60 · Rara | wib, bswib, bswb, bwb | man |
+| Family Business | 60 · Rara | family business association, bsfb, bfb, bsfba, bfba, fba | man |
+| Ruy Lopez | 85 · Chicca | Bocconi Students Chess Club: Ruy Lopez Society, ruy lopez, chess club, scacchi, chess, bsrl, brl, bcc | hobby |
+| Excel Skate | 85 · Chicca | Excel Skate Club, excel skate, skate club, skate | hobby |
+| Baking | 85 · Chicca | Bocconi Baking Students Association, baking, bocconi baking | hobby |
+| Surf Club | 85 · Chicca | Bocconi Students Surf Club, surf club, surf | hobby |
+| Keiron | 85 · Chicca | Keiron - La Casa del Penalista, keiron, casa del penalista, bscp, bcp | law |
+| Hephaestus | 85 · Chicca | Hephaestus Applied Artificial Intelligence Association, hephaestus | tech |
+| Opera Society | 85 · Chicca | Bocconi Students Opera Society, opera society, opera, bsos, bos | arte |
+| NOUS | 85 · Chicca | NOUS Bocconi Students for Philosophy, nous, philosophy | arte |
+| DEA | 85 · Chicca | DEA - Dancing, Expressing, Assembling, dea, dancing expressing assembling | arte |
+| Against Organized Crime | 85 · Chicca | Bocconi Students against Organized Crime, organized crime, bsaoc, baoc, aoc | — |
+| Il Caffè | 85 · Chicca | Associazione il Caffè Studenti Bocconi, il caffe, associazione il caffe, caffe, bsac, bac | hobby |
 | Res Ethica | 85 · Chicca | — | law |
-| Associazione Universitaria di Etica e Metaetica | 100 · 30 e lode | etica e metaetica, metaetica | arte |
-| Studenti Bocconi Rettoria San Ferdinando | 100 · 30 e lode | rettoria san ferdinando | arte |
-| Bocconi Students for Trophy Assets | 100 · 30 e lode | trophy assets | fin |
-| Bocconi Students Commodities Society | 100 · 30 e lode | commodities society | fin |
-| Bocconi Students Forensic Finance Society | 100 · 30 e lode | forensic finance | fin |
-| Bocconi Students Badminton Community | 100 · 30 e lode | badminton | hobby |
-| Associazione Studentesca Letteraria Bocconi d’Inchiostro | 100 · 30 e lode | bocconi dinchiostro, dinchiostro | arte |
+| Tennis Club | 85 · Chicca | tennis, bstc, btc | hobby |
+| Outdoor Community | 85 · Chicca | outdoor | hobby |
+| Corporate Law Academy | 85 · Chicca | cla, bscla, bcla | law |
+| International Law Society | 85 · Chicca | ils, bsils, bils | law |
+| Law for AI | 85 · Chicca | bsla, bla | law |
+| Blockchain | 85 · Chicca | blockchain association | tech |
+| Cyber Security | 85 · Chicca | cybersecurity | tech |
+| BLPSA | 85 · Chicca | live performance | arte |
+| Film Productions | 85 · Chicca | film, bsfp, bfp | arte |
+| Art Society | 85 · Chicca | art | arte |
+| Smart Movie | 85 · Chicca | — | arte |
+| Business&Arts | 85 · Chicca | business and arts | arte |
+| Diplomacy | 85 · Chicca | diplomacy and international cooperation, bsdic, bdic, dic | pol |
+| VOYCE | 85 · Chicca | — | pol |
+| Milton Friedman Society | 85 · Chicca | studenti bocconiani liberali, liberali, bsmfs, bmfs, mfs, bssbl, sbl | eco |
+| INSIGHT | 85 · Chicca | — | eco |
+| INSUD | 85 · Chicca | — | — |
+| Green Light for Business | 85 · Chicca | green light, bsglb, bglb, glb, bsgl, bgl | — |
+| Alma | 85 · Chicca | psychology and wellbeing, bspw, bpw | — |
+| Students for Humanity | 85 · Chicca | humanity, bssh, bsh | — |
+| Mass Media and Culture | 85 · Chicca | mass media, bsmmc, bmmc, mmc | — |
+| Dawn Advisory | 85 · Chicca | dawn, bsda, bda | man |
+| Sport Management | 85 · Chicca | — | man |
+| Hospitality Management | 85 · Chicca | hospitality, bshm, bhm | man |
+| Capital Markets | 85 · Chicca | bscm, bcm | fin |
+| Fintech Society | 85 · Chicca | fintech, bfs | fin |
+| Value Investing | 85 · Chicca | bsvi, bvi | fin |
+| Alternative Investments | 85 · Chicca | bsai, bai | fin |
+| Emerging Markets | 85 · Chicca | — | fin |
+| Financial Markets | 85 · Chicca | bsfm, bfm | fin |
+| Etica e Metaetica | 100 · 30 e lode | Associazione Universitaria di Etica e Metaetica, etica e metaetica, metaetica | arte |
+| Rettoria San Ferdinando | 100 · 30 e lode | Studenti Bocconi Rettoria San Ferdinando, rettoria san ferdinando, bsrsf, brsf, rsf | arte |
+| Trophy Assets | 100 · 30 e lode | Bocconi Students for Trophy Assets, trophy assets, bsta, bta | fin |
+| Commodities Society | 100 · 30 e lode | Bocconi Students Commodities Society, commodities society, commodities | fin |
+| Forensic Finance | 100 · 30 e lode | Bocconi Students Forensic Finance Society, forensic finance, bsff, bff | fin |
+| Badminton | 100 · 30 e lode | Bocconi Students Badminton Community, badminton | hobby |
+| Bocconi d’Inchiostro | 100 · 30 e lode | Associazione Studentesca Letteraria Bocconi d’Inchiostro, bocconi dinchiostro, dinchiostro, inchiostro | arte |
+| Gallery | 100 · 30 e lode | bocconi students gallery | arte |
+| Shipping & Global Trade | 100 · 30 e lode | shipping, bssgt, sgt | fin |
+| Distressed Investing | 100 · 30 e lode | restructuring | fin |
+| Energy & Infrastructure | 100 · 30 e lode | energy and infrastructure finance, bsei, bei, bseif, beif, eif | fin |
+| Behavioral Insights | 100 · 30 e lode | bsbi, bbi | eco |
+| Social Equity | 100 · 30 e lode | social equity in education and development, bsseed, bseed, seed | eco |
+| Economic Society | 100 · 30 e lode | economic society for bocconi students, bsesbs, besbs, esbs | eco |
+| Liberi Oltre le Illusioni | 100 · 30 e lode | loli, bsloli, bloli | eco |
+| ReThink | 100 · 30 e lode | — | eco |
+| AI and Neuroscience | 100 · 30 e lode | bsan, ban | tech |
+| Mathematical Sciences | 100 · 30 e lode | — | tech |
+| Women in STEM | 100 · 30 e lode | stem, bsws, bws | tech |
+| B-ESG | 100 · 30 e lode | besg | fin |
+| Students for ESG | 100 · 30 e lode | esg | — |
+| Neuroscience for Economic and Societal Challenges | 100 · 30 e lode | neuroscience, bsnesc, bnesc, nesc | — |
+| Students for PMI | 100 · 30 e lode | pmi | man |
+| Business Entertainment | 100 · 30 e lode | beat, bsbe, bbe | man |
+| Luxury Society | 100 · 30 e lode | — | man |
+| Advocacy & Litigation | 100 · 30 e lode | advocacy, bsal, bal | law |
+| Law for the Fine Arts | 100 · 30 e lode | bslfa, blfa, lfa | law |
+| RO@B | 100 · 30 e lode | roab, romanian students | int |
+| African Student Association | 100 · 30 e lode | basa, bsasa, asa | int |
+| Brazilian Students | 100 · 30 e lode | — | int |
+| Chinese Student Association | 100 · 30 e lode | bcsa, bscsa, csa | int |
+| Spanish and Latino | 100 · 30 e lode | latino, bssl, bsl | int |
+| Greek Students | 100 · 30 e lode | — | int |
+| German Society | 100 · 30 e lode | — | int |
+| Polish Society | 100 · 30 e lode | bsps, bps | int |
+| Turkish Students | 100 · 30 e lode | bsts, bts | int |
+| Nordic Students | 100 · 30 e lode | bsns, bns | int |
+| Lebanese Students | 100 · 30 e lode | — | int |
+| Ukrainian Students | 100 · 30 e lode | bsus, bus | int |
+| Jewish Student Association | 100 · 30 e lode | bsjsa, bjsa, jsa | int |
+| South Asian Students | 100 · 30 e lode | bssas, sas | int |
+| Students from the US | 100 · 30 e lode | american students, bssfu, bsfu, sfu | int |
 
-### Aperitivo e serate (27 risposte)
+### Aperitivo e serate (44 risposte)
 
 Domande:
 
@@ -458,37 +684,52 @@ Domande:
 
 | Risposta | Peso di partenza | Altri modi di scriverla | Etichette |
 |---|---|---|---|
-| Navigli / Darsena | 10 · Banale | navigli, darsena, naviglio | zona |
+| Navigli | 10 · Banale | Navigli / Darsena, navigli, darsena, naviglio, i navigli, naviglio grande, navili | zona |
 | Lime Light | 10 · Banale | limelight, lime | club |
-| Colonne di San Lorenzo | 30 · Comune | colonne, san lorenzo | zona |
-| Magazzini Generali | 30 · Comune | magazzini | club |
-| Gattullo | 30 · Comune | — | ape |
-| Fonderie Milanesi | 30 · Comune | fonderie | ape |
-| TOM | 30 · Comune | tom milano | club |
+| Old Fashion | 10 · Banale | oldfashion, old fashioned, old fashon, oldfashon | club |
+| Colonne | 30 · Comune | Colonne di San Lorenzo, colonne, san lorenzo, le colonne, colonne san lorenzo | zona |
+| Magazzini Generali | 30 · Comune | magazzini, magazini generali | club |
+| Gattullo | 30 · Comune | pasticceria gattullo, gatullo, gattulo | ape |
+| Fonderie Milanesi | 30 · Comune | fonderie, fonderia, fonderie milano | ape |
+| TOM | 30 · Comune | tom milano, tom club, the tom, molino delle armi | club |
 | MOM | 30 · Comune | mom milano | club |
 | Circle | 30 · Comune | circle milano, the circle | club |
 | Volt | 30 · Comune | volt milano, volt club | club |
-| Gattopardo | 30 · Comune | gattopardo cafe, il gattopardo | club |
+| Gattopardo | 30 · Comune | gattopardo cafe, il gattopardo, gatopardo | club |
+| Hollywood | 30 · Comune | — | club |
+| Il Fortino | 30 · Comune | fortino | ape |
 | Maravea | 60 · Rara | — | ape |
 | Dahlia Lab | 60 · Rara | dahlia | ape |
-| Bagni Misteriosi | 60 · Rara | bagni misteriosi | ape |
+| Bagni Misteriosi | 60 · Rara | bagni misteriosi, bagni, bagni misteriosi franco parenti | ape |
 | Taxi Blues | 60 · Rara | taxi blues | ape |
 | Fabrique | 60 · Rara | fabrique milano | club |
 | Desco | 60 · Rara | il desco, desco milano | club |
 | Dazi | 60 · Rara | dazi milano, i dazi | ape, club |
 | Terrazza Duomo | 60 · Rara | terraza duomo, terrazza duomo 21, terrazza del duomo | ape |
+| Officine Sbiellate | 60 · Rara | officine, sbiellate, officine sbiellate milano | club, ape |
+| Just Me | 60 · Rara | justme | club |
+| Apollo | 60 · Rara | — | club |
+| Mag Café | 60 · Rara | mag, mag cafe | ape |
+| Cascina Cuccagna | 60 · Rara | cuccagna | ape |
+| Santeria | 60 · Rara | la santeria, santeria toscana | ape |
+| Bones | 60 · Rara | bones pub | ape |
 | Vipi | 85 · Chicca | — | ape |
-| VIVA (Porta Lodovica) | 85 · Chicca | viva | ape |
-| La Boutique del panino e della birra | 85 · Chicca | boutique del panino, boutique della birra | ape |
-| Mo.Sto Bistrot | 85 · Chicca | mosto, mo sto | ape |
+| VIVA | 85 · Chicca | VIVA (Porta Lodovica), viva | ape |
+| Boutique | 85 · Chicca | La Boutique del panino e della birra, boutique del panino, boutique della birra, la boutique | ape |
+| Mo.Sto | 85 · Chicca | Mo.Sto Bistrot, mosto, mo sto, most | ape |
 | Lacerba | 85 · Chicca | — | ape |
 | The Spirit | 85 · Chicca | spirit | ape |
-| Patuscino | 85 · Chicca | patuscino milano | club |
+| Patushino | 85 · Chicca | Patuscino, patuscino milano, patuschino, patusino, patushin | club |
+| La Cieca | 85 · Chicca | cieca | ape |
+| Macchi | 85 · Chicca | macchi milano | ape |
+| Surfer’s Garden | 85 · Chicca | surfers garden, surfer garden | ape |
+| Bar La Strada | 85 · Chicca | la strada | ape |
+| Venti136 | 85 · Chicca | venti 136 | ape |
+| Rita | 85 · Chicca | rita cocktails | ape |
+| Chiosco del parco | 85 · Chicca | chiosco, chiosco beethoven, chiosco ravizza | ape |
 | Pravda | 100 · 30 e lode | — | ape |
 
 Trappola: biblioteca, library → «In biblioteca non si fa serata. Ci hai provato.»
-
-TOM, MOM, Circle, Volt, Desco, Terrazza Duomo, Dazi, Gattopardo, Fabrique e Patuscino aggiunti su indicazione dell'utente (4 dicembre); pesi stimati, etichette da confermare.
 
 ### Modelli e teoremi (70 risposte)
 
@@ -575,20 +816,20 @@ Domande:
 
 Trappola: lagrange → «Quale Lagrange? Scrivi “moltiplicatori di Lagrange” o “teorema di Lagrange”.»
 
-### Aziende per lo stage (88 risposte)
+### Aziende per lo stage (103 risposte)
 
 Domande:
 
 - Dimmi un’azienda dove i bocconiani fanno lo stage
 - Dimmi una banca dove fare lo stage — solo etichetta `bank`
-- Dimmi una società di consulenza — regola: (niente McKinsey, BCG o Bain); solo etichetta `cons`; esclude `mbb`
+- Dimmi una società di consulenza — regola: (niente McKinsey, BCG o Bain); solo etichetta `cons`; niente etichetta `mbb`
 - Dimmi un’azienda dove fare lo stage — regola: (niente banche né consulenza); solo etichetta `corp`
 
 | Risposta | Peso di partenza | Altri modi di scriverla | Etichette |
 |---|---|---|---|
 | McKinsey | 10 · Banale | mckinsey & company, mck | cons, mbb |
-| BCG | 10 · Banale | boston consulting group | cons, mbb |
-| Bain | 10 · Banale | bain & company | cons, mbb |
+| BCG | 10 · Banale | boston consulting group, boston consulting | cons, mbb |
+| Bain | 10 · Banale | bain & company, bain and company | cons, mbb |
 | Deloitte | 10 · Banale | — | cons, big4 |
 | PwC | 10 · Banale | pricewaterhousecoopers | cons, big4 |
 | EY | 10 · Banale | ernst & young, ernst and young | cons, big4 |
@@ -597,12 +838,12 @@ Domande:
 | KPMG | 30 · Comune | — | cons, big4 |
 | Accenture | 30 · Comune | — | cons |
 | Morgan Stanley | 30 · Comune | ms | bank |
-| Bank of America | 30 · Comune | bofa, bank of america merrill lynch | bank |
+| Bank of America | 30 · Comune | bofa, bank of america merrill lynch, boa | bank |
 | Mediobanca | 30 · Comune | — | bank |
-| Intesa Sanpaolo | 30 · Comune | intesa | bank |
+| Intesa Sanpaolo | 30 · Comune | intesa, isp | bank |
 | UniCredit | 30 · Comune | — | bank |
 | L’Oréal | 30 · Comune | loreal | corp |
-| Procter & Gamble | 30 · Comune | p&g, pg, procter | corp |
+| P&G | 30 · Comune | Procter & Gamble, p&g, pg, procter, procter and gamble | corp |
 | Google | 30 · Comune | alphabet | corp, tech |
 | Amazon | 30 · Comune | — | corp, tech |
 | Kearney | 60 · Rara | at kearney | cons |
@@ -617,7 +858,7 @@ Domande:
 | HSBC | 60 · Rara | — | bank |
 | Rothschild | 60 · Rara | rothschild & co | bank |
 | Lazard | 60 · Rara | — | bank |
-| Blackstone | 60 · Rara | — | fondi |
+| Blackstone | 60 · Rara | — | fondi, bank |
 | BlackRock | 60 · Rara | — | fondi |
 | Unilever | 60 · Rara | — | corp |
 | Nestlé | 60 · Rara | nestle | corp |
@@ -635,8 +876,8 @@ Domande:
 | Microsoft | 60 · Rara | — | corp, tech |
 | Apple | 60 · Rara | — | corp, tech |
 | Bending Spoons | 60 · Rara | — | corp, tech |
-| BCE | 60 · Rara | ecb, banca centrale europea | pub |
-| Strategy& | 85 · Chicca | strategy and, strategyand | cons |
+| BCE | 60 · Rara | ecb, banca centrale europea | pub, bank |
+| Strategy& | 85 · Chicca | strategy and, strategyand, strategy | cons |
 | L.E.K. | 85 · Chicca | lek, lek consulting | cons |
 | Arthur D. Little | 85 · Chicca | adl, arthur d little | cons |
 | Simon-Kucher | 85 · Chicca | simon kucher | cons |
@@ -648,8 +889,8 @@ Domande:
 | Nomura | 85 · Chicca | — | bank |
 | Société Générale | 85 · Chicca | societe generale, socgen | bank |
 | Equita | 85 · Chicca | — | bank |
-| KKR | 85 · Chicca | — | fondi |
-| Carlyle | 85 · Chicca | — | fondi |
+| KKR | 85 · Chicca | — | fondi, bank |
+| Carlyle | 85 · Chicca | — | fondi, bank |
 | CVC | 85 · Chicca | — | fondi |
 | Ardian | 85 · Chicca | — | fondi |
 | Amundi | 85 · Chicca | — | fondi |
@@ -663,9 +904,17 @@ Domande:
 | Meta | 85 · Chicca | facebook | corp, tech |
 | Satispay | 85 · Chicca | — | corp, tech |
 | Revolut | 85 · Chicca | — | corp, tech |
-| Banca d’Italia | 85 · Chicca | bankitalia, banca ditalia | pub |
-| Commissione europea | 85 · Chicca | blue book, european commission | pub |
-| Centerview Partners | 100 · 30 e lode | centerview | bank |
+| Banca d’Italia | 85 · Chicca | bankitalia, banca ditalia | pub, bank |
+| Commissione europea | 85 · Chicca | blue book, european commission, commissione ue, ue | pub |
+| Bulgari | 85 · Chicca | bvlgari | corp |
+| Red Bull | 85 · Chicca | — | corp |
+| Nike | 85 · Chicca | — | corp |
+| Coca-Cola | 85 · Chicca | coca cola, coke | corp |
+| PepsiCo | 85 · Chicca | pepsi | corp |
+| Danone | 85 · Chicca | — | corp |
+| Poste Italiane | 85 · Chicca | poste | corp |
+| CDP | 85 · Chicca | cassa depositi e prestiti | bank |
+| Centerview | 100 · 30 e lode | Centerview Partners, centerview | bank |
 | PJT Partners | 100 · 30 e lode | pjt | bank |
 | Perella Weinberg | 100 · 30 e lode | perella | bank |
 | Vitale & Co | 100 · 30 e lode | vitale | bank |
@@ -674,6 +923,13 @@ Domande:
 | OCSE | 100 · 30 e lode | oecd | pub |
 | Fondo Monetario Internazionale | 100 · 30 e lode | fmi, imf | pub |
 | Consob | 100 · 30 e lode | — | pub |
+| Citadel | 100 · 30 e lode | — | fondi |
+| Jane Street | 100 · 30 e lode | — | fondi |
+| Optiver | 100 · 30 e lode | — | fondi |
+| Bridgewater | 100 · 30 e lode | — | fondi |
+| Elliott | 100 · 30 e lode | — | fondi |
+| Exor | 100 · 30 e lode | — | corp |
+| Lamborghini | 100 · 30 e lode | — | corp |
 
 Trappola: bocconi, universita bocconi → «Lavorare per la Bocconi non conta. Ci hai provato.»
 
@@ -720,7 +976,7 @@ Domande:
 - Dimmi un’università dove andare in exchange
 - Dimmi un’università dove andare in exchange — regola: (in Europa); solo etichetta `eu`
 - Dimmi un’università dove andare in exchange — regola: (negli Stati Uniti); solo etichetta `usa`
-- Dimmi un’università dove andare in exchange — regola: (in Asia o Oceania); solo etichetta `asia, oce`
+- Dimmi un’università dove andare in exchange — regola: (in Asia o Oceania); solo etichetta `asia,oce`
 
 | Risposta | Peso di partenza | Altri modi di scriverla | Etichette |
 |---|---|---|---|
@@ -890,12 +1146,14 @@ Domande:
 
 Trappola: harvard, stanford, mit, oxford, cambridge, yale → «Magari! Ma non è tra le università partner per l’exchange triennale.»
 
-### Bocconiani famosi (40 risposte)
+### Bocconiani famosi (55 risposte)
 
 Domande:
 
 - Dimmi un bocconiano famoso — regola: (studenti, docenti o rettori)
-- Dimmi un bocconiano famoso — regola: (niente economisti né politici); esclude `eco, pol`
+- Dimmi un bocconiano famoso
+- Dimmi un politico bocconiano — regola: (studenti, docenti o rettori); solo etichetta `pol`
+- Dimmi un manager o imprenditore bocconiano — solo etichetta `biz`
 
 | Risposta | Peso di partenza | Altri modi di scriverla | Etichette |
 |---|---|---|---|
@@ -906,6 +1164,7 @@ Domande:
 | Andrea Agnelli | 30 · Comune | agnelli | biz, pop |
 | Salvatore Aranzulla | 30 · Comune | aranzulla | pop |
 | Clarence Seedorf | 30 · Comune | seedorf | pop |
+| Beppe Sala | 30 · Comune | sala, giuseppe sala | pol |
 | Andrea Sironi | 60 · Rara | sironi | eco, biz |
 | Guido Tabellini | 60 · Rara | tabellini | eco |
 | Gianmario Verona | 60 · Rara | verona | eco |
@@ -921,6 +1180,11 @@ Domande:
 | Marco Tronchetti Provera | 60 · Rara | tronchetti, tronchetti provera | biz |
 | Emma Bonino | 60 · Rara | bonino | pol |
 | Marco Cappato | 60 · Rara | cappato | pol |
+| Giancarlo Giorgetti | 60 · Rara | giorgetti | pol |
+| Daniela Santanchè | 60 · Rara | santanche | pol |
+| Cecilia Sala | 60 · Rara | — | pop |
+| Urbano Cairo | 60 · Rara | cairo | biz |
+| Emma Marcegaglia | 60 · Rara | marcegaglia | biz |
 | Alberto Alesina | 85 · Chicca | alesina | eco |
 | Oriana Bandiera | 85 · Chicca | bandiera | eco |
 | Tommaso Padoa-Schioppa | 85 · Chicca | padoa schioppa, tps | eco, pol |
@@ -933,18 +1197,27 @@ Domande:
 | Valerio Massimo Manfredi | 85 · Chicca | manfredi, valerio manfredi | pop |
 | Vittorio Grilli | 85 · Chicca | grilli | eco, pol |
 | Fabrizio Saccomanni | 85 · Chicca | saccomanni | eco, pol |
+| Flavio Cattaneo | 85 · Chicca | cattaneo | biz |
+| Carlo Scognamiglio | 85 · Chicca | scognamiglio | pol |
+| Philippe Daverio | 85 · Chicca | daverio | pop |
+| Irene Tinagli | 85 · Chicca | tinagli | pol |
 | Andrea Enria | 100 · 30 e lode | enria | eco |
 | Carla Sozzani | 100 · 30 e lode | sozzani | pop |
 | Aimone di Savoia | 100 · 30 e lode | aimone, aimone di savoia | pop |
 | Vittorio Gallinari | 100 · 30 e lode | gallinari | pop |
 | Francesca Cornelli | 100 · 30 e lode | cornelli | eco |
 | Leopoldo Sabbatini (primo rettore) | 100 · 30 e lode | sabbatini | eco |
+| Marco Zanni | 100 · 30 e lode | zanni | pol |
+| Silvia Sardone | 100 · 30 e lode | sardone | pol |
+| Lara Comi | 100 · 30 e lode | comi | pol |
+| Pasquale Saraceno | 100 · 30 e lode | saraceno | eco |
+| Furio Cicogna | 100 · 30 e lode | cicogna | biz |
 
 Trappola: mario draghi, draghi → «Draghi non ha studiato in Bocconi (Sapienza e MIT).»
 
 Trappola: enrico letta, letta → «Letta non ha studiato in Bocconi.»
 
-### Sport (15 risposte)
+### Sport (23 risposte)
 
 Domande:
 
@@ -958,18 +1231,28 @@ Domande:
 | Correre per prendere il posto in biblioteca | 15 · Furbetto | correre in biblioteca, corsa al posto | — |
 | Basket | 30 · Comune | pallacanestro, basketball | bsc |
 | Pallavolo | 30 · Comune | volley, volleyball | bsc |
-| Calcio a 5 | 30 · Comune | calcetto, futsal, calcio a cinque | bsc |
+| Futsal | 30 · Comune | Calcio a 5, calcetto, futsal, calcio a cinque | bsc |
 | Corsa (pista indoor) | 30 · Comune | corsa, running, pista, atletica | bsc |
-| Calcio a 11 | 60 · Rara | calcio, football, soccer | — |
+| Rugby | 30 · Comune | — | — |
+| Calcio | 60 · Rara | Calcio a 11, calcio, football, soccer | — |
 | Tennis | 60 · Rara | — | — |
 | Vela | 60 · Rara | sailing | — |
 | Sci | 60 · Rara | ski, sciare | — |
+| Lacrosse | 60 · Rara | — | — |
+| Golf | 60 · Rara | — | — |
 | Surf | 85 · Chicca | — | — |
 | Badminton | 85 · Chicca | — | — |
 | Skateboard | 85 · Chicca | skate | — |
+| Pallanuoto | 85 · Chicca | water polo, waterpolo | — |
+| Canottaggio | 85 · Chicca | rowing, canottieri | — |
+| Ping pong | 85 · Chicca | tennistavolo, tennis tavolo, table tennis | — |
+| Cheerleading | 85 · Chicca | cheer, cheerleader | — |
 | Polo | 100 · 30 e lode | — | — |
+| Esports | 100 · 30 e lode | e sports, videogiochi, gaming | — |
 
 Trappola: scacchi, chess → «Gli scacchi hanno un club, ma qui chiediamo sport veri.»
+
+Trappola: pellicani, pellicano → «Pellicani sono tutte le squadre. Dimmi lo sport.»
 
 ### Eventi Bocconi (14 risposte)
 
@@ -994,11 +1277,101 @@ Domande:
 | Tornei intramural | 85 · Chicca | intramural, tornei interni | — |
 | Career fair di settore | 100 · 30 e lode | career fair di settore, fiera di settore | — |
 
+### Professori (45 risposte)
+
+Domande:
+
+- Dimmi un professore della Bocconi — regola: (vale anche ricercatore o assistente)
+
+| Risposta | Peso di partenza | Altri modi di scriverla | Etichette |
+|---|---|---|---|
+| Mario Monti | 10 · Banale | monti | — |
+| Francesco Billari | 10 · Banale | billari, rettore | — |
+| Tito Boeri | 30 · Comune | boeri | — |
+| Francesco Giavazzi | 30 · Comune | giavazzi | — |
+| Guido Tabellini | 30 · Comune | tabellini | — |
+| Gianmario Verona | 60 · Rara | verona | — |
+| Andrea Sironi | 60 · Rara | sironi | — |
+| Stefano Caselli | 60 · Rara | caselli | — |
+| Roberto Perotti | 60 · Rara | perotti | — |
+| Carlo Favero | 60 · Rara | favero, carlo ambrogio favero | — |
+| Marta Cartabia | 60 · Rara | cartabia | — |
+| Carlo Altomonte | 60 · Rara | altomonte | — |
+| Tommaso Monacelli | 60 · Rara | monacelli | — |
+| Nicola Gennaioli | 60 · Rara | gennaioli | — |
+| Luigi Einaudi | 60 · Rara | einaudi | — |
+| Massimo Marinacci | 85 · Chicca | marinacci | — |
+| Fabio Maccheroni | 85 · Chicca | maccheroni | — |
+| Gianmarco Ottaviano | 85 · Chicca | ottaviano | — |
+| Andrea Beltratti | 85 · Chicca | beltratti | — |
+| Vincenzo Galasso | 85 · Chicca | galasso | — |
+| Paola Profeta | 85 · Chicca | profeta | — |
+| Chiara Fumagalli | 85 · Chicca | fumagalli | — |
+| Elena Carletti | 85 · Chicca | carletti | — |
+| Francesco Corielli | 85 · Chicca | corielli | — |
+| Pierpaolo Battigalli | 85 · Chicca | battigalli | — |
+| Massimo Morelli | 85 · Chicca | morelli | — |
+| Maristella Botticini | 85 · Chicca | botticini | — |
+| Stefano Rossi | 85 · Chicca | rossi | — |
+| Massimiliano Marcellino | 85 · Chicca | marcellino | — |
+| Francesco Decarolis | 85 · Chicca | decarolis, de carolis | — |
+| Valentina Bosetti | 85 · Chicca | bosetti | — |
+| Andrea Fosfuri | 100 · 30 e lode | fosfuri | — |
+| Antonella Trigari | 100 · 30 e lode | trigari | — |
+| Massimo Guidolin | 100 · 30 e lode | guidolin | — |
+| Francesco Saita | 100 · 30 e lode | saita | — |
+| Alberto Grando | 100 · 30 e lode | grando | — |
+| Dirk Hovy | 100 · 30 e lode | hovy | — |
+| Michele Polo | 100 · 30 e lode | polo | — |
+| Emanuele Borgonovo | 100 · 30 e lode | borgonovo | — |
+| Antonella Carù | 100 · 30 e lode | caru | — |
+| Erika Deserranno | 100 · 30 e lode | deserranno | — |
+| Igor Pruenster | 100 · 30 e lode | pruenster, prunster | — |
+| Riccardo Zecchina | 100 · 30 e lode | zecchina | — |
+| Severino Salvemini | 100 · 30 e lode | salvemini | — |
+| Pietro Veronesi | 100 · 30 e lode | veronesi | — |
+
+Trappola: draghi, mario draghi → «Draghi non ha insegnato in Bocconi.»
+
+### Muro delle donazioni (24 risposte)
+
+Domande:
+
+- Dimmi un nome sul muro delle donazioni Bocconi
+
+| Risposta | Peso di partenza | Altri modi di scriverla | Etichette |
+|---|---|---|---|
+| Del Vecchio | 10 · Banale | leonardo del vecchio, fondazione del vecchio, fondazione leonardo del vecchio | — |
+| Ferrero | 30 · Comune | — | — |
+| Deutsche Bank | 30 · Comune | db | — |
+| Intesa Sanpaolo | 30 · Comune | intesa | — |
+| Eni | 30 · Comune | — | — |
+| Generali | 60 · Rara | generali assicurazioni | — |
+| EY | 60 · Rara | ernst & young | — |
+| KPMG | 60 · Rara | — | — |
+| Campari | 60 · Rara | campari group | — |
+| De Agostini | 60 · Rara | — | — |
+| Fondazione Agnelli | 60 · Rara | agnelli | — |
+| Carlo De Benedetti | 85 · Chicca | de benedetti | — |
+| BNL | 85 · Chicca | bnp paribas, bnl bnp paribas | — |
+| Algebris | 85 · Chicca | — | — |
+| AXA | 85 · Chicca | axa research fund | — |
+| AIDAF | 100 · 30 e lode | — | — |
+| Fondazione Boroli | 100 · 30 e lode | boroli | — |
+| Fondazione Merloni | 100 · 30 e lode | merloni | — |
+| Fondazione Invernizzi | 100 · 30 e lode | invernizzi | — |
+| Parazzini | 100 · 30 e lode | enrico parazzini | — |
+| Abbagnano | 100 · 30 e lode | carlo abbagnano | — |
+| Beccalli | 100 · 30 e lode | carlo beccalli | — |
+| Bronzini Vender | 100 · 30 e lode | carlo bronzini vender | — |
+| Dondena | 100 · 30 e lode | alberto dondena | — |
+<!-- risposte:fine -->
+
 ## 6. Da dove vengono i dati
 
 | Cosa | Fonte |
 |---|---|
-| Regole di Krillion | [dear-passengers.com/play/krillion](https://dear-passengers.com/play/krillion/) |
+| Modello Krillion | [krillion.cc](https://krillion.cc/), [regole](https://dear-passengers.com/play/krillion/) |
 | Corsi triennali (nomi nuovi) | [unibocconi.it – Lauree triennali](https://www.unibocconi.it/it/corsi-di-studio/lauree-triennali) |
 | Corsi triennali (sigle) | [unibocconi.it – Undergraduate School](https://unibocconi.it/en/about-us/organization/schools/undergraduate-school), documenti SUA dei singoli corsi |
 | Esami | [Esami non riconoscibili, trienni 2025-26 (PDF)](https://didattica.unibocconi.it/feed_front/allegati/Esami_non_riconoscibili_Trienni_guida_2025-2620251009102524.pdf), learning outcomes CLEAM 2024-25 |
@@ -1006,51 +1379,50 @@ Domande:
 | Aula Foglia | [News Bocconi, 2011](https://www.unibocconi.it/it/news/al-velodromo-unaula-dedicata-ad-antonio-foglia) |
 | Aule N38 e N39 | [News Bocconi – "Non chiamatele aule"](https://www.unibocconi.it/it/news/non-chiamatele-aule) |
 | Mensa e bar del campus | [unibocconi.it – Punti ristoro](https://www.unibocconi.it/it/entrare-bocconi/corsi-di-laurea-triennale-e-giurisprudenza/agevolazioni/punti-ristoro-aa-2027-28), [Dining areas](https://www.unibocconi.it/en/programs/current-students/dining-areas) |
-| Locali dove mangiare vicino | [Food guide di B.Lab](https://s3.blabbocconi.it/guide/GUIDE%20DISCOVERY/FOOD%20GUIDE%20ENG%20(1).pdf), guida per studenti internazionali (Taxi Blues, Momondo), recensioni Wanderlog (Bocconi Giusti), blog studenti (Green Mill), TripAdvisor (Delicious Baobing) |
+| Locali dove mangiare vicino | [Food guide di B.Lab](https://s3.blabbocconi.it/guide/GUIDE%20DISCOVERY/FOOD%20GUIDE%20ENG%20(1).pdf), [Wikivoyage – Quartiere Bocconi](https://it.wikivoyage.org/wiki/Quartiere_Bocconi_(Milano)), [Puntarella Rossa](https://www.puntarellarossa.it/2019/10/07/pausa-pranzo-bocconi-milano/), [Conosco un Posto](https://www.conoscounposto.com/pausa-pranzo-bocconi/), [TheFork – Bocconi](https://www.thefork.it/ristoranti/milano-c348156/bocconi-a1165), guida per studenti internazionali, Wanderlog, TripAdvisor |
+| Mense, aule studio, serate (aggiunte del 4 dicembre) | Indicazioni di chi studia in Bocconi: Mensa Sarfatti sotto i Leoni, Mensa Rettoria, Bar SDA, Cubi Sarfatti, Rettoria, TOM, Gattopardo, Officine Sbiellate, Patushino, Positano Street, Fahrad |
 | Biblioteca | [lib.unibocconi.it](https://lib.unibocconi.it/en/screens/join-library), [Named study rooms](https://lib.unibocconi.it/en/screens/named-study-rooms) |
-| Residenze | [unibocconi.it – Alloggi](https://www.unibocconi.it/it/studenti-iscritti/alloggi-campus), [Housing](https://www.unibocconi.it/alloggi) (Villaggio Olimpico, Aparto Giovenale) |
+| Residenze | [unibocconi.it – Alloggi](https://www.unibocconi.it/it/studenti-iscritti/alloggi-campus), [Housing](https://www.unibocconi.it/alloggi) |
 | Edifici | [unibocconi.it – Edifici](https://unibocconi.it/en/campus/buildings-and-classrooms/buildings), Wikipedia (Velodromo) |
 | Associazioni | [unibocconi.it – Elenco delle associazioni](https://unibocconi.it/it/studenti-iscritti/campus-life/attivita-studentesche/elenco-delle-associazioni) |
-| Modelli e teoremi | Programmi standard dei corsi del primo anno (micro, macro, matematica, statistica): nessuna fonte Bocconi specifica |
-| Aziende per lo stage | Elenco di aziende note; nessuna fonte che confermi gli stage per ciascuna |
+| Aperitivo e serate | Zero.eu, Sluurpy, PosDo, Spotahome, Foursquare, Milan Airports (locali entro 500 m dal campus) |
+| Modelli e teoremi | Programmi standard dei corsi del primo anno: nessuna fonte Bocconi specifica |
+| Aziende per lo stage | Elenco di aziende note: nessuna fonte che confermi gli stage |
 | Lauree magistrali | [unibocconi.it – Classi e posti MSc](https://www.unibocconi.it/it/entrare-bocconi/corsi-di-laurea-magistrale/ammissione/classi-e-posti-msc) |
 | Exchange | [Brochure exchange triennali 2025-26 (PDF)](https://unibocconi.it/sites/default/files/Brochure%20Undergraduate-2025_26.pdf) |
-| Bocconiani famosi | [Wikipedia – Bocconi University](https://en.wikipedia.org/wiki/Bocconi_University) (alumni, docenti, rettori) |
-| Sport | [News Bocconi sul Bocconi Sport Center](https://www.unibocconi.it/it/news/lo-sport-bocconi-ha-una-casa-tutta-nuova), [Each their own sport](https://unibocconi.it/en/news/each-their-own-sport) |
-| Eventi | [Bocconi&Jobs](https://www.unibocconi.it/it/studenti-iscritti/career-services/incontrare-gli-employer/bocconijobs), [Open Day](https://www.unibocconi.it/it/eventi/open-day), news Bocconi (Bocconi Run, Associazioni in Mostra) |
-| Modello Krillion | [krillion.cc](https://krillion.cc/) |
-| Aperitivo e serate | Zero.eu (locali entro 500 m: Vipi, VIVA, Gattullo, Mo.Sto, La Boutique del panino e della birra), Sluurpy (Maravea), PosDo (Dahlia Lab), Spotahome (Lime Light, Magazzini Generali), Foursquare/Flawless (Fonderie Milanesi, Lacerba, The Spirit), Milan Airports (Pravda) |
+| Bocconiani famosi | [Wikipedia – Bocconi University](https://en.wikipedia.org/wiki/Bocconi_University), [EduRank](https://edurank.org/uni/bocconi-university/alumni), [Bocconi People](https://unibocconi.it/en/about-us/history-and-identity/history-and-mission/bocconi-people) |
+| Professori | [Economics – people](https://economics.unibocconi.eu/people), [Finance – people](https://finance.unibocconi.eu/people), [Elenco docenti](https://didattica.unibocconi.eu/docenti/proff_ord_alfa.php), [Professori emeriti](https://www.unibocconi.it/en/faculty-and-research/faculty/emeritus-professors), [Rettorato](https://www.unibocconi.it/en/about-us/organization/rectorate), [Consiglio di amministrazione](https://www.unibocconi.it/en/about-us/organization/university-board) |
+| Muro delle donazioni | [Bocconi Giving – aziende e fondazioni](https://giving.unibocconi.it/en/celebrating-our-donors/corporations-and-foundations), [alumni e privati](https://giving.unibocconi.it/en/celebrating-our-donors/alumni-and-individuals) |
+| Sport | [News Bocconi sul Bocconi Sport Center](https://www.unibocconi.it/it/news/lo-sport-bocconi-ha-una-casa-tutta-nuova), [Each their own sport](https://unibocconi.it/en/news/each-their-own-sport), [Bocconi Sport Team – Varsity Teams](https://www.bocconisport.eu/en/root-for-us) |
+| Eventi | [Bocconi&Jobs](https://www.unibocconi.it/it/studenti-iscritti/career-services/incontrare-gli-employer/bocconijobs), [Open Day](https://www.unibocconi.it/it/eventi/open-day), news Bocconi |
 
-## 7. Cose da verificare
+## 7. Da fare e da verificare
 
-- **Exchange**: l'elenco viene dalla brochure triennale 2025-26 (manca la parte del Giappone oltre Keio, Nagoya, Ritsumeikan, Waseda). Le partnership cambiano ogni anno.
-- **Aziende**: è un elenco di aziende note, non una lista di dove i bocconiani fanno davvero lo stage.
-- **Bocconiani famosi**: presi dall'elenco di Wikipedia, che mescola alumni, docenti e chi ha frequentato senza laurearsi (es. Chiara Ferragni). Draghi e Letta sono trappole: non hanno studiato in Bocconi.
-- **Sport**: oltre a quelli del Bocconi Sport Center (nuoto, fitness, basket, pallavolo, calcio a 5, corsa) ho messo quelli delle associazioni e delle squadre; padel, rugby e altri non sono confermati.
-- **Rarità dal vivo**: funziona solo per chi ha accesso in scrittura all'artifact (vedi sezione 2). Per un gioco davvero aperto serve un backend pubblico.
+- **Da fare in Supabase** (chi ha la dashboard, nel SQL Editor):
+  1. Rilanciare `supabase/schema.sql`: serve perché le partite senza soprannome vengano salvate e contino per la rarità. Non cancella dati.
+  2. Nascondere il nome di prova: `update public.plays set hidden = true where name = 'Giacomo villa';`
+- **Tutti i pesi** sono stime: con la rarità dal vivo pesano sempre meno.
+- **Exchange**: elenco dalla brochure 2025-26; le partnership cambiano ogni anno.
+- **Aziende**: elenco di aziende note, non di dove i bocconiani fanno davvero lo stage.
+- **Bocconiani famosi**: le fonti mescolano alumni, docenti e chi ha frequentato senza laurearsi. Draghi e Letta sono trappole.
+- **Professori**: alcuni nomi (Verona, Marinacci, Maccheroni, Profeta, Pruenster, Zecchina) non sono confermati sulle pagine lette.
+- **Muro delle donazioni**: i nomi vengono dall'elenco online di Bocconi Giving, non dal muro vero: vanno controllati con una foto del muro.
+- **Sport**: padel, rugby e altri non sono confermati.
+- **Corsi**: dal 2027-28 ci sono nomi nuovi; valgono sia le sigle vecchie sia i nomi nuovi, ma non è confermato quale nome nuovo corrisponda a quale sigla.
+- **Locali**: aprono e chiudono spesso, vanno ricontrollati.
 
-- **Tutti i pesi** sono stimati (sezione 4).
-- **Corsi**: dal 2027-28 il sito usa nomi nuovi (BSc in Management, Finance, Economics, Management and Computer Science, Management for the Arts and Cultures). Nel gioco valgono sia le sigle vecchie sia i nomi nuovi, come risposte separate. Non è confermato quale nome nuovo corrisponda a quale sigla (es. Economics = BESS?). CLEF compare nei report 2024-25 ma non più nell'elenco nuovo.
-- **GUD**: la guida di B.Lab lo chiama "bar ufficiale" dentro un edificio Bocconi, ma non dice quale.
-- **Financial Market Data Room**: il sito italiano la mette in Sarfatti 25 (seminterrato), quello inglese in Roentgen 1 (piano terra). Nel gioco non ha un edificio.
-- **Aula Foglia**: si sa che è nel Velodromo, non quale numero N.
-- **Locali**: aperture e chiusure cambiano spesso, va controllato che siano ancora aperti (soprattutto Lime Light).
-- **Biblioteca**: gli orari serali non sono chiari, quindi manca una domanda tipo "dove studiare dopo le 22".
-- **Esami**: nomi e anni cambiano tra coorti. Alcuni esami generici (Marketing, Finanza aziendale, Lingua straniera) non vengono da una fonte Bocconi precisa.
+## 8. Decisioni prese
 
-## 8. Decisioni prese finora
-
-- Formato: pagina HTML pubblicata come artifact su claude.ai (con database per la rarità) + questa repo (`index.html` + `data.js`).
-- Nome: **Bocconillion**. Repo: `amendolamikel77-afk/Bokkilion` (pubblica).
-- Categorie: 5 iniziali + 4 della v1 + 7 della v2 (scelte: 1, 2, 3, 4, 5, 7, 8 della lista proposta). Scartate per ora: funzioni Excel/Python, come arrivi in Bocconi, frasi da sessione.
-- v2 costruita sul modello di Krillion: appello numerato, rarità dalla folla, livello Furbetto, sfida, archivio, registro.
-- Pesi: mie stime, usati come punto di partenza della rarità dal vivo.
+- Nome **Bokkillion**. Stile pixel e punteggio-orario di Giack; rarità dalla folla, livelli (con Furbetto 15), database e classifica di Mikel.
+- Categorie di Mikel + quelle di Giack (professori, muro delle donazioni, più posti dove mangiare, squadre sportive) + le sue correzioni.
+- Solo appello del giorno, Classifica e Archivio: niente partita libera né sfida.
+- Soprannome facoltativo, chiesto solo a fine appello.
+- Pagina iniziale pulita come Krillion, senza testi lunghi; niente libretto durante il gioco.
+- Appello #1 = 4 dicembre 2026. Tolta la domanda su sigle e gergo; "Dimmi un bocconiano famoso" senza limiti.
 
 ## 9. Prossimi passi possibili
 
-1. **Far giocare gli amici**: condividere l'artifact da claude.ai invitandoli come Editor, così le loro risposte contano per la rarità.
-2. **Backend pubblico** (es. Supabase o Firebase) + GitHub Pages, per avere la rarità vera senza account Claude.
+1. **Rivedere i pesi** con chi studia in Bocconi, a partire da aziende, locali e associazioni.
+2. **Più domande per categoria**, così l'appello si ripete meno.
 3. **Pagina "Risposte"** come quella di Krillion: cosa hanno risposto tutti negli appelli chiusi.
-4. **Rivedere i pesi** di partenza con chi studia in Bocconi, a partire da aziende, locali e associazioni.
-5. **Più domande per categoria**, così l'appello si ripete meno.
-6. **Stanza multigiocatore** in tempo reale, come le private room di Krillion.
+4. **Stanza multigiocatore** in tempo reale, come le private room di Krillion.

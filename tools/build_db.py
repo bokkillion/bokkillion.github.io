@@ -37,7 +37,7 @@ window.BOCC_FILTER={{isBad,nameProblem,norm}};
 (ROOT / "filter.js").write_text(js)
 
 arr = lambda xs: "array[" + ",".join("'" + x + "'" for x in xs) + "]::text[]"
-sql = f"""-- Bocconillion: database su Supabase. Generato da tools/build_db.py.
+sql = f"""-- Bokkillion: database su Supabase. Generato da tools/build_db.py.
 -- Incollalo tutto nel SQL Editor di Supabase e premi Run. Si può rieseguire senza perdere dati.
 
 -- 1. Tabella delle partite. Nessuno la legge o la scrive direttamente: solo le funzioni qui sotto.

@@ -1,4 +1,4 @@
--- Bocconillion: database su Supabase. Generato da tools/build_db.py.
+-- Bokkillion: database su Supabase. Generato da tools/build_db.py.
 -- Incollalo tutto nel SQL Editor di Supabase e premi Run. Si può rieseguire senza perdere dati.
 
 -- 1. Tabella delle partite. Nessuno la legge o la scrive direttamente: solo le funzioni qui sotto.
