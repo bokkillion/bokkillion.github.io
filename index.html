@@ -379,7 +379,7 @@ function pick(rand,pool){
 let S=null,timer=null,pending=null,revId=0,VIEW='home';
 // Solo appello del giorno (o un appello passato dall'archivio): stesse 7 domande per tutti in quel giorno.
 function newGame(opt){opt=opt||{};const date=opt.date||today();
-  S={mode:'daily',date,replay:!!opt.replay,ps:pick(rng('bocc'+date),DEFAULT.prompts),i:0,res:[],phase:'play'};
+  S={mode:'daily',date,replay:!!opt.replay,ps:pick(rng('bokk'+date),DEFAULT.prompts),i:0,res:[],phase:'play'};
   CROWD.on=false;loadCounts(S.ps.map(pk));show('game');BK.set(0,false);startQ()}
 function startQ(){S.deadline=Date.now()+DUR;S.phase='play';pending=null;render();tick()}
 function tick(){clearInterval(timer);timer=setInterval(()=>{if(!S||S.phase!=='play')return clearInterval(timer);const left=S.deadline-Date.now(),bar=$('tbar');if(bar){bar.firstChild.style.width=Math.max(0,left/DUR*100)+'%';bar.classList.toggle('low',left<6000);$('secs').textContent=Math.max(0,Math.ceil(left/1000))+' s'}if(left<=0){clearInterval(timer);answer(null,'Tempo scaduto')}},100)}
