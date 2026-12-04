@@ -1,4 +1,4 @@
-# Bocconillion
+# Bokkillion
 
 Un gioco tipo [Krillion](https://krillion.cc/) a tema triennale Bocconi: l'**appello quotidiano** con 7 domande, 25 secondi ciascuna. Più la risposta è rara, più a lungo resti a studiare.
 

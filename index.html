@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bocconillion</title>
+<title>Bokkillion</title>
 <meta name="description" content="L’appello quotidiano: 7 domande sulla vita in Bocconi, 25 secondi ciascuna. Vince la risposta più rara. Gioco non ufficiale.">
 <meta name="theme-color" content="#2f3f7c">
-<meta property="og:title" content="Bocconillion">
+<meta property="og:title" content="Bokkillion">
 <meta property="og:description" content="7 domande sulla Bocconi, 25 secondi. Più rara è la risposta, più a lungo resti a studiare.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%230e1430'/%3E%3Cpath fill='%23ffd36b' d='M4 3h6v1h1v3h-1v1h1v4h-1v1H4zM6 5v2h3V5zm0 4v2h3V9z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -51,7 +51,7 @@ h1 small{display:block;font-family:'Instrument Sans',system-ui,sans-serif;font-s
 <header>
   <div class="wrap">
     <div class="hd">
-      <h1>Bocconillion<small>Una giornata sui libri in Bocconi. Più rara è la risposta, più a lungo resti a studiare.</small><span class="live" id="live"></span></h1>
+      <h1>Bokkillion<small>Una giornata sui libri in Bocconi. Più rara è la risposta, più a lungo resti a studiare.</small><span class="live" id="live"></span></h1>
     </div>
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" id="tab-home" aria-selected="true">Appello del giorno</button>
@@ -246,7 +246,7 @@ textarea.field{min-height:120px;font:13px/1.4 ui-monospace,monospace}
 </footer>
 <div class="dlg" id="nameDlg" hidden role="dialog" aria-modal="true" aria-labelledby="nameTitle">
   <form class="card" id="nameForm" autocomplete="off">
-    <div class="meta"><span>Bocconillion</span><span class="cat">classifica pubblica</span></div>
+    <div class="meta"><span>Bokkillion</span><span class="cat">classifica pubblica</span></div>
     <h2 id="nameTitle">Come ti chiami in classifica?</h2>
     <p class="sub" style="margin:0 0 14px">Usa un soprannome: lo vedono tutti. Niente parolacce, insulti o nomi di altri. Vale dal prossimo appello.</p>
     <label for="nameIn" class="sub" style="font-size:14px;font-weight:700">Soprannome (2-20 caratteri)</label>
@@ -484,7 +484,7 @@ function renderLib(){
   BK.set(total(),true)}
 function shareText(){const pt=total();
   const r=S.net&&S.net.rank?` · ${S.net.rank}° su ${S.net.total}`:'';
-  return `Bocconillion #${dayNum(S.date)} · libri chiusi alle ${BK.at(pt)}${r}\n${S.res.map(r=>tier(r.w).e).join('')}\n${pt} punti · ${base()}`}
+  return `Bokkillion #${dayNum(S.date)} · libri chiusi alle ${BK.at(pt)}${r}\n${S.res.map(r=>tier(r.w).e).join('')}\n${pt} punti · ${base()}`}
 function base(){return CFG.siteUrl||(location.origin+location.pathname)}
 async function copy(txt,el){try{await navigator.clipboard.writeText(txt);el.textContent='Copiato. Mandalo nel gruppo.'}catch(e){el.textContent=txt}}
 function netLine(){const n=S.net||{};

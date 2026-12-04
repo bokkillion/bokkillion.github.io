@@ -1,4 +1,4 @@
-/* Bocconillion: categorie, domande, risposte e pesi di partenza.
+/* Bokkillion: categorie, domande, risposte e pesi di partenza.
    Pesi: 10 Banale, 15 Furbetto (fisso), 30 Comune, 60 Rara, 85 Chicca, 100 30 e lode.
    Con i dati dei giocatori, la rarità vera sostituisce piano piano questi pesi.
    Unione della versione di Mikel (categorie, pesi, rarità) con quella di Giack (nomi corti, alias, risposte e categorie in più).

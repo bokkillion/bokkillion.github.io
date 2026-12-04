@@ -1,4 +1,4 @@
-/* Bocconillion · la giornata di studio
+/* Bokkillion · la giornata di studio
    Ogni punto manda avanti l'orologio: si parte alle 7:00 di mattina.
    Tutte risposte "Rara" (420 punti) = si chiude alle 17:00.
    Tutte "Chicca" (595) = mezzanotte. Tutte "30 e lode" (700) = notte in bianco, alba alle 7:00.
