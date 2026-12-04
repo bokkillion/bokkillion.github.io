@@ -426,8 +426,9 @@ function sideHome(){
   return `<div class="lib"><h2>Il tuo registro<span class="c">in questo browser</span></h2>${statsHtml()}
    <div class="cd">Prossimo appello tra <b class="cdv">${untilMidnight()}</b></div></div>
    <div class="lib"><h2>Classifica di oggi<button class="linkbtn" id="seeBoard">vedi tutta</button></h2><ol class="board" id="miniBoard"><li><span></span><span class="sub">${ONLINE?'Carico…':'La classifica non è disponibile qui.'}</span></li></ol></div>`}
-const HIDE=new Set(['giacomovilla']);
-function cleanRows(rows){const ok=(rows||[]).filter(r=>!HIDE.has(K(r.name)));ok.forEach(r=>{r.pos=ok.filter(x=>Number(x.score)>Number(r.score)).length+1});ok.gone=(rows||[]).length-ok.length;return ok}
+// nomi nascosti dalla classifica: basta che il nome li contenga (minuscole, senza spazi né accenti)
+const HIDE=['giacomovilla'];
+function cleanRows(rows){const ok=(rows||[]).filter(r=>!HIDE.some(h=>K(r.name).includes(h)));ok.forEach(r=>{r.pos=ok.filter(x=>Number(x.score)>Number(r.score)).length+1});ok.gone=(rows||[]).length-ok.length;return ok}
 function boardRows(rows,me){return rows.map(r=>{const sc=Number(r.score)||0,isMe=me&&me.rank===r.pos&&me.score===r.score&&r.name===NAME;
   return `<li class="${isMe?'me':''}"><span class="p">${Number(r.pos)||''}</span><span class="nm">${esc(r.name)}${isMe?' <span class="sub">(tu)</span>':''}</span><span class="vt">${esc(BK.at(sc))}</span><span class="sc">${sc}</span></li>`}).join('')}
 async function fillMini(id,day,n){const el=$(id);if(!el||!ONLINE)return;
