@@ -404,4 +404,5 @@ h1 .live:empty{display:none}
 
 /* firma dei creatori, in alto a destra come la firma su un quadro */
 .sig{position:absolute;top:2px;right:max(1.2vw,10px);z-index:3;font-family:Caveat,"Segoe Script","Bradley Hand",cursive;font-weight:700;font-size:22px;line-height:1;letter-spacing:.03em;color:rgb(255 255 255/.88);text-shadow:1px 1px 0 rgb(14 20 48/.7);transform:rotate(-6deg);transform-origin:right top;pointer-events:none;user-select:none}
-@media(max-width:640px){.sig{font-size:17px;top:1px;right:8px}.hd{padding-top:20px}}
+header .hd{padding-top:28px}
+@media(max-width:640px){.sig{font-size:17px;top:2px;right:8px}header .hd{padding-top:22px}}
