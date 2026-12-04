@@ -375,11 +375,14 @@ function pick(rand,pool){
   const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const cats=sh([...new Set(ps.map(p=>p.c))]).slice(0,7),out=cats.map(c=>sh(ps.filter(x=>x.c===c))[0]);
   for(const p of sh(ps)){if(out.length>=7)break;if(!out.includes(p)&&out.filter(x=>x.c===p.c).length<2)out.push(p)}
+  // domande tolte: al loro posto un'altra di una categoria non ancora uscita (le altre restano uguali)
+  out.forEach((p,i)=>{if(DROP.has(p.q)){const alt=sh(ps).find(x=>!DROP.has(x.q)&&!out.some(o=>o.c===x.c));if(alt)out[i]=alt}});
   return out}
+const DROP=new Set(['Dimmi una parola o una sigla che capisce solo chi studia in Bocconi']);
 let S=null,timer=null,pending=null,revId=0,VIEW='home';
 // Solo appello del giorno (o un appello passato dall'archivio): stesse 7 domande per tutti in quel giorno.
 function newGame(opt){opt=opt||{};const date=opt.date||today();
-  S={mode:'daily',date,replay:!!opt.replay,ps:pick(rng('bokk'+date),DEFAULT.prompts),i:0,res:[],phase:'play'};
+  S={mode:'daily',date,replay:!!opt.replay,ps:pick(rng('bocc'+date),DEFAULT.prompts),i:0,res:[],phase:'play'};
   CROWD.on=false;loadCounts(S.ps.map(pk));show('game');BK.set(0,false);startQ()}
 function startQ(){S.deadline=Date.now()+DUR;S.phase='play';pending=null;render();tick()}
 function tick(){clearInterval(timer);timer=setInterval(()=>{if(!S||S.phase!=='play')return clearInterval(timer);const left=S.deadline-Date.now(),bar=$('tbar');if(bar){bar.firstChild.style.width=Math.max(0,left/DUR*100)+'%';bar.classList.toggle('low',left<6000);$('secs').textContent=Math.max(0,Math.ceil(left/1000))+' s'}if(left<=0){clearInterval(timer);answer(null,'Tempo scaduto')}},100)}
@@ -499,11 +502,9 @@ function nameBox(){const n=S.net||{};if(S.replay||!ONLINE||!(n.state==='ask'||n.
 function renderEnd(){
   const pt=total(),st=$('stage'),m=BK.toMin(pt);BK.set(pt,false);
   const rows=S.ps.map((q,i)=>{const r=S.res[i]||{n:'—',w:0},key=pk(q),c=catOf(q.c);
-    const pool=c?c.answers.filter(a=>fits(q,a)&&a.w!==15).map(a=>({a,t:tierOf(key,a),cc:crowdOf(key,a).c})).sort((x,y)=>y.t-x.t||x.cc-y.cc):[];
-    const best=pool[0]||null;
     const crowd=r.id?(r.on&&r.N>=3?`detta da ${r.c} su ${r.N} giocatori`:'peso di partenza'):'';
     return `<li><span class="qq">${i+1}. ${esc(q.q)}${q.r?' ('+esc(q.r)+')':''}</span><span class="aa">${esc(r.n)}</span><span class="pill t${r.w}">${r.w?esc(tier(r.w).n)+' · '+r.w:'0'}</span>
-      <span class="cc">${crowd?esc(crowd)+' · ':''}${best?'La più rara: '+esc(best.a.n):''}</span></li>`}).join('');
+      <span class="cc">${crowd?esc(crowd):''}</span></li>`}).join('');
   st.innerHTML=`<div class="end"><div class="meta"><span>${esc(modeLabel())} · ${esc(nice(S.date))}</span><span class="cat">${pt} su 700</span></div>
     <div class="dayend" id="dayEnd"></div>
     <div class="squares" aria-label="Riepilogo a quadratini">${S.res.map(r=>tier(r.w).e).join('')}</div>
