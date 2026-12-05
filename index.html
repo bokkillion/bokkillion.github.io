@@ -300,8 +300,10 @@ function osa(a,b,max){const m=a.length,n=b.length;if(Math.abs(m-n)>max)return ma
     if(pp&&i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])c[j]=Math.min(c[j],pp[j-2]+1);if(c[j]<low)low=c[j]}if(low>max)return max+1;pp=p;p=c}return p[n]}
 function idx(a){const sig=a.n+'|'+a.a.join('|');if(a._sig===sig)return a;const k=aKeys(a);a._k=new Set(k);a._l=[...new Set(k.map(loose))];a._t=[a.n,...a.a].map(toks).filter(t=>t.length);a._sig=sig;return a}
 function tokQ(x,y){if(x===y)return 1;if(x.length<4||y.length<3)return 0;if(/\d/.test(x)||/\d/.test(y))return 0;if(y.startsWith(x))return x.length/y.length>=.5?x.length/y.length:0;const L=y.length>=8?2:1;return x[0]===y[0]&&osa(x,y,L)<=L?.85:0}
-function cands(cat,text){
+function cands(cat,text,p){
   const ks=keysOf(text),ls=[...new Set([...ks].map(loose))],tin=toks(text),out=[];
+  // le parole della domanda stessa (es. "seminario" in "Dimmi un seminario…") non bastano da sole: altrimenti escono tutte le risposte
+  const qt=p?toks(p.q+' '+[].concat(p.tag||[]).join(' ')):[],spec=tin.filter(x=>x.length>=4&&!qt.some(y=>tokQ(x,y)>0||tokQ(y,x)>0));
   for(const a0 of cat.answers){const a=idx(a0);let s=0;
     if([...ks].some(k=>a._k.has(k)))s=1;
     else if(ls.some(l=>a._l.includes(l)))s=.97;
@@ -311,7 +313,7 @@ function cands(cat,text){
           if(!dig&&!/\d/.test(al)&&l.length>=5){const L=lim(Math.min(l.length,al.length)),d=osa(l,al,L);if(d<=L)s=Math.max(s,.95-.07*d)}
           if(!dig&&l.length>=5&&al.startsWith(l)&&l.length/al.length>=.6)s=Math.max(s,.6+.35*l.length/al.length);
           if(al.length>=5&&l.startsWith(al))s=Math.max(s,.72+.2*al.length/l.length)}}
-      if(tin.length&&tin.some(x=>x.length>=4))for(const T of a._t){const q=tin.map(x=>Math.max(0,...T.map(y=>tokQ(x,y))));if(q.every(v=>v>0)){s=Math.max(s,.6+.3*Math.min(1,q.reduce((u,v)=>u+v,0)/T.length))}}}
+      if(spec.length)for(const T of a._t){const q=tin.map(x=>Math.max(0,...T.map(y=>tokQ(x,y))));if(q.every(v=>v>0)){s=Math.max(s,.6+.3*Math.min(1,q.reduce((u,v)=>u+v,0)/T.length))}}}
     if(s>=.6)out.push({a:a0,s})}
   return out.sort((x,y)=>y.s-x.s)}
 function check(p,a,used){if(!fits(p,a))return{err:p.r?'Esiste, ma non rispetta la regola tra parentesi.':'Esiste, ma non è quello che ti ho chiesto.'};if(used.includes(a.id))return{err:'L’hai già usata in questa partita.'};return{ok:a}}
@@ -319,7 +321,7 @@ function judge(p,text,used){
   const cat=catOf(p.c),ks=keysOf(text);
   if(!K(text))return{err:'Scrivi qualcosa, o passa.'};
   for(const tr of cat.traps||[])if(tr.a.some(x=>ks.has(K(x))))return{err:tr.m};
-  const C=cands(cat,text);if(!C.length)return{miss:true};
+  const C=cands(cat,text,p);if(!C.length)return{miss:true};
   const okC=C.filter(c=>fits(p,c.a)&&!used.includes(c.a.id));
   if(C[0].s===1&&!okC.some(c=>c.s===1))return check(p,C[0].a,used);
   if(C[0].s>=.86&&!okC.includes(C[0])&&(!okC.length||okC[0].s<=C[0].s-.1))return check(p,C[0].a,used);
@@ -380,10 +382,31 @@ function pick(rand,pool){
   out.forEach((p,i)=>{if(DROP.has(p.q)){const alt=sh(ps).find(x=>!DROP.has(x.q)&&!out.some(o=>o.c===x.c));if(alt)out[i]=alt}});
   return out}
 const DROP=new Set(['Dimmi una parola o una sigla che capisce solo chi studia in Bocconi']);
+// Appelli scelti a mano: per quel giorno le 7 domande sono queste, nell'ordine scritto (domanda e regola tra parentesi, come nel gioco).
+// Se una non si trova (refuso), al suo posto ne esce una a caso di una categoria non ancora usata. Non cambiare i giorni già passati.
+const PICKS={
+  '2026-12-06':[
+    'Dimmi dove fare colazione prima di lezione',
+    'Dimmi un professore della Bocconi (vale anche ricercatore o assistente)',
+    'Dimmi un posto dove studiare in Bocconi (non la biblioteca)',
+    'Dimmi un bocconiano famoso',
+    'Dimmi una società di consulenza (niente McKinsey, BCG o Bain)',
+    'Dimmi dove si fa serata da bocconiani',
+    'Dimmi un nome sul muro delle donazioni Bocconi'
+  ]
+};
+function dayPrompts(date){
+  const rand=rng('bocc'+date),auto=pick(rand,DEFAULT.prompts),want=PICKS[date];if(!want)return auto;
+  const ok=p=>catOf(p.c)&&catOf(p.c).answers.some(a=>fits(p,a)),label=p=>K(p.q+(p.r?' ('+p.r+')':''));
+  const out=want.map(w=>DEFAULT.prompts.find(p=>ok(p)&&label(p)===K(w))||null);
+  out.forEach((p,i)=>{if(!p){console.warn('Bokkillion: domanda scelta non trovata:',want[i]);out[i]=auto.find(x=>!out.includes(x)&&!out.some(o=>o&&o.c===x.c))||auto.find(x=>!out.includes(x))}});
+  for(const x of auto){if(out.length>=7)break;if(!out.includes(x)&&!out.some(o=>o.c===x.c))out.push(x)}
+  for(const x of auto){if(out.length>=7)break;if(!out.includes(x))out.push(x)}
+  return out.slice(0,7)}
 let S=null,timer=null,pending=null,revId=0,VIEW='home';
 // Solo appello del giorno (o un appello passato dall'archivio): stesse 7 domande per tutti in quel giorno.
 function newGame(opt){opt=opt||{};const date=opt.date||today();
-  S={mode:'daily',date,replay:!!opt.replay,ps:pick(rng('bocc'+date),DEFAULT.prompts),i:0,res:[],phase:'play'};
+  S={mode:'daily',date,replay:!!opt.replay,ps:dayPrompts(date),i:0,res:[],phase:'play'};
   CROWD.on=false;loadCounts(S.ps.map(pk));show('game');BK.set(0,false);startQ()}
 function startQ(){S.deadline=Date.now()+DUR;S.phase='play';pending=null;render();tick()}
 function tick(){clearInterval(timer);timer=setInterval(()=>{if(!S||S.phase!=='play')return clearInterval(timer);const left=S.deadline-Date.now(),bar=$('tbar');if(bar){bar.firstChild.style.width=Math.max(0,left/DUR*100)+'%';bar.classList.toggle('low',left<6000);$('secs').textContent=Math.max(0,Math.ceil(left/1000))+' s'}if(left<=0){clearInterval(timer);answer(null,'Tempo scaduto')}},100)}
@@ -475,7 +498,9 @@ function render(){
       lastTxt=txt;pending=null;const j=judge(p,txt,used);
       if(j.ok)return answer(j.ok,null,j.fixed?txt:null);
       if(j.sug){pending=j.sug;m.innerHTML='Intendevi '+j.sug.map((a,i)=>`<button class="btn sug" type="button" data-s="${i}">${esc(a.n)}</button>`).join(' ')+'<span class="hint">Invio = la prima</span>';
-        m.querySelectorAll('.sug').forEach(b=>b.onclick=()=>answer(pending[+b.dataset.s],null,txt));return}
+        // su telefono il tocco chiude la tastiera e la pagina salta prima del click: si risponde già al pointerdown, senza togliere il focus
+        const pickS=(e,b)=>{e.preventDefault();if(S.phase==='play'&&pending)answer(pending[+b.dataset.s],null,txt)};
+        m.querySelectorAll('.sug').forEach(b=>{b.onpointerdown=e=>pickS(e,b);b.onclick=e=>pickS(e,b)});return}
       if(j.miss)logUnknown(p.c,txt);
       m.className='msg err';m.textContent=j.err||'Non la conosco. Prova un altro nome, o un’altra risposta.';inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake');inp.select()};
     $('pass').onclick=()=>answer(null,'Passata')}
