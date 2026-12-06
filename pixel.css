@@ -406,3 +406,14 @@ h1 .live:empty{display:none}
 .sig{position:absolute;top:2px;right:max(1.2vw,10px);z-index:3;font-family:Caveat,"Segoe Script","Bradley Hand",cursive;font-weight:700;font-size:22px;line-height:1;letter-spacing:.03em;color:rgb(255 255 255/.88);text-shadow:1px 1px 0 rgb(14 20 48/.7);transform:rotate(-6deg);transform-origin:right top;pointer-events:none;user-select:none}
 header .hd{padding-top:30px}
 @media(max-width:640px){.sig{font-size:17px;top:2px;right:8px}header .hd{padding-top:27px}}
+
+/* lingua: in alto a sinistra, la firma sta a destra */
+.langsw{position:absolute;top:4px;left:max(4vw,16px);z-index:3;display:flex}
+.langsw button{font-family:var(--vt);font-size:18px;line-height:1;letter-spacing:.08em;padding:4px 10px;min-height:30px;min-width:44px;background:#0e1430;color:#8ea0d8;border:2px solid #34437a;border-radius:0}
+.langsw button+button{border-left:0}
+.langsw button:hover{color:#fff}
+.langsw button[aria-pressed=true]{background:#ffd36b;color:#0e1430;border-color:#ffd36b}
+header .hd{padding-top:40px}
+@media(max-width:640px){.langsw button{font-size:16px;padding:3px 8px;min-height:28px}header .hd{padding-top:36px}.clock{padding-top:19px}}
+.langcard h2 .sub{font-size:.75em}
+.langcard .row .btn{flex:1 1 140px}

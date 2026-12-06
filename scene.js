@@ -17,8 +17,10 @@ const MAP=[[0,420],[70,540],[210,840],[420,1200],[560,1440],[650,1680],[700,1860
 function toMin(p){p=clamp(p,0,700);for(let i=1;i<MAP.length;i++){const[a,am]=MAP[i-1],[b,bm]=MAP[i];if(p<=b)return am+(bm-am)*(p-a)/(b-a)}return 1860}
 const hhmm=m=>{m=Math.round(m);return String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 const dur=d=>{d=Math.round(d);const h=Math.floor(d/60),m=d%60;return h?h+'h'+(m?' '+String(m).padStart(2,'0')+'m':''):m+'m'};
-const mood=m=>m<450?'Sveglia. Si parte.':m<570?'Caffè al bar e in biblioteca':m<780?'Mattina sui libri':m<870?'Pausa pranzo in mensa':m<1020?'Pomeriggio sui libri':m<1140?'Ancora qui dopo le cinque':m<1260?'Aperitivo saltato':m<1440?'Sera in aula studio':m<1620?'Mezzanotte passata':m<1800?'Notte in bianco':'All-nighter: alba sul campus';
-const verdict=m=>m<540?'Sveglia spenta, di nuovo a letto.':m<780?'Una mattinata e via. Sessione rimandata.':m<1020?'Pomeriggio onesto sui libri.':m<1200?'Fino al tramonto. Rispettabile.':m<1440?'Fino a sera in aula studio: chicche vere.':m<1680?'Oltre la mezzanotte. Il Velodromo ti conosce per nome.':m<1850?'Quasi l’alba. Leggenda della sessione.':'Notte in bianco. Hai visto l’alba dal campus.';
+// lingua: la decide index.html su <html lang>
+const EN=()=>D.documentElement.lang==='en';
+const VERD=[[540,'Sveglia spenta, di nuovo a letto.','Alarm off, back to bed.'],[780,'Una mattinata e via. Sessione rimandata.','One morning and done. Exams postponed.'],[1020,'Pomeriggio onesto sui libri.','An honest afternoon with the books.'],[1200,'Fino al tramonto. Rispettabile.','Until sunset. Respectable.'],[1440,'Fino a sera in aula studio: chicche vere.','Into the evening in the study room: real gems.'],[1680,'Oltre la mezzanotte. Il Velodromo ti conosce per nome.','Past midnight. The Velodromo knows you by name.'],[1850,'Quasi l’alba. Leggenda della sessione.','Almost dawn. Exam-season legend.'],[1e9,'Notte in bianco. Hai visto l’alba dal campus.','All-nighter. You saw the sunrise from campus.']];
+const verdict=m=>{const v=VERD.find(x=>m<x[0]);return v[EN()?2:1]};
 
 // ---------- colori per ora ----------
 const SKY=[[420,'#4a5fa6','#ffb08a'],[460,'#4a6db5','#ffc59a'],[560,'#5b9be0','#cfe8f8'],[780,'#4a8fe0','#aee0fb'],[960,'#5b8fd8','#efdcae'],[1070,'#4f62ad','#ffad72'],[1140,'#2d2e68','#e4645a'],[1220,'#151a46','#5c3a6c'],[1320,'#070b23','#18224a'],[1700,'#050817','#121a3c'],[1790,'#27397a','#d98a86'],[1860,'#4a6db5','#ffc59a']];
@@ -128,18 +130,20 @@ const scene=D.createElement('div');scene.className='scene';scene.setAttribute('a
 scene.innerHTML=`<svg viewBox="0 0 480 112" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges">${skyline()}</svg>`;
 header.prepend(scene);
 const clock=D.createElement('div');clock.className='clock';
-clock.innerHTML='<button class="snd" id="snd" type="button"></button><div class="ck-l">Ora</div><div class="ck-t" role="status"><span id="ckT">07:00</span><span class="ck-d" id="ckD"></span></div><div class="ck-x" id="ckX"></div>';
+clock.innerHTML='<button class="snd" id="snd" type="button"></button><div class="ck-l" id="ckL">Ora</div><div class="ck-t" role="status"><span id="ckT">07:00</span><span class="ck-d" id="ckD"></span></div><div class="ck-x" id="ckX"></div>';
 D.querySelector('.hd').append(clock);
 const sndBtn=$('snd');
-const sndPaint=()=>{sndBtn.textContent=soundOn?'♪ on':'♪ off';sndBtn.setAttribute('aria-label',soundOn?'Disattiva suoni':'Attiva suoni');sndBtn.setAttribute('aria-pressed',soundOn)};
+const sndPaint=()=>{const en=EN();sndBtn.textContent=soundOn?'♪ on':'♪ off';sndBtn.setAttribute('aria-label',soundOn?(en?'Mute sounds':'Disattiva suoni'):(en?'Turn sounds on':'Attiva suoni'));sndBtn.setAttribute('aria-pressed',soundOn)};
 sndBtn.onclick=()=>{soundOn=!soundOn;localStorage.setItem('bokk.sound',soundOn?'1':'0');sndPaint();if(soundOn)SFX.sug()};sndPaint();
 
 const dive=D.createElement('div');dive.className='dive';dive.hidden=true;
 dive.innerHTML=`<div class="dv-zoom scene"></div><div class="dv-room"><svg viewBox="0 0 240 135" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges">${room()}</svg></div>
   <div class="dv-card"><div class="dv-stamp" id="dvStamp"></div><div class="dv-tier" id="dvTier"></div><div class="dv-what" id="dvWhat"></div>
-  <div class="dv-time"><span id="dvT">07:00</span><span class="dv-plus" id="dvPlus"></span></div><div class="dv-skip">clicca per andare avanti</div></div><div class="dv-fx" id="dvFx"></div>`;
+  <div class="dv-time"><span id="dvT">07:00</span><span class="dv-plus" id="dvPlus"></span></div><div class="dv-skip" id="dvSkip">clicca per andare avanti</div></div><div class="dv-fx" id="dvFx"></div>`;
 D.body.append(dive);
 const roomSvg=dive.querySelector('.dv-room svg');
+// testi fissi della scena nella lingua scelta (index.html chiama BK.relabel quando cambia)
+function relabel(){const en=EN();$('ckL').textContent=en?'Time':'Ora';$('dvSkip').textContent=en?'click to continue':'clicca per andare avanti';sndPaint()}
 
 const svg=scene.querySelector('svg'),winsEl=[...svg.querySelectorAll('.win')],sun=svg.querySelector('.sun'),moon=svg.querySelector('.moon'),tram=svg.querySelector('.tram');
 const iwl=[...roomSvg.querySelectorAll('.iwl')];
@@ -258,7 +262,7 @@ function fillEnd(p){
   const el=$('dayEnd');if(!el)return;
   const m=toMin(p),pos=((m-420)/1440*100).toFixed(1);
   const grad=SKY.map(([t,a,b])=>`${mix(a,b,.45)} ${((t-420)/1440*100).toFixed(1)}%`).join(',');
-  el.innerHTML=`<div class="de-l">Hai chiuso i libri alle</div><div class="de-t">${hhmm(m)}${m>=1440?'<small>+1</small>':''}</div><div class="de-v">${verdict(m)}</div>
+  el.innerHTML=`<div class="de-l">${EN()?'You closed the books at':'Hai chiuso i libri alle'}</div><div class="de-t">${hhmm(m)}${m>=1440?'<small>+1</small>':''}</div><div class="de-v">${verdict(m)}</div>
     <div class="daybar" style="background:linear-gradient(90deg,${grad})"><i style="left:${pos}%"></i></div><div class="dbl"><span>07</span><span>12</span><span>17</span><span>22</span><span>03</span><span>07</span></div>`;
 }
 
@@ -278,7 +282,7 @@ function set(p,animate){p=clamp(Math.round(p)||0,0,700);if(p===lastPts)return;co
 // dive: a ogni risposta la camera entra nel campus e il tempo scorre fino all'ora nuova
 function diveTo(d){const prev=d.prev!=null?d.prev:lastPts===null?0:lastPts;lastPts=clamp(d.pts,0,700);runDive(prev,lastPts,d)}
 const at=p=>{const m=toMin(p);return hhmm(m)+(m>=1440?' (+1)':'')};
-window.BK={set,dive:diveTo,close:closeDive,fillEnd,toMin,hhmm,at,verdict};
+window.BK={set,dive:diveTo,close:closeDive,fillEnd,toMin,hhmm,at,verdict,relabel};
 // la domanda si scrive da sola; il bottone Gioca fa il suo suono; se la rivelazione sparisce, si esce dall'aula
 function watch(){if(!stage.querySelector('.reveal'))closeDive();typeQ();
   const go=stage.querySelector('#begin');if(go&&!go.dataset.snd){go.dataset.snd=1;go.addEventListener('click',()=>SFX.start())}}

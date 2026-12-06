@@ -49,20 +49,21 @@ h1 small{display:block;font-family:'Instrument Sans',system-ui,sans-serif;font-s
 .c10{color:var(--soft)}.c15{color:#ff8a1f}.c30{color:#3d7be0}.c60{color:#e5383b}.c85{color:#8a4dd6}.c100{color:#e0a500}.c0{color:var(--soft)}
 </style>
 <header>
-  <div class="sig" title="Un gioco di Giacomo e Mikel" aria-label="Un gioco di Giacomo e Mikel">GVMA</div>
+  <div class="sig" data-tt="sig" title="Un gioco di Giacomo e Mikel" aria-label="Un gioco di Giacomo e Mikel">GVMA</div>
   <div class="wrap">
+    <div class="langsw" role="group" aria-label="Lingua / Language"><button type="button" data-l="it" aria-pressed="false" lang="it" title="Italiano">IT</button><button type="button" data-l="en" aria-pressed="false" lang="en" title="English">EN</button></div>
     <div class="hd">
       <h1>Bokkillion<span class="live" id="live"></span></h1>
     </div>
     <div class="tabs" role="tablist">
-      <button class="tab" role="tab" id="tab-home" aria-selected="true">Appello<span class="lg"> del giorno</span></button>
-      <button class="tab" role="tab" id="tab-board" aria-selected="false">Classifica</button>
-      <button class="tab" role="tab" id="tab-arch" aria-selected="false">Archivio</button>
+      <button class="tab" role="tab" id="tab-home" aria-selected="true" data-th="tabHome">Appello<span class="lg"> del giorno</span></button>
+      <button class="tab" role="tab" id="tab-board" aria-selected="false" data-t="tabBoard">Classifica</button>
+      <button class="tab" role="tab" id="tab-arch" aria-selected="false" data-t="tabArch">Archivio</button>
       <button class="tab" role="tab" id="tab-edit" aria-selected="false" hidden>Categorie e pesi</button>
     </div>
   </div>
 </header>
-<script src="scene.js"></script>
+<script src="scene.js?v=lang"></script>
 
 <style>
 main{padding-block:24px 48px}
@@ -169,9 +170,9 @@ footer p{margin:6px 0;max-width:80ch}
 </style>
   <section id="view-board" class="two" hidden>
     <div class="card">
-      <div class="meta"><span id="boardTitle">Classifica</span><span class="seg" role="group" aria-label="Giorno"><button id="bd-today" aria-pressed="true">Oggi</button><button id="bd-yday" aria-pressed="false">Ieri</button></span></div>
+      <div class="meta"><span id="boardTitle">Classifica</span><span class="seg" role="group" aria-label="Giorno" data-ta="day"><button id="bd-today" aria-pressed="true" data-t="today">Oggi</button><button id="bd-yday" aria-pressed="false" data-t="yday">Ieri</button></span></div>
       <h2 class="big" id="boardHead">Classifica dell’appello</h2>
-      <p class="sub" style="margin:0" id="boardSub">Una partita a testa: conta solo il primo appello del giorno.</p>
+      <p class="sub" style="margin:0" id="boardSub" data-t="boardSub">Una partita a testa: conta solo il primo appello del giorno.</p>
       <ol class="board" id="boardList"></ol>
     </div>
     <aside class="side" id="boardSide"></aside>
@@ -179,11 +180,11 @@ footer p{margin:6px 0;max-width:80ch}
 
   <section id="view-arch" class="two" hidden>
     <div class="card">
-      <h2 class="big" style="margin-top:0">Archivio degli appelli</h2>
-      <p class="sub" style="margin-top:0">Rigioca un appello passato: le domande sono le stesse per tutti, ma non conta per la serie di giorni.</p>
+      <h2 class="big" style="margin-top:0" data-t="archHead">Archivio degli appelli</h2>
+      <p class="sub" style="margin-top:0" data-t="archSub">Rigioca un appello passato: le domande sono le stesse per tutti, ma non conta per la serie di giorni.</p>
       <ol class="arch" id="archList"></ol>
     </div>
-    <aside class="side"><div class="lib"><h2>Il tuo registro</h2><div id="archStats"></div></div></aside>
+    <aside class="side"><div class="lib"><h2 data-t="yourLog">Il tuo registro</h2><div id="archStats"></div></div></aside>
   </section>
 
 <style>
@@ -242,23 +243,33 @@ textarea.field{min-height:120px;font:13px/1.4 ui-monospace,monospace}
   </section>
 </main>
 <footer class="wrap">
-  <p><b>Gioco non ufficiale</b>, non affiliato all’Università Bocconi.</p>
+  <p data-th="foot"><b>Gioco non ufficiale</b>, non affiliato all’Università Bocconi.</p>
 </footer>
 <div class="dlg" id="nameDlg" hidden role="dialog" aria-modal="true" aria-labelledby="nameTitle">
   <form class="card" id="nameForm" autocomplete="off">
-    <div class="meta"><span>Bokkillion</span><span class="cat">classifica pubblica</span></div>
-    <h2 id="nameTitle">Come ti chiami in classifica?</h2>
-    <p class="sub" style="margin:0 0 14px">Usa un soprannome: lo vedono tutti. Niente parolacce, insulti o nomi di altri. Vale dal prossimo appello.</p>
-    <label for="nameIn" class="sub" style="font-size:14px;font-weight:700">Soprannome (2-20 caratteri)</label>
-    <input class="namefield" id="nameIn" maxlength="20" placeholder="es. Matricola di Sarfatti" enterkeyhint="go">
+    <div class="meta"><span>Bokkillion</span><span class="cat" data-t="pubBoard">classifica pubblica</span></div>
+    <h2 id="nameTitle" data-t="nameTitle">Come ti chiami in classifica?</h2>
+    <p class="sub" style="margin:0 0 14px" data-t="nameSub">Usa un soprannome: lo vedono tutti. Niente parolacce, insulti o nomi di altri. Vale dal prossimo appello.</p>
+    <label for="nameIn" class="sub" style="font-size:14px;font-weight:700" data-t="nameLbl">Soprannome (2-20 caratteri)</label>
+    <input class="namefield" id="nameIn" maxlength="20" placeholder="es. Matricola di Sarfatti" data-tp="namePh" enterkeyhint="go">
     <div class="msg err" id="nameErr"></div>
-    <div class="row"><button class="btn huge coral" type="submit">Salva</button><button class="btn ghost" type="button" id="nameCancel">Annulla</button><button class="btn ghost" type="button" id="nameClear">Gioca senza nome</button></div>
+    <div class="row"><button class="btn huge coral" type="submit" data-t="save">Salva</button><button class="btn ghost" type="button" id="nameCancel" data-t="cancel">Annulla</button><button class="btn ghost" type="button" id="nameClear" data-t="noName">Gioca senza nome</button></div>
   </form>
+</div>
+<div class="dlg" id="langDlg" hidden role="dialog" aria-modal="true" aria-labelledby="langTitle">
+  <div class="card langcard">
+    <div class="meta"><span>Bokkillion</span></div>
+    <h2 id="langTitle"><span lang="en">Choose your language</span><br><span lang="it" class="sub">Scegli la lingua</span></h2>
+    <div class="row"><button class="btn huge coral" type="button" data-pick="en" lang="en">English</button><button class="btn huge" type="button" data-pick="it" lang="it">Italiano</button></div>
+    <p class="sub" style="margin:14px 0 0"><span lang="en">You can switch any time, top left.</span> <span lang="it">Puoi cambiarla quando vuoi, in alto a sinistra.</span></p>
+  </div>
 </div>
 
 <script src="config.js"></script>
 <script src="filter.js"></script>
-<script src="data.js"></script>
+<script src="data.js?v=5"></script>
+<script src="prof.js?v=2"></script>
+<script src="en.js?v=1"></script>
 <script>
 {
 // ---------- base ----------
@@ -274,9 +285,77 @@ const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 const today=()=>ymd(new Date());
 const dayNum=s=>{const [y,m,d]=s.split('-').map(Number),[y0,m0,d0]=START.split('-').map(Number);return Math.round((Date.UTC(y,m-1,d)-Date.UTC(y0,m0-1,d0))/864e5)+1};
 const dateOf=n=>{const [y0,m0,d0]=START.split('-').map(Number);const t=new Date(Date.UTC(y0,m0-1,d0)+(n-1)*864e5);return t.getUTCFullYear()+'-'+String(t.getUTCMonth()+1).padStart(2,'0')+'-'+String(t.getUTCDate()).padStart(2,'0')};
-const nice=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('it-IT',{day:'numeric',month:'long'})};
+const nice=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(t('locale'),{day:'numeric',month:'long'})};
 const hash=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return(h>>>0).toString(36)};
 const pk=p=>'p'+hash(p.c+'|'+p.q+'|'+(p.r||''));
+
+// ---------- lingua ----------
+// Alla prima visita il gioco chiede la lingua; finché non si sceglie è in inglese. Si cambia dal selettore IT/EN in alto a sinistra.
+// Domande, regole, risposte e trappole in inglese stanno in en.js (chiavi = testo italiano): rarità e database restano gli stessi.
+const EN=window.BOCC_EN||{};
+let LANG=store.get('bocc.lang',null);if(LANG!=='it'&&LANG!=='en')LANG=null;
+const lang=()=>LANG||'en',isEN=()=>lang()==='en';
+const tr=(sec,s)=>isEN()&&s&&EN[sec]&&EN[sec][s]||s;
+const UI={
+it:{sig:'Un gioco di Giacomo e Mikel',tabHome:'Appello<span class="lg"> del giorno</span>',tabBoard:'Classifica',tabArch:'Archivio',day:'Giorno',today:'Oggi',yday:'Ieri',
+  boardSub:'Una partita a testa: conta solo il primo appello del giorno.',archHead:'Archivio degli appelli',archSub:'Rigioca un appello passato: le domande sono le stesse per tutti, ma non conta per la serie di giorni.',
+  yourLog:'Il tuo registro',foot:'<b>Gioco non ufficiale</b>, non affiliato all’Università Bocconi.',pubBoard:'classifica pubblica',nameTitle:'Come ti chiami in classifica?',
+  nameSub:'Usa un soprannome: lo vedono tutti. Niente parolacce, insulti o nomi di altri. Vale dal prossimo appello.',nameLbl:'Soprannome (2-20 caratteri)',namePh:'es. Matricola di Sarfatti',
+  save:'Salva',cancel:'Annulla',noName:'Gioca senza nome',change:'cambia',
+  tier10:'Banale',tier15:'Furbetto',tier30:'Comune',tier60:'Rara',tier85:'Chicca',tier100:'30 e lode',passed:'Passata',timeout:'Tempo scaduto',
+  empty:'Scrivi qualcosa, o passa.',wrongRule:'Esiste, ma non rispetta la regola tra parentesi.',wrongQ:'Esiste, ma non è quello che ti ho chiesto.',used:'L’hai già usata in questa partita.',
+  unknown:'Non la conosco. Prova un altro nome, o un’altra risposta.',didYou:'Intendevi',enterFirst:'Invio = la prima',
+  exam:n=>`Appello #${n}`,archTag:' (archivio)',qOf:i=>`domanda ${i} di 7`,ansPh:'La risposta più rara che ti viene',yourAns:'La tua risposta',send:'Invia',pass:'Passa',next:'Avanti',
+  youWrote:s=>`Hai scritto «${s}»`,plusPts:(n,w)=>`${n} · +${w} punti`,noPts:'Nessun punto',crowd:(c,N)=>`L’hanno detta ${c} giocatori su ${N}`,fewData:'Ancora pochi dati su questa domanda: conta il peso di partenza',
+  crowdEnd:(c,N)=>`detta da ${c} su ${N} giocatori`,prior:'peso di partenza',
+  q7:'7 domande',s25:'25 secondi ognuna',tip:'Scegli la più niche che ti viene in mente.',play:'Gioca',closedAt:'Libri chiusi alle',rankOf:(r,n)=>`${r}° su ${n}`,review:'Rivedi',nextIn:'Prossimo appello tra',
+  streak:'giorni di fila',played:'appelli',avg:'media',best:'record',
+  nobody:'Ancora nessuno. Il primo posto è libero.',unreach:'Classifica non raggiungibile al momento.',you:'tu',loading:'Carico…',naHere:'Non disponibile qui.',seeAll:'vedi tutta',
+  of700:'su 700',squares:'Riepilogo a quadratini',copyRes:'Copia risultato',copied:'Copiato. Mandalo nel gruppo.',
+  share:(n,at,r,sq,pt,u)=>`Bokkillion #${n} · libri chiusi alle ${at}${r}\n${sq}\n${pt} punti · ${u}`,shareRank:(r,n)=>` · ${r}° su ${n}`,
+  netArchSend:'Salvo le risposte…',netArch:'Gli appelli dall’archivio non contano per la classifica.',netSend:'Ti metto in classifica…',netAnon:'Niente classifica, va bene così. Le tue risposte aiutano comunque a capire quali sono rare.',
+  netRank:(r,n,again)=>`Sei <b>${r}°</b> su ${n} nella classifica di oggi${again?' (conta il tuo primo appello)':''}.`,netBad:'Quel soprannome non è stato accettato. Scegline un altro qui sotto.',
+  netErr:'Non riesco a raggiungere la classifica adesso. Il punteggio resta salvato qui.',netOff:'Classifica non disponibile in questa versione.',
+  joinQ:'Vuoi entrare nella classifica di oggi?',optional:'Facoltativo',nickPh:'Il tuo soprannome',join:'Entra',noThanks:'No grazie',
+  boardOf:(isToday,d)=>isToday?'Classifica di oggi':'Classifica del '+d,boardToday:'Classifica di oggi',boardYday:'Classifica di ieri',yourPos:'La tua posizione',
+  boardOnlyPub:'La classifica funziona solo nella versione pubblica del gioco.',boardLoading:'Carico la classifica…',boardEmpty:'Ancora nessuno in classifica. Il primo posto è libero.',
+  players:n=>`${n} ${n===1?'giocatore':'giocatori'}`,myRank:(r,n,at)=>`Sei <b>${r}°</b> su ${n}: libri chiusi alle ${at}.`,playedAnon:'Oggi hai giocato senza soprannome: non sei in classifica.',
+  notYet:'Non hai ancora fatto l’appello di oggi.',ydayNo:'Ieri non sei in classifica.',boardRetry:'Classifica non raggiungibile al momento. Riprova tra poco.',
+  todayTag:' · oggi',closedLow:'libri chiusi alle ',notPlayed:'non giocato',replay:'Rigioca',locale:'it-IT'},
+en:{sig:'A game by Giacomo and Mikel',tabHome:'Exam<span class="lg"> of the day</span>',tabBoard:'Leaderboard',tabArch:'Archive',day:'Day',today:'Today',yday:'Yesterday',
+  boardSub:'One game each: only your first exam of the day counts.',archHead:'Exam archive',archSub:'Replay a past exam: the questions are the same for everyone, but it doesn’t count toward your streak.',
+  yourLog:'Your record',foot:'<b>Unofficial game</b>, not affiliated with Bocconi University.',pubBoard:'public leaderboard',nameTitle:'Your name on the leaderboard?',
+  nameSub:'Use a nickname: everyone can see it. No swearing, insults or other people’s names. It applies from the next exam.',nameLbl:'Nickname (2-20 characters)',namePh:'e.g. Sarfatti freshman',
+  save:'Save',cancel:'Cancel',noName:'Play without a name',change:'change',
+  tier10:'Obvious',tier15:'Sneaky',tier30:'Common',tier60:'Rare',tier85:'Gem',tier100:'30 cum laude',passed:'Skipped',timeout:'Time’s up',
+  empty:'Type something, or skip.',wrongRule:'It exists, but it breaks the rule in brackets.',wrongQ:'It exists, but it’s not what I asked.',used:'You already used it in this game.',
+  unknown:'I don’t know that one. Try another name, or another answer.',didYou:'Did you mean',enterFirst:'Enter = the first one',
+  exam:n=>`Exam #${n}`,archTag:' (archive)',qOf:i=>`question ${i} of 7`,ansPh:'The rarest answer you can think of',yourAns:'Your answer',send:'Send',pass:'Skip',next:'Next',
+  youWrote:s=>`You wrote “${s}”`,plusPts:(n,w)=>`${n} · +${w} points`,noPts:'No points',crowd:(c,N)=>`${c} of ${N} players said it`,fewData:'Not much data on this question yet: the starting weight counts',
+  crowdEnd:(c,N)=>`said by ${c} of ${N} players`,prior:'starting weight',
+  q7:'7 questions',s25:'25 seconds each',tip:'Pick the most niche answer you can think of.',play:'Play',closedAt:'Books closed at',rankOf:(r,n)=>`#${r} of ${n}`,review:'Review',nextIn:'Next exam in',
+  streak:'day streak',played:'exams',avg:'average',best:'best',
+  nobody:'Nobody yet. First place is up for grabs.',unreach:'Leaderboard unreachable right now.',you:'you',loading:'Loading…',naHere:'Not available here.',seeAll:'see all',
+  of700:'of 700',squares:'Summary in squares',copyRes:'Copy result',copied:'Copied. Send it to the group chat.',
+  share:(n,at,r,sq,pt,u)=>`Bokkillion #${n} · books closed at ${at}${r}\n${sq}\n${pt} points · ${u}`,shareRank:(r,n)=>` · #${r} of ${n}`,
+  netArchSend:'Saving your answers…',netArch:'Archive exams don’t count for the leaderboard.',netSend:'Putting you on the leaderboard…',netAnon:'No leaderboard, that’s fine. Your answers still help work out which ones are rare.',
+  netRank:(r,n,again)=>`You’re <b>#${r}</b> of ${n} on today’s leaderboard${again?' (your first exam counts)':''}.`,netBad:'That nickname wasn’t accepted. Pick another one below.',
+  netErr:'Can’t reach the leaderboard right now. Your score is saved here.',netOff:'Leaderboard not available in this version.',
+  joinQ:'Want to join today’s leaderboard?',optional:'Optional',nickPh:'Your nickname',join:'Join',noThanks:'No thanks',
+  boardOf:(isToday,d)=>isToday?'Today’s leaderboard':'Leaderboard for '+d,boardToday:'Today’s leaderboard',boardYday:'Yesterday’s leaderboard',yourPos:'Your position',
+  boardOnlyPub:'The leaderboard only works in the public version of the game.',boardLoading:'Loading the leaderboard…',boardEmpty:'Nobody on the leaderboard yet. First place is up for grabs.',
+  players:n=>`${n} ${n===1?'player':'players'}`,myRank:(r,n,at)=>`You’re <b>#${r}</b> of ${n}: books closed at ${at}.`,playedAnon:'You played without a nickname today: you’re not on the leaderboard.',
+  notYet:'You haven’t taken today’s exam yet.',ydayNo:'You’re not on yesterday’s leaderboard.',boardRetry:'Leaderboard unreachable right now. Try again shortly.',
+  todayTag:' · today',closedLow:'books closed at ',notPlayed:'not played',replay:'Replay',locale:'en-GB'}};
+function t(k,...v){const s=UI[lang()][k]??UI.it[k];return typeof s==='function'?s(...v):s}
+const tn=w=>w?t('tier'+w):'Zero';
+const qOf=p=>tr('q',p.q),rOf=p=>p.r?tr('r',p.r):'';
+const qFull=p=>qOf(p)+(p.r?' ('+rOf(p)+')':'');
+const cName=c=>isEN()&&EN.cats&&EN.cats[c.id]||c.name;
+const aName=n=>tr('a',n);
+const resName=r=>r.id?aName(r.n):r.n==='Tempo scaduto'?t('timeout'):r.n==='Passata'?t('passed'):r.n;
+const NAME_EN={'Almeno 2 caratteri.':'At least 2 characters.','Massimo 20 caratteri.':'20 characters at most.','Solo lettere, numeri, spazi e . _ \' -':'Only letters, numbers, spaces and . _ \' -','Questo nome non va bene: scegline un altro.':'That name won’t do: pick another one.'};
+const nameErr=e=>e&&isEN()&&NAME_EN[e]||e;
 
 // ---------- dati ----------
 const DEFAULT=window.BOCC_DEFAULT;
@@ -288,7 +367,7 @@ const catOf=id=>DATA.cats.find(c=>c.id===id)||DEFAULT.cats.find(c=>c.id===id);
 // ---------- autocorrezione ----------
 const PRE=['aula','aule','laula','esamedi','esame','corsodi','corso','bscin','bsc','bachelorin','trattoria','ristorante','pizzeria','bar','il','lo','la','le','l','in','alla','al','nella','nel','da'];
 function keysOf(t){const out=new Set([K(t)]);for(let r=0;r<2;r++)[...out].forEach(k=>PRE.forEach(p=>{if(k.startsWith(p)){const s=k.slice(p.length);if(s.length>=2||(p.startsWith('aul')&&s.length))out.add(s)}}));return out}
-const aKeys=a=>{const b=K(a.n);return[b,b.replace(/^bocconistudents(for)?/,'').replace(/(studentibocconi|bocconistudents)$/,''),...a.a.map(K)].filter(Boolean)};
+const aKeys=a=>{const b=K(a.n);return[b,b.replace(/^bocconistudents(for)?/,'').replace(/(studentibocconi|bocconistudents)$/,''),...a.a.map(K),...(EN.a&&EN.a[a.n]?[K(EN.a[a.n])]:[])].filter(Boolean)};
 const has=(t,x)=>Array.isArray(x)?x.some(y=>t.includes(y)):t.includes(x);
 function fits(p,a){return(!p.tag||has(a.t,p.tag))&&!(p.nt&&has(a.t,p.nt))&&!(p.ex||[]).includes(a.id)}
 const STOP=new Set(['di','del','della','dei','delle','e','ed','and','of','the','for','in','la','il','lo','le','i','gli','un','una','uno','a','al','alla','da','dal','con','per','on','at','to','bocconi','students','student','studenti','studente','studentesca','association','society','club','aula','aule','via','bar','corso','esame','bsc','vicino','posto','university','universita','universidad','universitat','school']);
@@ -298,12 +377,12 @@ const lim=n=>n<=3?0:n<=5?1:n<=11?2:3;
 function osa(a,b,max){const m=a.length,n=b.length;if(Math.abs(m-n)>max)return max+1;let pp=null,p=Array.from({length:n+1},(_,i)=>i);
   for(let i=1;i<=m;i++){const c=[i];let low=i;for(let j=1;j<=n;j++){const cost=a[i-1]===b[j-1]?0:1;c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+cost);
     if(pp&&i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])c[j]=Math.min(c[j],pp[j-2]+1);if(c[j]<low)low=c[j]}if(low>max)return max+1;pp=p;p=c}return p[n]}
-function idx(a){const sig=a.n+'|'+a.a.join('|');if(a._sig===sig)return a;const k=aKeys(a);a._k=new Set(k);a._l=[...new Set(k.map(loose))];a._t=[a.n,...a.a].map(toks).filter(t=>t.length);a._sig=sig;return a}
+function idx(a){const sig=a.n+'|'+a.a.join('|');if(a._sig===sig)return a;const k=aKeys(a);a._k=new Set(k);a._l=[...new Set(k.map(loose))];a._t=[a.n,...a.a,...(EN.a&&EN.a[a.n]?[EN.a[a.n]]:[])].map(toks).filter(t=>t.length);a._sig=sig;return a}
 function tokQ(x,y){if(x===y)return 1;if(x.length<4||y.length<3)return 0;if(/\d/.test(x)||/\d/.test(y))return 0;if(y.startsWith(x))return x.length/y.length>=.5?x.length/y.length:0;const L=y.length>=8?2:1;return x[0]===y[0]&&osa(x,y,L)<=L?.85:0}
 function cands(cat,text,p){
   const ks=keysOf(text),ls=[...new Set([...ks].map(loose))],tin=toks(text),out=[];
   // le parole della domanda stessa (es. "seminario" in "Dimmi un seminario…") non bastano da sole: altrimenti escono tutte le risposte
-  const qt=p?toks(p.q+' '+[].concat(p.tag||[]).join(' ')):[],spec=tin.filter(x=>x.length>=4&&!qt.some(y=>tokQ(x,y)>0||tokQ(y,x)>0));
+  const qt=p?toks(p.q+' '+((EN.q||{})[p.q]||'')+' '+[].concat(p.tag||[]).join(' ')):[],spec=tin.filter(x=>x.length>=4&&!qt.some(y=>tokQ(x,y)>0||tokQ(y,x)>0));
   for(const a0 of cat.answers){const a=idx(a0);let s=0;
     if([...ks].some(k=>a._k.has(k)))s=1;
     else if(ls.some(l=>a._l.includes(l)))s=.97;
@@ -316,17 +395,19 @@ function cands(cat,text,p){
       if(spec.length)for(const T of a._t){const q=tin.map(x=>Math.max(0,...T.map(y=>tokQ(x,y))));if(q.every(v=>v>0)){s=Math.max(s,.6+.3*Math.min(1,q.reduce((u,v)=>u+v,0)/T.length))}}}
     if(s>=.6)out.push({a:a0,s})}
   return out.sort((x,y)=>y.s-x.s)}
-function check(p,a,used){if(!fits(p,a))return{err:p.r?'Esiste, ma non rispetta la regola tra parentesi.':'Esiste, ma non è quello che ti ho chiesto.'};if(used.includes(a.id))return{err:'L’hai già usata in questa partita.'};return{ok:a}}
+function check(p,a,used){if(!fits(p,a))return{err:p.r?t('wrongRule'):t('wrongQ')};if(used.includes(a.id))return{err:t('used')};return{ok:a}}
 function judge(p,text,used){
   const cat=catOf(p.c),ks=keysOf(text);
-  if(!K(text))return{err:'Scrivi qualcosa, o passa.'};
-  for(const tr of cat.traps||[])if(tr.a.some(x=>ks.has(K(x))))return{err:tr.m};
+  if(!K(text))return{err:t('empty')};
+  for(const tp of cat.traps||[])if(tp.a.some(x=>ks.has(K(x))))return{err:tr('trap',tp.m)};
   const C=cands(cat,text,p);if(!C.length)return{miss:true};
   const okC=C.filter(c=>fits(p,c.a)&&!used.includes(c.a.id));
   if(C[0].s===1&&!okC.some(c=>c.s===1))return check(p,C[0].a,used);
   if(C[0].s>=.86&&!okC.includes(C[0])&&(!okC.length||okC[0].s<=C[0].s-.1))return check(p,C[0].a,used);
   if(!okC.length)return{miss:true};
   const top=okC[0],second=okC[1];
+  // stesso cognome per più docenti (es. "Rossi"): si sceglie quale, a meno che non sia stato scritto il nome intero
+  const ex=okC.filter(c=>c.s===1);if(ex.length>1&&!ex.some(c=>ks.has(K(c.a.n))))return{sug:ex.slice(0,4).map(c=>c.a)};
   if(top.s>=.97)return{ok:top.a};
   if(top.s>=.86&&(!second||second.s<=top.s-.2))return{ok:top.a,fixed:true};
   return{sug:okC.slice(0,3).map(c=>c.a)}}
@@ -354,11 +435,11 @@ const uuid=()=>(crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-x
 let DEV=store.get('bocc.device',null);if(!DEV){DEV=uuid();store.set('bocc.device',DEV)}
 let NAME=store.get('bocc.name','');if(NAME&&F.nameProblem(NAME))NAME='';
 function liveLabel(){const el=$('live');
-  el.innerHTML=NAME?`<b></b> · <button class="linkbtn" id="chName">cambia</button>`:'';
+  el.innerHTML=NAME?`<b></b> · <button class="linkbtn" id="chName">${t('change')}</button>`:'';
   if(NAME){el.querySelector('b').textContent=NAME;$('chName').onclick=()=>askName()}}
 function askName(){$('nameDlg').hidden=false;$('nameIn').value=NAME||'';$('nameErr').textContent='';$('nameClear').hidden=!NAME;setTimeout(()=>$('nameIn').focus(),30)}
 const setName=v=>{NAME=v;store.set('bocc.name',NAME);liveLabel()};
-$('nameForm').onsubmit=e=>{e.preventDefault();const v=$('nameIn').value.trim().replace(/\s+/g,' '),err=F.nameProblem(v);
+$('nameForm').onsubmit=e=>{e.preventDefault();const v=$('nameIn').value.trim().replace(/\s+/g,' '),err=nameErr(F.nameProblem(v));
   if(err){$('nameErr').textContent=err;$('nameIn').classList.remove('shake');void $('nameIn').offsetWidth;$('nameIn').classList.add('shake');return}
   setName(v);$('nameDlg').hidden=true;if(VIEW==='home')render()};
 $('nameCancel').onclick=()=>{$('nameDlg').hidden=true};
@@ -413,8 +494,8 @@ function tick(){clearInterval(timer);timer=setInterval(()=>{if(!S||S.phase!=='pl
 function answer(a,why,typed){clearInterval(timer);const p=S.ps[S.i],key=pk(p);
   S.res.push(a?{id:a.id,n:a.n,w:tierOf(key,a),...crowdOf(key,a),on:CROWD.on,typed:typed&&K(typed)!==K(a.n)?typed.trim().slice(0,60):null}:{n:why||'Passata',w:0});
   S.phase='reveal';const id=++revId;render();
-  const r=S.res[S.i],t=tier(r.w);
-  BK.dive&&BK.dive({prev:total()-r.w,pts:total(),w:r.w,stamp:r.w?t.g:'0',tier:r.w?t.n+' · +'+r.w+' punti':'Nessun punto',what:r.n,shelf:S.res.map(x=>x.w)});
+  const r=S.res[S.i],tt=tier(r.w);
+  BK.dive&&BK.dive({prev:total()-r.w,pts:total(),w:r.w,stamp:r.w?tt.g:'0',tier:r.w?t('plusPts',tn(r.w),r.w):t('noPts'),what:resName(r),shelf:S.res.map(x=>x.w)});
   setTimeout(()=>{if(S&&S.phase==='reveal'&&id===revId)next()},4900)}
 function next(){S.i++;if(S.i>=S.ps.length)finish();else startQ()}
 const total=()=>S.res.reduce((s,r)=>s+r.w,0);
@@ -439,12 +520,12 @@ async function submit(name){
   const day=LOG.days[game.date];if(mode==='daily'&&day){day.sent=game.net.state;if(game.net.rank){day.rank=game.net.rank;day.of=game.net.total}saveLog()}
   if(S===game&&game.phase==='end')render()}
 function logUnknown(c,t){const u=store.get('bocc.unknown',[]);if(!u.some(x=>x.c===c&&K(x.t)===K(t))){u.unshift({c,t:t.trim().slice(0,80)});store.set('bocc.unknown',u.slice(0,60))}}
-const modeLabel=()=>`Appello #${dayNum(S.date)}${S.replay?' (archivio)':''}`;
+const modeLabel=()=>t('exam',dayNum(S.date))+(S.replay?t('archTag'):'');
 
 // ---------- schermate ----------
 function untilMidnight(){const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);const s=Math.max(0,Math.floor((m-n)/1000));return[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,'0')).join(':')}
 setInterval(()=>{document.querySelectorAll('.cdv').forEach(e=>e.textContent=untilMidnight())},1000);
-function statsHtml(){const st=logStats();return `<div class="stats"><div><b>${st.streak}</b><span>giorni di fila</span></div><div><b>${st.played}</b><span>appelli</span></div><div><b>${st.played?BK.at(st.avg):'—'}</b><span>media</span></div><div><b>${st.played?BK.at(st.best):'—'}</b><span>record</span></div></div>`}
+function statsHtml(){const st=logStats();return `<div class="stats"><div><b>${st.streak}</b><span>${t('streak')}</span></div><div><b>${st.played}</b><span>${t('played')}</span></div><div><b>${st.played?BK.at(st.avg):'—'}</b><span>${t('avg')}</span></div><div><b>${st.played?BK.at(st.best):'—'}</b><span>${t('best')}</span></div></div>`}
 function sideHome(){
   return `<div class="lib"><h2>Il tuo registro<span class="c">in questo browser</span></h2>${statsHtml()}
    <div class="cd">Prossimo appello tra <b class="cdv">${untilMidnight()}</b></div></div>
@@ -453,23 +534,23 @@ function sideHome(){
 const HIDE=['giacomovilla'];
 function cleanRows(rows){const ok=(rows||[]).filter(r=>!HIDE.some(h=>K(r.name).includes(h)));ok.forEach(r=>{r.pos=ok.filter(x=>Number(x.score)>Number(r.score)).length+1});ok.gone=(rows||[]).length-ok.length;return ok}
 function boardRows(rows,me){return rows.map(r=>{const sc=Number(r.score)||0,isMe=me&&me.rank===r.pos&&me.score===r.score&&r.name===NAME;
-  return `<li class="${isMe?'me':''}"><span class="p">${Number(r.pos)||''}</span><span class="nm">${esc(r.name)}${isMe?' <span class="sub">(tu)</span>':''}</span><span class="vt">${esc(BK.at(sc))}</span><span class="sc">${sc}</span></li>`}).join('')}
+  return `<li class="${isMe?'me':''}"><span class="p">${Number(r.pos)||''}</span><span class="nm">${esc(r.name)}${isMe?` <span class="sub">(${t('you')})</span>`:''}</span><span class="vt">${esc(BK.at(sc))}</span><span class="sc">${sc}</span></li>`}).join('')}
 async function fillMini(id,day,n){const el=$(id);if(!el||!ONLINE)return;
   try{const [rows,me]=await Promise.all([rpc('leaderboard',{p_day:day,p_limit:n}),rpc('my_rank',{p_day:day,p_device:DEV})]);if(!$(id))return;
-    const ok=cleanRows(rows);$(id).innerHTML=ok.length?boardRows(ok,me):'<li><span></span><span class="sub">Ancora nessuno. Il primo posto è libero.</span></li>'}
-  catch(e){if($(id))$(id).innerHTML='<li><span></span><span class="sub">Classifica non raggiungibile al momento.</span></li>'}}
+    const ok=cleanRows(rows);$(id).innerHTML=ok.length?boardRows(ok,me):`<li><span></span><span class="sub">${t('nobody')}</span></li>`}
+  catch(e){if($(id))$(id).innerHTML=`<li><span></span><span class="sub">${t('unreach')}</span></li>`}}
 function tierLegend(){return `<ul class="tiers">${TIERS.map(t=>`<li class="t${t.w}">${esc(t.n)} · ${t.w}<small>${esc(t.d)}</small></li>`).join('')}<li class="t0">Passata · 0<small>o tempo scaduto</small></li></ul>`}
 function renderHome(){
   const d=today(),n=dayNum(d),done=LOG.days[d];
   BK.set(done?done.pts:0,false);
-  $('stage').innerHTML=`<div class="home"><div class="home-n">Appello #${n} · ${esc(nice(d))}</div>
-    ${done?`<div class="home-l">Libri chiusi alle</div><div class="de-t">${esc(BK.at(done.pts))}</div>
-      ${done.rank?`<p class="home-tip">${done.rank}° su ${done.of}</p>`:''}
-      <div class="home-go"><button class="btn coral" id="seeRes">Rivedi</button><button class="btn ghost" id="goBoard">Classifica</button></div>
-      <div class="home-next">Prossimo appello tra <b class="cdv">${untilMidnight()}</b></div>`
-    :`<div class="home-facts"><span>7 domande</span><span>25 secondi ognuna</span></div>
-      <p class="home-tip">Scegli la più niche che ti viene in mente.</p>
-      <div class="home-go"><button class="btn coral go" id="begin">Gioca</button></div>`}</div>`;
+  $('stage').innerHTML=`<div class="home"><div class="home-n">${esc(t('exam',n))} · ${esc(nice(d))}</div>
+    ${done?`<div class="home-l">${t('closedAt')}</div><div class="de-t">${esc(BK.at(done.pts))}</div>
+      ${done.rank?`<p class="home-tip">${t('rankOf',done.rank,done.of)}</p>`:''}
+      <div class="home-go"><button class="btn coral" id="seeRes">${t('review')}</button><button class="btn ghost" id="goBoard">${t('tabBoard')}</button></div>
+      <div class="home-next">${t('nextIn')} <b class="cdv">${untilMidnight()}</b></div>`
+    :`<div class="home-facts"><span>${t('q7')}</span><span>${t('s25')}</span></div>
+      <p class="home-tip">${t('tip')}</p>
+      <div class="home-go"><button class="btn coral go" id="begin">${t('play')}</button></div>`}</div>`;
   $('side').innerHTML='';
   $('begin')&&($('begin').onclick=()=>newGame());
   $('goBoard')&&($('goBoard').onclick=()=>setTab('board'));
@@ -481,97 +562,97 @@ function render(){
   const st=$('stage');if(!S)return renderHome();
   const p=S.ps[Math.min(S.i,S.ps.length-1)],cat=catOf(p.c);
   if(S.phase==='end')renderEnd();
-  else if(S.phase==='reveal'){const r=S.res[S.i],t=tier(r.w);
-    const crowd=r.id?(r.on&&r.N>=3?`L’hanno detta ${r.c===0?'0':r.c} giocatori su ${r.N}`:'Ancora pochi dati su questa domanda: conta il peso di partenza'):'';
-    st.innerHTML=`<div class="meta"><span>${esc(modeLabel())} · domanda ${S.i+1} di 7</span><span class="cat">${esc(cat.name)}</span></div><div class="q">${esc(p.q)}</div><div class="rule">${p.r?'('+esc(p.r)+')':''}</div>
-      <div class="reveal"><div class="stamp c${r.w}">${r.w?esc(t.g):'0'}</div><div class="what">${esc(r.n)}</div>${r.typed?`<div class="sub">Hai scritto «${esc(r.typed)}»</div>`:''}<div class="sub">${r.w?esc(t.n)+' · +'+r.w+' punti':'Nessun punto'}</div>${crowd?`<div class="sub">${esc(crowd)}</div>`:''}<div class="row"><button class="btn ghost" id="nx">Avanti</button></div></div>`;
+  else if(S.phase==='reveal'){const r=S.res[S.i],tt=tier(r.w);
+    const crowd=r.id?(r.on&&r.N>=3?t('crowd',r.c||0,r.N):t('fewData')):'';
+    st.innerHTML=`<div class="meta"><span>${esc(modeLabel())} · ${t('qOf',S.i+1)}</span><span class="cat">${esc(cName(cat))}</span></div><div class="q">${esc(qOf(p))}</div><div class="rule">${p.r?'('+esc(rOf(p))+')':''}</div>
+      <div class="reveal"><div class="stamp c${r.w}">${r.w?esc(tt.g):'0'}</div><div class="what">${esc(resName(r))}</div>${r.typed?`<div class="sub">${esc(t('youWrote',r.typed))}</div>`:''}<div class="sub">${r.w?esc(t('plusPts',tn(r.w),r.w)):t('noPts')}</div>${crowd?`<div class="sub">${esc(crowd)}</div>`:''}<div class="row"><button class="btn ghost" id="nx">${t('next')}</button></div></div>`;
     $('nx').onclick=()=>{S.phase='x';next()}}
   else{
-    st.innerHTML=`<div class="meta"><span>${esc(modeLabel())} · domanda ${S.i+1} di 7</span><span class="cat">${esc(cat.name)}</span></div>
-      <div class="q">${esc(p.q)}</div><div class="rule">${p.r?'('+esc(p.r)+')':''}</div>
+    st.innerHTML=`<div class="meta"><span>${esc(modeLabel())} · ${t('qOf',S.i+1)}</span><span class="cat">${esc(cName(cat))}</span></div>
+      <div class="q">${esc(qOf(p))}</div><div class="rule">${p.r?'('+esc(rOf(p))+')':''}</div>
       <div class="timer" id="tbar"><i></i></div><div class="secs" id="secs">25 s</div>
-      <form class="ans" id="f" autocomplete="off"><input id="in" aria-label="La tua risposta" placeholder="La risposta più rara che ti viene" enterkeyhint="send" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn">Invia</button></form>
-      <div class="msg" id="msg"></div><div class="row"><button class="btn ghost" id="pass">Passa</button></div>`;
+      <form class="ans" id="f" autocomplete="off"><input id="in" aria-label="${t('yourAns')}" placeholder="${t('ansPh')}" enterkeyhint="send" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn">${t('send')}</button></form>
+      <div class="msg" id="msg"></div><div class="row"><button class="btn ghost" id="pass">${t('pass')}</button></div>`;
     const inp=$('in');setTimeout(()=>inp.focus({preventScroll:true}),30);let lastTxt='';
     $('f').onsubmit=e=>{e.preventDefault();const used=S.res.map(r=>r.id).filter(Boolean),txt=inp.value,m=$('msg');m.className='msg';
       if(pending&&pending.length&&K(txt)===K(lastTxt))return answer(pending[0],null,txt);
       lastTxt=txt;pending=null;const j=judge(p,txt,used);
       if(j.ok)return answer(j.ok,null,j.fixed?txt:null);
-      if(j.sug){pending=j.sug;m.innerHTML='Intendevi '+j.sug.map((a,i)=>`<button class="btn sug" type="button" data-s="${i}">${esc(a.n)}</button>`).join(' ')+'<span class="hint">Invio = la prima</span>';
+      if(j.sug){pending=j.sug;m.innerHTML=t('didYou')+' '+j.sug.map((a,i)=>`<button class="btn sug" type="button" data-s="${i}">${esc(aName(a.n))}</button>`).join(' ')+`<span class="hint">${t('enterFirst')}</span>`;
         // su telefono il tocco chiude la tastiera e la pagina salta prima del click: si risponde già al pointerdown, senza togliere il focus
         const pickS=(e,b)=>{e.preventDefault();if(S.phase==='play'&&pending)answer(pending[+b.dataset.s],null,txt)};
         m.querySelectorAll('.sug').forEach(b=>{b.onpointerdown=e=>pickS(e,b);b.onclick=e=>pickS(e,b)});return}
       if(j.miss)logUnknown(p.c,txt);
-      m.className='msg err';m.textContent=j.err||'Non la conosco. Prova un altro nome, o un’altra risposta.';inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake');inp.select()};
+      m.className='msg err';m.textContent=j.err||t('unknown');inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake');inp.select()};
     $('pass').onclick=()=>answer(null,'Passata')}
   if(S.phase!=='end')renderLib()}
 // niente libretto durante l'appello: mostrava le categorie delle domande successive. I punti si vedono sull'orologio.
 function renderLib(){$('side').innerHTML='';if(S.phase==='play')BK.set(total(),false)}
 function shareText(){const pt=total();
-  const r=S.net&&S.net.rank?` · ${S.net.rank}° su ${S.net.total}`:'';
-  return `Bokkillion #${dayNum(S.date)} · libri chiusi alle ${BK.at(pt)}${r}\n${S.res.map(r=>tier(r.w).e).join('')}\n${pt} punti · ${base()}`}
+  const r=S.net&&S.net.rank?t('shareRank',S.net.rank,S.net.total):'';
+  return t('share',dayNum(S.date),BK.at(pt),r,S.res.map(r=>tier(r.w).e).join(''),pt,base())}
 function base(){return CFG.siteUrl||(location.origin+location.pathname)}
-async function copy(txt,el){try{await navigator.clipboard.writeText(txt);el.textContent='Copiato. Mandalo nel gruppo.'}catch(e){el.textContent=txt}}
+async function copy(txt,el){try{await navigator.clipboard.writeText(txt);el.textContent=t('copied')}catch(e){el.textContent=txt}}
 function netLine(){const n=S.net||{};
-  if(S.replay)return n.state==='sending'?'Salvo le risposte…':'Gli appelli dall’archivio non contano per la classifica.';
+  if(S.replay)return n.state==='sending'?t('netArchSend'):t('netArch');
   if(n.state==='ask')return '';
-  if(n.state==='sending')return n.anon?'Salvo le risposte…':'Ti metto in classifica…';
-  if(n.state==='anon')return 'Niente classifica, va bene così. Le tue risposte aiutano comunque a capire quali sono rare.';
-  if(n.state==='ok'||n.state==='already'||n.rank)return n.rank?`Sei <b>${n.rank}°</b> su ${n.total} nella classifica di oggi${n.state==='already'?' (conta il tuo primo appello)':''}.`:'';
-  if(n.state==='badname')return 'Quel soprannome non è stato accettato. Scegline un altro qui sotto.';
-  if(n.state==='error')return 'Non riesco a raggiungere la classifica adesso. Il punteggio resta salvato qui.';
-  if(n.state==='off')return 'Classifica non disponibile in questa versione.';return ''}
+  if(n.state==='sending')return n.anon?t('netArchSend'):t('netSend');
+  if(n.state==='anon')return t('netAnon');
+  if(n.state==='ok'||n.state==='already'||n.rank)return n.rank?t('netRank',Number(n.rank),Number(n.total),n.state==='already'):'';
+  if(n.state==='badname')return t('netBad');
+  if(n.state==='error')return t('netErr');
+  if(n.state==='off')return t('netOff');return ''}
 // a fine appello: soprannome facoltativo per entrare in classifica
 function nameBox(){const n=S.net||{};if(S.replay||!ONLINE||!(n.state==='ask'||n.state==='badname'))return '';
-  return `<form class="joinbox" id="join" autocomplete="off"><label for="joinIn">Vuoi entrare nella classifica di oggi? <span class="sub">Facoltativo</span></label>
-    <div class="ans"><input id="joinIn" class="namefield" maxlength="20" placeholder="Il tuo soprannome" enterkeyhint="go"><button class="btn coral">Entra</button></div>
-    <div class="msg err" id="joinErr"></div><button class="linkbtn" type="button" id="noJoin">No grazie</button></form>`}
+  return `<form class="joinbox" id="join" autocomplete="off"><label for="joinIn">${t('joinQ')} <span class="sub">${t('optional')}</span></label>
+    <div class="ans"><input id="joinIn" class="namefield" maxlength="20" placeholder="${t('nickPh')}" enterkeyhint="go"><button class="btn coral">${t('join')}</button></div>
+    <div class="msg err" id="joinErr"></div><button class="linkbtn" type="button" id="noJoin">${t('noThanks')}</button></form>`}
 function renderEnd(){
   const pt=total(),st=$('stage'),m=BK.toMin(pt);BK.set(pt,false);
   const rows=S.ps.map((q,i)=>{const r=S.res[i]||{n:'—',w:0},key=pk(q),c=catOf(q.c);
-    const crowd=r.id?(r.on&&r.N>=3?`detta da ${r.c} su ${r.N} giocatori`:'peso di partenza'):'';
-    return `<li><span class="qq">${i+1}. ${esc(q.q)}${q.r?' ('+esc(q.r)+')':''}</span><span class="aa">${esc(r.n)}</span><span class="pill t${r.w}">${r.w?esc(tier(r.w).n)+' · '+r.w:'0'}</span>
+    const crowd=r.id?(r.on&&r.N>=3?t('crowdEnd',r.c,r.N):t('prior')):'';
+    return `<li><span class="qq">${i+1}. ${esc(qFull(q))}</span><span class="aa">${esc(resName(r))}</span><span class="pill t${r.w}">${r.w?esc(tn(r.w))+' · '+r.w:'0'}</span>
       <span class="cc">${crowd?esc(crowd):''}</span></li>`}).join('');
-  st.innerHTML=`<div class="end"><div class="meta"><span>${esc(modeLabel())} · ${esc(nice(S.date))}</span><span class="cat">${pt} su 700</span></div>
+  st.innerHTML=`<div class="end"><div class="meta"><span>${esc(modeLabel())} · ${esc(nice(S.date))}</span><span class="cat">${pt} ${t('of700')}</span></div>
     <div class="dayend" id="dayEnd"></div>
-    <div class="squares" aria-label="Riepilogo a quadratini">${S.res.map(r=>tier(r.w).e).join('')}</div>
+    <div class="squares" aria-label="${t('squares')}">${S.res.map(r=>tier(r.w).e).join('')}</div>
     ${nameBox()}
     <div class="msg" id="netMsg">${netLine()}</div>
-    <div class="row"><button class="btn coral" id="share">Copia risultato</button><button class="btn ghost" id="toArch">Archivio</button></div>
+    <div class="row"><button class="btn coral" id="share">${t('copyRes')}</button><button class="btn ghost" id="toArch">${t('tabArch')}</button></div>
     <div class="msg" id="shareMsg"></div>
     <ul class="ans-list">${rows}</ul></div>`;
   BK.fillEnd&&BK.fillEnd(pt);
   $('share').onclick=()=>copy(shareText(),$('shareMsg'));
   $('toArch').onclick=()=>setTab('arch');
   if($('join')){setTimeout(()=>$('joinIn').focus({preventScroll:true}),30);
-    $('join').onsubmit=e=>{e.preventDefault();const v=$('joinIn').value.trim().replace(/\s+/g,' '),err=F.nameProblem(v);
+    $('join').onsubmit=e=>{e.preventDefault();const v=$('joinIn').value.trim().replace(/\s+/g,' '),err=nameErr(F.nameProblem(v));
       if(err){$('joinErr').textContent=err;$('joinIn').classList.remove('shake');void $('joinIn').offsetWidth;$('joinIn').classList.add('shake');return}
       setName(v);submit(v)};
     $('noJoin').onclick=()=>submit('')}
   const day=S.date;
-  $('side').innerHTML=`<div class="lib"><h2>Classifica ${day===today()?'di oggi':'del '+esc(nice(day))}<button class="linkbtn" id="seeBoard">vedi tutta</button></h2><ol class="board" id="miniBoard"><li><span></span><span class="sub">${ONLINE?'Carico…':'Non disponibile qui.'}</span></li></ol></div>
-    <div class="lib"><h2>Il tuo registro</h2>${statsHtml()}<div class="cd">Prossimo appello tra <b class="cdv">${untilMidnight()}</b></div></div>`;
+  $('side').innerHTML=`<div class="lib"><h2>${esc(t('boardOf',day===today(),nice(day)))}<button class="linkbtn" id="seeBoard">${t('seeAll')}</button></h2><ol class="board" id="miniBoard"><li><span></span><span class="sub">${ONLINE?t('loading'):t('naHere')}</span></li></ol></div>
+    <div class="lib"><h2>${t('yourLog')}</h2>${statsHtml()}<div class="cd">${t('nextIn')} <b class="cdv">${untilMidnight()}</b></div></div>`;
   $('seeBoard').onclick=()=>setTab('board');
   if(!(S.net&&S.net.state==='sending'))fillMini('miniBoard',day,10)}
 let BDAY='t';
 async function renderBoard(){
   const day=BDAY==='t'?today():(()=>{const d=new Date();d.setDate(d.getDate()-1);return ymd(d)})();
   $('bd-today').setAttribute('aria-pressed',BDAY==='t');$('bd-yday').setAttribute('aria-pressed',BDAY==='y');
-  $('boardTitle').textContent=`Appello #${dayNum(day)} · ${nice(day)}`;$('boardHead').textContent=BDAY==='t'?'Classifica di oggi':'Classifica di ieri';
-  $('boardSide').innerHTML=`<div class="lib"><h2>La tua posizione</h2><div class="cd" id="myPos">${ONLINE?'Carico…':'Non disponibile qui.'}</div></div><div class="lib"><h2>Il tuo registro</h2>${statsHtml()}<div class="cd">Prossimo appello tra <b class="cdv">${untilMidnight()}</b></div></div>`;
-  if(!ONLINE){$('boardList').innerHTML='<li><span></span><span class="sub">La classifica funziona solo nella versione pubblica del gioco.</span></li>';return}
-  $('boardList').innerHTML='<li><span></span><span class="sub">Carico la classifica…</span></li>';
+  $('boardTitle').textContent=`${t('exam',dayNum(day))} · ${nice(day)}`;$('boardHead').textContent=BDAY==='t'?t('boardToday'):t('boardYday');
+  $('boardSide').innerHTML=`<div class="lib"><h2>${t('yourPos')}</h2><div class="cd" id="myPos">${ONLINE?t('loading'):t('naHere')}</div></div><div class="lib"><h2>${t('yourLog')}</h2>${statsHtml()}<div class="cd">${t('nextIn')} <b class="cdv">${untilMidnight()}</b></div></div>`;
+  if(!ONLINE){$('boardList').innerHTML=`<li><span></span><span class="sub">${t('boardOnlyPub')}</span></li>`;return}
+  $('boardList').innerHTML=`<li><span></span><span class="sub">${t('boardLoading')}</span></li>`;
   try{const [rows,me]=await Promise.all([rpc('leaderboard',{p_day:day,p_limit:100}),rpc('my_rank',{p_day:day,p_device:DEV})]);
     const ok=cleanRows(rows);if(me.total)me.total-=ok.gone;if(me.rank&&ok.gone)me.rank=ok.filter(x=>Number(x.score)>Number(me.score)).length+1;
-    $('boardList').innerHTML=ok.length?boardRows(ok,me):'<li><span></span><span class="sub">Ancora nessuno in classifica. Il primo posto è libero.</span></li>';
-    $('boardSub').textContent=`${me.total||0} ${me.total===1?'giocatore':'giocatori'}`;
-    $('myPos').innerHTML=me.rank?`Sei <b>${me.rank}°</b> su ${me.total}: libri chiusi alle ${esc(BK.at(me.score))}.`:BDAY==='t'?(LOG.days[day]?'Oggi hai giocato senza soprannome: non sei in classifica.':'Non hai ancora fatto l’appello di oggi. <button class="btn coral" id="bPlay" style="margin-top:10px">Gioca</button>'):'Ieri non sei in classifica.';
+    $('boardList').innerHTML=ok.length?boardRows(ok,me):`<li><span></span><span class="sub">${t('boardEmpty')}</span></li>`;
+    $('boardSub').textContent=t('players',Number(me.total)||0);
+    $('myPos').innerHTML=me.rank?t('myRank',me.rank,me.total,esc(BK.at(me.score))):BDAY==='t'?(LOG.days[day]?t('playedAnon'):`${t('notYet')} <button class="btn coral" id="bPlay" style="margin-top:10px">${t('play')}</button>`):t('ydayNo');
     $('bPlay')&&($('bPlay').onclick=()=>{setTab('home',true);newGame()})}
-  catch(e){$('boardList').innerHTML='<li><span></span><span class="sub">Classifica non raggiungibile al momento. Riprova tra poco.</span></li>';$('myPos').textContent='—'}}
+  catch(e){$('boardList').innerHTML=`<li><span></span><span class="sub">${t('boardRetry')}</span></li>`;$('myPos').textContent='—'}}
 $('bd-today').onclick=()=>{BDAY='t';renderBoard()};$('bd-yday').onclick=()=>{BDAY='y';renderBoard()};
-function renderArch(){const t=dayNum(today()),items=[];
-  for(let n=t;n>=1&&n>t-30;n--){const d=dateOf(n),mine=LOG.days[d]?LOG.days[d].pts:(LOG.arch||{})[d];
-    items.push(`<li><b>#${n}</b><span>${esc(nice(d))}${n===t?' · oggi':''}<br><span class="sub">${mine!=null?'libri chiusi alle '+esc(BK.at(mine)):'non giocato'}</span></span><button class="btn ${n===t&&!LOG.days[d]?'coral':'ghost'}" data-d="${d}">${n===t&&!LOG.days[d]?'Gioca':'Rigioca'}</button></li>`)}
+function renderArch(){const tN=dayNum(today()),items=[];
+  for(let n=tN;n>=1&&n>tN-30;n--){const d=dateOf(n),mine=LOG.days[d]?LOG.days[d].pts:(LOG.arch||{})[d];
+    items.push(`<li><b>#${n}</b><span>${esc(nice(d))}${n===tN?t('todayTag'):''}<br><span class="sub">${mine!=null?t('closedLow')+esc(BK.at(mine)):t('notPlayed')}</span></span><button class="btn ${n===tN&&!LOG.days[d]?'coral':'ghost'}" data-d="${d}">${n===tN&&!LOG.days[d]?t('play'):t('replay')}</button></li>`)}
   $('archList').innerHTML=items.join('');
   $('archList').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const d=b.dataset.d;setTab('home',true);newGame({date:d,replay:d!==today()||!!LOG.days[d]})});
   $('archStats').innerHTML=statsHtml()}
@@ -613,9 +694,23 @@ $('reset').onclick=()=>{if($('reset').dataset.sure){DATA=JSON.parse(JSON.stringi
 
 // ---------- avvio ----------
 if(location.hash==='#editor')$('tab-edit').hidden=false;
-show('home');render();liveLabel();
+// lingua: testi fissi della pagina, selettore in alto e scelta alla prima visita
+function applyLang(){const L=lang();document.documentElement.lang=L;
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  document.querySelectorAll('[data-th]').forEach(e=>e.innerHTML=t(e.dataset.th));
+  document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=t(e.dataset.tp));
+  document.querySelectorAll('[data-ta]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.ta)));
+  document.querySelectorAll('[data-tt]').forEach(e=>{e.title=t(e.dataset.tt);e.setAttribute('aria-label',t(e.dataset.tt))});
+  document.querySelectorAll('.langsw [data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+  BK.relabel&&BK.relabel();liveLabel()}
+function setLang(L){LANG=L;store.set('bocc.lang',L);applyLang();
+  if(VIEW==='home'||VIEW==='game')render();else if(VIEW==='board')renderBoard();else if(VIEW==='arch')renderArch()}
+document.querySelectorAll('.langsw [data-l]').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+document.querySelectorAll('#langDlg [data-pick]').forEach(b=>b.onclick=()=>{$('langDlg').hidden=true;setLang(b.dataset.pick)});
+applyLang();show('home');render();liveLabel();
+if(!LANG){$('langDlg').hidden=false;setTimeout(()=>$('langDlg').querySelector('[data-pick]').focus(),30)}
 }
 </script>
-<link rel="stylesheet" href="pixel.css?v=gvma">
+<link rel="stylesheet" href="pixel.css?v=lang">
 </body>
 </html>

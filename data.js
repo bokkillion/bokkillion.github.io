@@ -6,7 +6,7 @@
 (function(){
 const K=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,'e').replace(/[^a-z0-9]/g,'');
 const A=(n,a,w,t,id)=>({n,a:a||[],w,t:t||[],id:id||K(n)});
-const DEFAULT={v:4,cats:[
+const DEFAULT={v:5,cats:[
  {id:'corsi',name:'Corsi triennali',traps:[{a:['giurisprudenza','legge','law'],m:'Giurisprudenza è a ciclo unico: 5 anni, non vale come triennale.'},{a:['emit','acme','ess','msc','magistrale','im','mm','afc','dsba'],m:'Quella è una magistrale: qui si gioca solo in triennale.'}],answers:[
   A('CLEAM',['CLEAM – Economia aziendale e management','cleam','economia aziendale e management','economia aziendale'],10,['it'],'cleameconomiaaziendaleemanagement'),
   A('BIEM',['BIEM – International Economics and Management','biem','international economics and management'],10,['en'],'bieminternationaleconomicsandmanagement'),
