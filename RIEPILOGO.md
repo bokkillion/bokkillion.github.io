@@ -121,16 +121,19 @@ Il gioco, come funziona, come sono costruite categorie e rarità, da dove vengon
 | Bocconiani famosi | 55 | 4 |
 | Sport | 23 | 2 |
 | Eventi Bocconi | 14 | 1 |
-| Professori | 45 | 1 |
+| Professori | 45 | 3 |
 | Muro delle donazioni | 24 | 1 |
-| Macchinetta | 55 | 3 |
+| Macchinetta | 61 | 3 |
 | Tipi di internship | 72 | 4 |
 | Lingue | 34 | 3 |
 | Formule di Excel | 77 | 4 |
 | Software e linguaggi | 44 | 4 |
 | App e siti | 38 | 2 |
 | Come arrivare in Bocconi | 36 | 4 |
-| **Totale** | **1363** | **73** |
+| Schiscetta | 44 | 2 |
+| Supermercati | 8 | 1 |
+| Cose da portare all’esame | 31 | 2 |
+| **Totale** | **1452** | **80** |
 <!-- categorie:fine -->
 
 Le domande tolte (sezione 1) non sono contate. "Sigle e gergo" resta nei dati ma oggi non ha domande attive.
@@ -1293,6 +1296,8 @@ Domande:
 Domande:
 
 - Dimmi un professore della Bocconi — regola: (vale anche ricercatore o assistente)
+- Dimmi un professore della Bocconi — regola: (con una j, k, w, x o y nel cognome); solo etichetta `strane`
+- Dimmi un professore italiano della Bocconi — solo etichetta `ita`
 
 | Risposta | Peso di partenza | Altri modi di scriverla | Etichette |
 |---|---|---|---|
@@ -1377,7 +1382,7 @@ Domande:
 | Bronzini Vender | 100 · 30 e lode | carlo bronzini vender | — |
 | Dondena | 100 · 30 e lode | alberto dondena | — |
 
-### Macchinetta (55 risposte)
+### Macchinetta (61 risposte)
 
 Domande:
 
@@ -1387,7 +1392,7 @@ Domande:
 
 | Risposta | Peso di partenza | Altri modi di scriverla | Etichette |
 |---|---|---|---|
-| Caffè | 10 · Banale | caffe, espresso, caffe espresso, caffe normale, caffe corto, coffee | drink, caldo |
+| Caffè espresso | 10 · Banale | caffe, espresso, caffe espresso, caffe normale, caffe corto, coffee | drink, caldo |
 | Acqua | 10 · Banale | acqua naturale, acqua frizzante, bottiglietta d acqua, bottiglia d acqua, water | drink |
 | Coca-Cola | 10 · Banale | coca, coca cola, coca zero, coke, diet coke | drink |
 | Kinder Bueno | 10 · Banale | bueno, kinder bueno white, bueno white | snack |
@@ -1404,10 +1409,13 @@ Domande:
 | Tuc | 30 · Comune | crackers tuc | snack |
 | Caffè lungo | 60 · Rara | lungo, caffe americano, americano | drink, caldo |
 | Ginseng | 60 · Rara | caffe al ginseng, ginseng | drink, caldo |
+| Mokaccino | 60 · Rara | mocaccino, moccaccino, mokaccino, moka, caffe al cioccolato | drink, caldo |
 | Tè caldo | 60 · Rara | te, the, te al limone, the al limone, te caldo, tea | drink, caldo |
+| Latte macchiato | 60 · Rara | — | drink, caldo |
 | Monster | 60 · Rara | monster energy | drink |
 | Fanta | 60 · Rara | — | drink |
 | Succo di frutta | 60 · Rara | succo, succhi di frutta, succo alla pera, succo all albicocca, juice | drink |
+| Limonata | 60 · Rara | limonata, lemonade | drink |
 | Mars | 60 · Rara | — | snack |
 | Snickers | 60 · Rara | — | snack |
 | M&M’s | 60 · Rara | m&m, mm, m&ms, emmenems | snack |
@@ -1421,14 +1429,18 @@ Domande:
 | Cornetto confezionato | 60 · Rara | cornetto, croissant, brioche, merendina | snack |
 | Caramelle gommose | 60 · Rara | haribo, orsetti gommosi, caramelle, gommose | snack |
 | Gomme da masticare | 60 · Rara | gomme, chewing gum, vigorsol, brooklyn, big babol | snack |
+| Caffè ristretto | 85 · Chicca | ristretto | drink, caldo |
+| Caffè doppio | 85 · Chicca | doppio, doppio espresso, espresso doppio | drink, caldo |
 | Caffè decaffeinato | 85 · Chicca | deca, decaffeinato, dek, caffe deca, decaf | drink, caldo |
 | Orzo | 85 · Chicca | caffe d orzo, orzo | drink, caldo |
-| Marocchino | 85 · Chicca | mocaccino, moccaccino, mokaccino, marocchino | drink, caldo |
-| Latte caldo | 85 · Chicca | latte, latte macchiato | drink, caldo |
+| Marocchino | 85 · Chicca | marocchino | drink, caldo |
+| Latte caldo | 85 · Chicca | latte | drink, caldo |
+| Acqua calda | 85 · Chicca | acqua bollente, solo acqua calda, acqua calda per la tisana | drink, caldo |
 | Sprite | 85 · Chicca | — | drink |
 | Gatorade | 85 · Chicca | powerade | drink |
 | Lemonsoda | 85 · Chicca | lemon soda | drink |
 | Aranciata | 85 · Chicca | aranciata san pellegrino, san pellegrino | drink |
+| Chinotto | 85 · Chicca | — | drink |
 | Kinder Cereali | 85 · Chicca | cereali kinder | snack |
 | Duplo | 85 · Chicca | — | snack |
 | Oro Saiwa | 85 · Chicca | oro saiwa, biscotti saiwa | snack |
@@ -1441,7 +1453,6 @@ Domande:
 | Pocket Coffee | 85 · Chicca | pocket coffe | snack |
 | Frutta secca | 85 · Chicca | mandorle, arachidi, noccioline, anacardi, mix di frutta secca | snack |
 | Tramezzino | 85 · Chicca | tramezzini, panino, sandwich, toast | snack |
-| Chinotto | 100 · 30 e lode | — | drink |
 
 Trappola: schiscetta, pranzo al sacco, baracchino → «La schiscetta te la porti da casa: dalla macchinetta non esce.»
 
@@ -1838,6 +1849,122 @@ Domande:
 Trappola: m1, metro rossa, linea rossa, rossa, m5, metro lilla, linea lilla, lilla → «Quella metro non passa vicino alla Bocconi: dovresti cambiare.»
 
 Trappola: elicottero, jet privato, limousine, autista → «Così ci arrivano solo quelli sul muro delle donazioni.»
+
+### Schiscetta (44 risposte)
+
+Domande:
+
+- Dimmi cosa c’è nella schiscetta del bocconiano
+- Dimmi un primo da portare nella schiscetta — solo etichetta `primo`
+
+| Risposta | Peso di partenza | Altri modi di scriverla | Etichette |
+|---|---|---|---|
+| Pasta al pesto | 10 · Banale | pesto, pasta pesto, pasta col pesto, trofie al pesto | primo |
+| Pasta al pomodoro | 10 · Banale | pasta al sugo, pasta pomodoro, pasta col pomodoro, pasta al pomodoro, pasta sugo, pasta in bianco | primo |
+| Riso e pollo | 10 · Banale | pollo e riso, riso pollo, pollo riso, riso con pollo | primo |
+| Avanzi della cena | 15 · Furbetto | avanzi, avanzi di ieri, gli avanzi, avanzi della mamma, quello che c era in frigo, avanzi del giorno prima | — |
+| Insalata di riso | 30 · Comune | riso freddo | primo |
+| Pasta fredda | 30 · Comune | insalata di pasta, pasta fredda | primo |
+| Pasta al ragù | 30 · Comune | ragu, pasta al ragu, bolognese, pasta alla bolognese | primo |
+| Pasta col tonno | 30 · Comune | pasta tonno, pasta al tonno | primo |
+| Lasagne | 30 · Comune | lasagna | primo |
+| Cotoletta | 30 · Comune | cotoletta alla milanese, milanese, cotolette | secondo |
+| Petto di pollo | 30 · Comune | pollo, pollo alla piastra, pollo grigliato | secondo |
+| Insalata | 30 · Comune | insalatona, insalata mista | — |
+| Panino | 30 · Comune | sandwich, toast, panino fatto in casa | — |
+| Pasta al forno | 60 · Rara | pasta forno, timballo | primo |
+| Pasta alla carbonara | 60 · Rara | carbonara | primo |
+| Pasta con le zucchine | 60 · Rara | pasta zucchine, pasta alle zucchine | primo |
+| Risotto | 60 · Rara | risotto alla milanese | primo |
+| Couscous | 60 · Rara | cous cous, cuscus | primo |
+| Insalata di farro | 60 · Rara | farro | primo |
+| Poke | 60 · Rara | poke bowl, bowl, poke fatto in casa | — |
+| Polpette | 60 · Rara | polpette al sugo | secondo |
+| Frittata | 60 · Rara | omelette | secondo |
+| Parmigiana | 60 · Rara | parmigiana di melanzane | secondo |
+| Verdure grigliate | 60 · Rara | verdure, zucchine grigliate, melanzane grigliate | secondo |
+| Caprese | 60 · Rara | mozzarella e pomodoro, mozzarella | secondo |
+| Bresaola | 60 · Rara | bresaola e rucola, bresaola rucola grana | secondo |
+| Piadina | 60 · Rara | piada | — |
+| Frutta | 60 · Rara | mela, banana, frutta tagliata | — |
+| Gnocchi | 85 · Chicca | gnocchi al pomodoro | primo |
+| Pasta e fagioli | 85 · Chicca | — | primo |
+| Frittata di pasta | 85 · Chicca | — | primo |
+| Pasta e broccoli | 85 · Chicca | pasta con i broccoli, orecchiette alle cime di rapa, orecchiette | primo |
+| Quinoa | 85 · Chicca | insalata di quinoa | primo |
+| Minestrone | 85 · Chicca | zuppa, vellutata, minestra | primo |
+| Legumi | 85 · Chicca | ceci, lenticchie, fagioli, insalata di ceci | secondo |
+| Uova sode | 85 · Chicca | uova, uovo sodo, uovo | secondo |
+| Salmone | 85 · Chicca | salmone al forno | secondo |
+| Pollo al curry | 85 · Chicca | curry, riso al curry | secondo |
+| Tofu | 85 · Chicca | — | secondo |
+| Hummus | 85 · Chicca | hummus e verdure | — |
+| Wrap | 85 · Chicca | tortilla | — |
+| Yogurt | 85 · Chicca | yogurt greco | — |
+| Burrito | 100 · 30 e lode | — | — |
+| Tagliata | 100 · 30 e lode | tagliata di manzo | secondo |
+
+Trappola: mensa, panino del bar, bar, mensa bocconi, deliveroo, glovo → «Quella non è una schiscetta: la schiscetta te la porti da casa.»
+
+### Supermercati (8 risposte)
+
+Domande:
+
+- Dimmi un supermercato vicino alla Bocconi — regola: (la catena basta)
+
+| Risposta | Peso di partenza | Altri modi di scriverla | Etichette |
+|---|---|---|---|
+| Carrefour Express | 10 · Banale | carrefour, carrefour express porta vigentina, carrefour express cosseria | — |
+| Pam | 10 · Banale | pam local, pam panorama, pam sabotino, pam porta vigentina | — |
+| Esselunga | 30 · Comune | esselunga de angeli, laesse, la esse | — |
+| Ok Sigma | 60 · Rara | sigma, oksigma, sigma viale bligny | — |
+| Conad | 60 · Rara | conad tuday, tuday, conad castelbarco | — |
+| NaturaSì | 60 · Rara | naturasi, natura si, naturasi porta lodovica | — |
+| Unes | 85 · Chicca | u2, unes giulio romano | — |
+| Il Viaggiator Goloso | 100 · 30 e lode | viaggiator goloso | — |
+
+### Cose da portare all’esame (31 risposte)
+
+Domande:
+
+- Dimmi una cosa da portarsi a un esame
+- Dimmi una cosa da portarsi a un esame — regola: (niente penna, calcolatrice o documento)
+
+| Risposta | Peso di partenza | Altri modi di scriverla | Etichette |
+|---|---|---|---|
+| Penna | 10 · Banale | biro, penne, penna nera, penna blu, bic, pilot | — |
+| Calcolatrice | 10 · Banale | calcolatrice scientifica, casio, calcolatrice casio, calcolatrice non programmabile | — |
+| Documento d’identità | 10 · Banale | carta d identita, documento, passaporto, id, carta di identita, documento di identita | — |
+| Acqua | 10 · Banale | bottiglietta, bottiglia d acqua, acqua naturale | — |
+| Fortuna | 15 · Furbetto | culo, tanta fortuna, la fortuna, speranza, preghiera | — |
+| Ansia | 15 · Furbetto | l ansia, stress, panico, agitazione | — |
+| Cervello | 15 · Furbetto | il cervello, testa, la testa, neuroni | — |
+| Tessera Bocconi | 30 · Comune | tessera universitaria, badge, bocconi card, tesserino, student card, tessera | — |
+| Matita | 30 · Comune | matite, portamine | — |
+| Gomma | 30 · Comune | gomma da cancellare, gomme | — |
+| Orologio | 30 · Comune | orologio da polso | — |
+| Cioccolato | 30 · Comune | cioccolata, barretta di cioccolato, cioccolatino, kinder | — |
+| Borraccia | 30 · Comune | — | — |
+| Caffè | 30 · Comune | caffe, un caffe, caffe prima dell esame | — |
+| Evidenziatore | 60 · Rara | evidenziatori | — |
+| Righello | 60 · Rara | riga, squadretta | — |
+| Correttore | 60 · Rara | bianchetto, scolorina, penna cancellabile, frixion | — |
+| Fazzoletti | 60 · Rara | kleenex, fazzoletto | — |
+| Caramelle | 60 · Rara | caramella, mentine, gomme da masticare, chewing gum | — |
+| Codice civile | 60 · Rara | codice, codici, codice commentato, codice penale, costituzione | — |
+| Formulario | 60 · Rara | cheat sheet, foglio delle formule, formula sheet, foglio formule | — |
+| Laptop | 60 · Rara | pc, computer, portatile, computer portatile | — |
+| Occhiali | 60 · Rara | occhiali da vista | — |
+| Felpa | 60 · Rara | maglione, cardigan, giacca, sciarpa | — |
+| Tavole statistiche | 85 · Chicca | tavole, tavole della normale, tavola della t, tavole della t di student, tavole della chi quadro | — |
+| Caricabatterie | 85 · Chicca | caricatore, caricabatteria, power bank, powerbank | — |
+| Tappi per le orecchie | 85 · Chicca | tappi, earplugs, tappi orecchie | — |
+| Elastico per capelli | 85 · Chicca | elastico, mollette, mollettone, pinza per capelli | — |
+| Banana | 85 · Chicca | — | — |
+| Portafortuna | 85 · Chicca | amuleto, santino, rosario, cornetto rosso, corno | — |
+| Libretto | 100 · 30 e lode | libretto universitario, statino | — |
+
+Trappola: bigliettino, bigliettini, foglietto, cartucce, telefono, cellulare, smartphone, smartwatch, auricolari, airpods, libro, appunti → «Quello all’esame non si può portare. Bel tentativo.»
 <!-- risposte:fine -->
 
 ## 6. Da dove vengono i dati
