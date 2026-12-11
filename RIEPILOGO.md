@@ -123,7 +123,14 @@ Il gioco, come funziona, come sono costruite categorie e rarità, da dove vengon
 | Eventi Bocconi | 14 | 1 |
 | Professori | 45 | 1 |
 | Muro delle donazioni | 24 | 1 |
-| **Totale** | **1007** | **49** |
+| Macchinetta | 55 | 3 |
+| Tipi di internship | 72 | 4 |
+| Lingue | 34 | 3 |
+| Formule di Excel | 77 | 4 |
+| Software e linguaggi | 44 | 4 |
+| App e siti | 38 | 2 |
+| Come arrivare in Bocconi | 36 | 4 |
+| **Totale** | **1363** | **73** |
 <!-- categorie:fine -->
 
 Le domande tolte (sezione 1) non sono contate. "Sigle e gergo" resta nei dati ma oggi non ha domande attive.
@@ -1369,6 +1376,468 @@ Domande:
 | Beccalli | 100 · 30 e lode | carlo beccalli | — |
 | Bronzini Vender | 100 · 30 e lode | carlo bronzini vender | — |
 | Dondena | 100 · 30 e lode | alberto dondena | — |
+
+### Macchinetta (55 risposte)
+
+Domande:
+
+- Dimmi una cosa che si prende alla macchinetta
+- Dimmi uno snack della macchinetta — solo etichetta `snack`
+- Dimmi cosa bere alla macchinetta — regola: (non il caffè); solo etichetta `drink`
+
+| Risposta | Peso di partenza | Altri modi di scriverla | Etichette |
+|---|---|---|---|
+| Caffè | 10 · Banale | caffe, espresso, caffe espresso, caffe normale, caffe corto, coffee | drink, caldo |
+| Acqua | 10 · Banale | acqua naturale, acqua frizzante, bottiglietta d acqua, bottiglia d acqua, water | drink |
+| Coca-Cola | 10 · Banale | coca, coca cola, coca zero, coke, diet coke | drink |
+| Kinder Bueno | 10 · Banale | bueno, kinder bueno white, bueno white | snack |
+| Patatine | 10 · Banale | patatine, chips, crisps, san carlo, patatine san carlo, patatine in busta | snack |
+| Il resto | 15 · Furbetto | resto, monete, spiccioli | — |
+| Zucchero | 15 · Furbetto | zucchero extra, senza zucchero | — |
+| Cappuccino | 30 · Comune | cappuccio | drink, caldo |
+| Caffè macchiato | 30 · Comune | macchiato, caffe macchiato | drink, caldo |
+| Cioccolata calda | 30 · Comune | cioccolata, cioccolato caldo, hot chocolate | drink, caldo |
+| Estathé | 30 · Comune | estathe, te freddo, the freddo, ice tea, iced tea, te alla pesca | drink |
+| Red Bull | 30 · Comune | redbull | drink |
+| Twix | 30 · Comune | — | snack |
+| KitKat | 30 · Comune | kit kat | snack |
+| Tuc | 30 · Comune | crackers tuc | snack |
+| Caffè lungo | 60 · Rara | lungo, caffe americano, americano | drink, caldo |
+| Ginseng | 60 · Rara | caffe al ginseng, ginseng | drink, caldo |
+| Tè caldo | 60 · Rara | te, the, te al limone, the al limone, te caldo, tea | drink, caldo |
+| Monster | 60 · Rara | monster energy | drink |
+| Fanta | 60 · Rara | — | drink |
+| Succo di frutta | 60 · Rara | succo, succhi di frutta, succo alla pera, succo all albicocca, juice | drink |
+| Mars | 60 · Rara | — | snack |
+| Snickers | 60 · Rara | — | snack |
+| M&M’s | 60 · Rara | m&m, mm, m&ms, emmenems | snack |
+| Pringles | 60 · Rara | — | snack |
+| Crackers | 60 · Rara | cracker, crackers integrali, crackers salati | snack |
+| Taralli | 60 · Rara | tarallini | snack |
+| Kinder Delice | 60 · Rara | delice | snack |
+| Loacker | 60 · Rara | wafer, wafer loacker | snack |
+| Ringo | 60 · Rara | — | snack |
+| Barretta proteica | 60 · Rara | barretta, barrette proteiche, protein bar, proteica | snack |
+| Cornetto confezionato | 60 · Rara | cornetto, croissant, brioche, merendina | snack |
+| Caramelle gommose | 60 · Rara | haribo, orsetti gommosi, caramelle, gommose | snack |
+| Gomme da masticare | 60 · Rara | gomme, chewing gum, vigorsol, brooklyn, big babol | snack |
+| Caffè decaffeinato | 85 · Chicca | deca, decaffeinato, dek, caffe deca, decaf | drink, caldo |
+| Orzo | 85 · Chicca | caffe d orzo, orzo | drink, caldo |
+| Marocchino | 85 · Chicca | mocaccino, moccaccino, mokaccino, marocchino | drink, caldo |
+| Latte caldo | 85 · Chicca | latte, latte macchiato | drink, caldo |
+| Sprite | 85 · Chicca | — | drink |
+| Gatorade | 85 · Chicca | powerade | drink |
+| Lemonsoda | 85 · Chicca | lemon soda | drink |
+| Aranciata | 85 · Chicca | aranciata san pellegrino, san pellegrino | drink |
+| Kinder Cereali | 85 · Chicca | cereali kinder | snack |
+| Duplo | 85 · Chicca | — | snack |
+| Oro Saiwa | 85 · Chicca | oro saiwa, biscotti saiwa | snack |
+| Fonzies | 85 · Chicca | — | snack |
+| Schiacciatine | 85 · Chicca | schiacciatine mulino bianco | snack |
+| Mentos | 85 · Chicca | — | snack |
+| Fiesta | 85 · Chicca | fiesta ferrero | snack |
+| Bounty | 85 · Chicca | — | snack |
+| Lion | 85 · Chicca | — | snack |
+| Pocket Coffee | 85 · Chicca | pocket coffe | snack |
+| Frutta secca | 85 · Chicca | mandorle, arachidi, noccioline, anacardi, mix di frutta secca | snack |
+| Tramezzino | 85 · Chicca | tramezzini, panino, sandwich, toast | snack |
+| Chinotto | 100 · 30 e lode | — | drink |
+
+Trappola: schiscetta, pranzo al sacco, baracchino → «La schiscetta te la porti da casa: dalla macchinetta non esce.»
+
+Trappola: birra, spritz, vino, alcol, negroni → «Magari. Alla macchinetta niente alcol.»
+
+### Tipi di internship (72 risposte)
+
+Domande:
+
+- Dimmi un tipo di internship — regola: (il settore o il ruolo, non l’azienda); solo etichetta `ruolo`
+- Dimmi un tipo di internship — regola: (niente IB né consulting); solo etichetta `ruolo`
+- Dimmi una divisione o un team di una banca d’investimento — solo etichetta `ib`
+- Dimmi un formato di internship — regola: (la durata o il periodo, non il settore); solo etichetta `formato`
+
+| Risposta | Peso di partenza | Altri modi di scriverla | Etichette |
+|---|---|---|---|
+| Investment Banking | 10 · Banale | ib, ibd, investment banking, banca d investimento, banking | ruolo |
+| Consulting | 10 · Banale | consulenza, management consulting, strategy consulting, consulenza strategica, consulenza direzionale | ruolo |
+| M&A | 10 · Banale | m&a, mergers and acquisitions, fusioni e acquisizioni, m e a | ruolo, ib |
+| Summer internship | 10 · Banale | summer, stage estivo, internship estiva, summer analyst | formato |
+| Private Equity | 30 · Comune | pe | ruolo |
+| Marketing | 30 · Comune | digital marketing, marketing digitale | ruolo |
+| Audit | 30 · Comune | revisione, revisione contabile, auditing, revisione di bilancio | ruolo |
+| Sales & Trading | 30 · Comune | s&t, sales and trading, trading, markets, global markets | ruolo, ib |
+| Asset Management | 30 · Comune | am, gestione patrimoniale, asset manager | ruolo, ib |
+| Equity Research | 30 · Comune | er, ricerca azionaria | ruolo, ib |
+| ECM | 30 · Comune | equity capital markets | ib |
+| DCM | 30 · Comune | debt capital markets | ib |
+| Stage curriculare | 30 · Comune | curriculare, tirocinio curriculare, stage con crediti | formato |
+| Off-cycle | 30 · Comune | off cycle, off cycle internship, offcycle | formato |
+| Spring week | 30 · Comune | spring insight, spring insight week, spring weeks, spring | formato |
+| Transaction Services | 60 · Rara | ts, tas, transaction advisory, transaction advisory services, due diligence | ruolo |
+| Corporate Finance | 60 · Rara | finanza aziendale, corporate finance advisory | ruolo |
+| Venture Capital | 60 · Rara | vc | ruolo |
+| Hedge Fund | 60 · Rara | hf, hedge funds | ruolo |
+| Data Science | 60 · Rara | data analytics, data analyst, data scientist, analytics, business analytics | ruolo |
+| Strategy | 60 · Rara | corporate strategy, strategia, strategia aziendale | ruolo |
+| Risorse umane | 60 · Rara | hr, human resources, talent acquisition, recruiting, people | ruolo |
+| Sales | 60 · Rara | commerciale, vendite, area commerciale | ruolo |
+| Comunicazione | 60 · Rara | pr, public relations, ufficio stampa, communication, communications | ruolo |
+| ESG | 60 · Rara | sostenibilita, sustainability, csr | ruolo |
+| Startup | 60 · Rara | start up, stage in startup, startup internship | ruolo |
+| Moda e lusso | 60 · Rara | moda, lusso, luxury, fashion, fashion and luxury | ruolo |
+| Private Banking | 60 · Rara | wealth management, private banker, gestione patrimoni, wm | ruolo, ib |
+| Risk Management | 60 · Rara | risk, rischio, gestione del rischio, risk manager | ruolo, ib |
+| Leveraged Finance | 60 · Rara | levfin, lev fin, leveraged | ib |
+| Restructuring | 60 · Rara | ristrutturazioni, ristrutturazione, rx | ruolo, ib |
+| Coverage | 60 · Rara | industry coverage, industry group, country coverage | ib |
+| Corporate Banking | 60 · Rara | corporate bank | ib |
+| Winter internship | 60 · Rara | winter, stage invernale | formato |
+| Stage extracurriculare | 60 · Rara | extracurriculare, tirocinio extracurriculare, stage dopo la laurea | formato |
+| Part-time | 60 · Rara | part time, stage part time | formato |
+| Stage all’estero | 60 · Rara | estero, internship abroad, stage estero, abroad | formato |
+| Business Development | 85 · Chicca | bd, biz dev, sviluppo commerciale | ruolo |
+| Product Management | 85 · Chicca | product manager, product | ruolo |
+| Brand Management | 85 · Chicca | brand manager, brand | ruolo |
+| Supply Chain | 85 · Chicca | logistica, procurement, acquisti, operations e supply chain | ruolo |
+| Controlling | 85 · Chicca | controllo di gestione, fp&a, fpa, financial planning and analysis, controller | ruolo |
+| Tax | 85 · Chicca | fiscale, tax advisory, consulenza fiscale, tasse | ruolo |
+| Legal | 85 · Chicca | legale, ufficio legale, studio legale, law firm | ruolo |
+| Software Engineering | 85 · Chicca | software engineer, swe, developer, sviluppatore, programmatore | ruolo |
+| Public Policy | 85 · Chicca | policy, istituzioni, public sector, settore pubblico, pubblica amministrazione, government | ruolo |
+| Corporate Development | 85 · Chicca | corp dev, corporate development | ruolo |
+| Assicurazioni | 85 · Chicca | insurance, assicurativo, settore assicurativo | ruolo |
+| Non profit | 85 · Chicca | ong, ngo, no profit, terzo settore, charity | ruolo |
+| Real Estate | 85 · Chicca | immobiliare, re | ruolo, ib |
+| Credit | 85 · Chicca | credito, private credit, credit analyst | ruolo, ib |
+| Quant | 85 · Chicca | strats, quantitative, quant analyst, quantitative research | ruolo, ib |
+| Compliance | 85 · Chicca | — | ruolo, ib |
+| Operations | 85 · Chicca | back office, middle office, ops | ruolo, ib |
+| FIG | 85 · Chicca | financial institutions group, financial institutions | ib |
+| TMT | 85 · Chicca | technology media and telecom, technology media telecom | ib |
+| Financial Sponsors | 85 · Chicca | sponsors, fsg, financial sponsor group | ib |
+| Consumer & Retail | 85 · Chicca | consumer and retail, consumer, retail, crg | ib |
+| Industrials | 85 · Chicca | industrial, industriali | ib |
+| Structuring | 85 · Chicca | strutturazione | ib |
+| Insight day | 85 · Chicca | insight days, discovery day, open day aziendale | formato |
+| Virtual internship | 85 · Chicca | virtual, forage, job simulation, virtual experience | formato |
+| Da remoto | 85 · Chicca | remote, remoto, smart working, remote internship | formato |
+| Healthcare | 100 · 30 e lode | healthcare coverage, health care | ib |
+| Energy | 100 · 30 e lode | natural resources, power and utilities, energia, power & utilities | ib |
+| Acquisition Finance | 100 · 30 e lode | acquisition finance | ib |
+| Transaction Banking | 100 · 30 e lode | global transaction banking, gtb | ib |
+| Investor Relations | 100 · 30 e lode | ir, relazioni con gli investitori | ruolo |
+| Family Office | 100 · 30 e lode | — | ruolo |
+| Trade Marketing | 100 · 30 e lode | — | ruolo |
+| Think tank | 100 · 30 e lode | — | ruolo |
+| Placement year | 100 · 30 e lode | industrial placement, year in industry, sandwich year, gap year in azienda | formato |
+
+Trappola: mckinsey, bcg, bain, goldman sachs, goldman, jp morgan, jpmorgan, morgan stanley, deloitte, pwc, kpmg, ey, unicredit, intesa, intesa sanpaolo, mediobanca, loreal, l oreal, amazon, google → «Quella è un’azienda: qui serve il tipo di internship.»
+
+Trappola: graduate program, graduate, grad scheme, graduate programme → «Il graduate program è già un lavoro, non un’internship.»
+
+Trappola: erasmus, exchange, double degree, doppia laurea → «Quello è un periodo all’estero per studiare, non un’internship.»
+
+### Lingue (34 risposte)
+
+Domande:
+
+- Dimmi una lingua che si studia in Bocconi — solo etichetta `lingua`
+- Dimmi una lingua che si studia in Bocconi — regola: (non inglese, francese, spagnolo o tedesco); solo etichetta `lingua`
+- Dimmi una certificazione di lingua — regola: (di qualsiasi lingua); solo etichetta `cert`
+
+| Risposta | Peso di partenza | Altri modi di scriverla | Etichette |
+|---|---|---|---|
+| Inglese | 10 · Banale | english, business english | lingua |
+| Spagnolo | 10 · Banale | spanish, espanol, castigliano | lingua |
+| Francese | 10 · Banale | french, francais | lingua |
+| IELTS | 10 · Banale | ielts academic | cert |
+| TOEFL | 10 · Banale | toefl ibt | cert |
+| Tedesco | 30 · Comune | german, deutsch | lingua |
+| Italiano | 30 · Comune | italian, italiano per stranieri, italian for foreigners | lingua |
+| Cinese | 30 · Comune | chinese, mandarino, cinese mandarino, mandarin | lingua |
+| Cambridge C1 Advanced | 30 · Comune | cae, c1 advanced, cambridge advanced, cambridge c1, advanced | cert |
+| Cambridge B2 First | 30 · Comune | fce, b2 first, first certificate, cambridge b2, cambridge first, first | cert |
+| DELF | 30 · Comune | delf b2, delf b1, delf c1 | cert |
+| DELE | 30 · Comune | dele b2, dele b1, dele c1 | cert |
+| Goethe-Zertifikat | 30 · Comune | goethe, goethe zertifikat, goethe institut | cert |
+| Arabo | 60 · Rara | arabic | lingua |
+| Russo | 60 · Rara | russian | lingua |
+| Portoghese | 60 · Rara | portuguese, portugues, brasiliano | lingua |
+| Giapponese | 60 · Rara | japanese | lingua |
+| Cambridge C2 Proficiency | 60 · Rara | cpe, c2 proficiency, cambridge c2, proficiency | cert |
+| DALF | 60 · Rara | dalf c1, dalf c2 | cert |
+| HSK | 60 · Rara | hsk1, hsk 1, hsk 2, hsk 3 | cert |
+| JLPT | 60 · Rara | jlpt n5, jlpt n4, jlpt n3 | cert |
+| Duolingo English Test | 60 · Rara | duolingo, det | cert |
+| PTE Academic | 85 · Chicca | pte, pearson | cert |
+| TOEIC | 85 · Chicca | — | cert |
+| Trinity | 85 · Chicca | trinity ise, ise | cert |
+| TestDaF | 85 · Chicca | test daf | cert |
+| SIELE | 85 · Chicca | — | cert |
+| CILS | 85 · Chicca | — | cert |
+| CELI | 85 · Chicca | — | cert |
+| ILA | 100 · 30 e lode | ila a1, certificazione ila | cert |
+| TORFL | 100 · 30 e lode | trki | cert |
+| PLIDA | 100 · 30 e lode | — | cert |
+| CELPE-Bras | 100 · 30 e lode | celpe bras, celpe | cert |
+| CAPLE | 100 · 30 e lode | ciple, deple, diple | cert |
+
+Trappola: latino, greco, greco antico, latin, ancient greek → «Latino e greco sono rimasti al liceo.»
+
+Trappola: excel, python, r, sql, matlab, stata, java, c++ → «Quella non è una lingua, anche se in Bocconi la parlano tutti.»
+
+Trappola: gmat, gre, sat, tolc, cfa, ecdl, test bocconi → «Quella non è una certificazione di lingua.»
+
+### Formule di Excel (77 risposte)
+
+Domande:
+
+- Dimmi una formula di Excel
+- Dimmi una formula di Excel — regola: (niente SOMMA, MEDIA, SE o CERCA.VERT)
+- Dimmi una formula di Excel per la finanza — solo etichetta `fin`
+- Dimmi una formula di Excel per la statistica — solo etichetta `stat`
+
+| Risposta | Peso di partenza | Altri modi di scriverla | Etichette |
+|---|---|---|---|
+| SOMMA (SUM) | 10 · Banale | somma, sum, somma automatica, autosum | base |
+| MEDIA (AVERAGE) | 10 · Banale | media, average | stat |
+| SE (IF) | 10 · Banale | se, if | base |
+| CERCA.VERT (VLOOKUP) | 10 · Banale | cerca.vert, cerca vert, vlookup, cercavert | base |
+| MAX | 30 · Comune | massimo | stat |
+| MIN | 30 · Comune | minimo | stat |
+| CONTA.SE (COUNTIF) | 30 · Comune | conta.se, conta se, countif | base |
+| SOMMA.SE (SUMIF) | 30 · Comune | somma.se, somma se, sumif | base |
+| CERCA.X (XLOOKUP) | 30 · Comune | cerca.x, cerca x, xlookup, cercax | base |
+| VAN (NPV) | 30 · Comune | van, npv, valore attuale netto, net present value | fin |
+| TIR.COST (IRR) | 30 · Comune | tir.cost, tir cost, irr, tir, tasso interno di rendimento, internal rate of return | fin |
+| INDICE e CONFRONTA (INDEX MATCH) | 30 · Comune | indice confronta, index match, index e match, indice + confronta, index+match | base |
+| SOMMA.PIÙ.SE (SUMIFS) | 60 · Rara | somma.più.se, somma più se, sumifs, somma piu se | base |
+| CONTA.PIÙ.SE (COUNTIFS) | 60 · Rara | conta.più.se, conta più se, countifs, conta piu se | base |
+| MEDIA.SE (AVERAGEIF) | 60 · Rara | media.se, media se, averageif | stat |
+| CONTA.VALORI (COUNTA) | 60 · Rara | conta.valori, conta valori, counta | base |
+| CONTA.NUMERI (COUNT) | 60 · Rara | conta.numeri, conta numeri, count, conta | base |
+| INDICE (INDEX) | 60 · Rara | indice, index | base |
+| CONFRONTA (MATCH) | 60 · Rara | confronta, match | base |
+| CERCA.ORIZZ (HLOOKUP) | 60 · Rara | cerca.orizz, cerca orizz, hlookup | base |
+| SE.ERRORE (IFERROR) | 60 · Rara | se.errore, se errore, iferror | base |
+| E (AND) | 60 · Rara | e, and | base |
+| O (OR) | 60 · Rara | o, or | base |
+| ARROTONDA (ROUND) | 60 · Rara | arrotonda, round | base |
+| CONCATENA (CONCATENATE) | 60 · Rara | concatena, concatenate, concat, concatenare | base |
+| RATA (PMT) | 60 · Rara | rata, pmt | fin |
+| MEDIANA (MEDIAN) | 60 · Rara | mediana, median | stat |
+| DEV.ST (STDEV) | 60 · Rara | dev.st, dev st, stdev, deviazione standard, dev st c, stdev.s, dev.st.c | stat |
+| MATR.SOMMA.PRODOTTO (SUMPRODUCT) | 60 · Rara | matr.somma.prodotto, matr somma prodotto, sumproduct, sommaprodotto | base, fin |
+| OGGI (TODAY) | 60 · Rara | oggi, today | base |
+| SINISTRA (LEFT) | 60 · Rara | sinistra, left | base |
+| VAL.FUT (FV) | 85 · Chicca | val.fut, val fut, fv, valore futuro, future value | fin |
+| VA (PV) | 85 · Chicca | va, pv, valore attuale, present value | fin |
+| TASSO (RATE) | 85 · Chicca | tasso, rate | fin |
+| NUM.RATE (NPER) | 85 · Chicca | num.rate, num rate, nper | fin |
+| VAN.X (XNPV) | 85 · Chicca | van.x, van x, xnpv | fin |
+| TIR.X (XIRR) | 85 · Chicca | tir.x, tir x, xirr | fin |
+| VAR | 85 · Chicca | varianza, var.c, var.s | stat |
+| CORRELAZIONE (CORREL) | 85 · Chicca | correlazione, correl | stat |
+| COVARIANZA (COVARIANCE) | 85 · Chicca | covarianza, covariance, covarianza.c, covariance.s, covar | stat |
+| PENDENZA (SLOPE) | 85 · Chicca | pendenza, slope | stat |
+| INTERCETTA (INTERCEPT) | 85 · Chicca | intercetta, intercept | stat |
+| DISTRIB.NORM (NORM.DIST) | 85 · Chicca | distrib.norm, distrib norm, norm.dist, norm dist, distrib norm n, normdist | stat |
+| INV.NORM (NORM.INV) | 85 · Chicca | inv.norm, inv norm, norm.inv, norm inv, norminv | stat |
+| PERCENTILE | 85 · Chicca | — | stat |
+| QUARTILE | 85 · Chicca | — | stat |
+| MODA (MODE) | 85 · Chicca | moda, mode, moda.sngl | stat |
+| RANGO (RANK) | 85 · Chicca | rango, rank | stat |
+| ADESSO (NOW) | 85 · Chicca | adesso, now | base |
+| DATA (DATE) | 85 · Chicca | data, date | base |
+| ANNO (YEAR) | 85 · Chicca | anno, year | base |
+| DESTRA (RIGHT) | 85 · Chicca | destra, right | base |
+| STRINGA.ESTRAI (MID) | 85 · Chicca | stringa.estrai, stringa estrai, mid | base |
+| LUNGHEZZA (LEN) | 85 · Chicca | lunghezza, len | base |
+| ANNULLA.SPAZI (TRIM) | 85 · Chicca | annulla.spazi, annulla spazi, trim | base |
+| SCARTO (OFFSET) | 85 · Chicca | scarto, offset | base |
+| CASUALE (RAND) | 85 · Chicca | casuale, rand | stat |
+| PIÙ.SE (IFS) | 85 · Chicca | più.se, più se, ifs, piu se | base |
+| FILTRO (FILTER) | 85 · Chicca | filtro, filter | base |
+| UNICI (UNIQUE) | 85 · Chicca | unici, unique | base |
+| ORDINA (SORT) | 85 · Chicca | ordina, sort | base |
+| TESTO (TEXT) | 85 · Chicca | testo, text | base |
+| REGR.LIN (LINEST) | 100 · 30 e lode | regr.lin, regr lin, linest, regressione lineare | stat |
+| INDIRETTO (INDIRECT) | 100 · 30 e lode | indiretto, indirect | base |
+| MATR.PRODOTTO (MMULT) | 100 · 30 e lode | matr.prodotto, matr prodotto, mmult | stat |
+| MATR.INVERSA (MINVERSE) | 100 · 30 e lode | matr.inversa, matr inversa, minverse | stat |
+| CASUALE.TRA (RANDBETWEEN) | 100 · 30 e lode | casuale.tra, casuale tra, randbetween | stat |
+| GRANDE (LARGE) | 100 · 30 e lode | grande, large | stat |
+| PICCOLO (SMALL) | 100 · 30 e lode | piccolo, small | stat |
+| SCEGLI (CHOOSE) | 100 · 30 e lode | scegli, choose | base |
+| LET | 100 · 30 e lode | — | base |
+| LAMBDA | 100 · 30 e lode | — | base |
+| MAIUSC (UPPER) | 100 · 30 e lode | maiusc, upper | base |
+| AMMORT.COST (SLN) | 100 · 30 e lode | ammort.cost, ammort cost, sln, ammortamento | fin |
+| PREZZO (PRICE) | 100 · 30 e lode | prezzo, price | fin |
+| REND (YIELD) | 100 · 30 e lode | rend, yield, rendimento | fin |
+| DURATA (DURATION) | 100 · 30 e lode | durata, duration | fin |
+
+Trappola: pivot, tabella pivot, pivot table, grafico, macro, vba, ricerca obiettivo, goal seek, risolutore, solver, ctrl c, ctrl v, ctrl z, copia incolla → «Quello si fa in Excel, ma non è una formula.»
+
+### Software e linguaggi (44 risposte)
+
+Domande:
+
+- Dimmi un software che si usa nei corsi Bocconi — regola: (programmi, linguaggi o banche dati); solo etichetta `sw`
+- Dimmi un linguaggio di programmazione che si usa in Bocconi — solo etichetta `code`
+- Dimmi un software o una banca dati per la finanza — solo etichetta `fin`
+- Dimmi un software che si usa nei corsi Bocconi — regola: (niente Excel, Python o R); solo etichetta `sw`
+
+| Risposta | Peso di partenza | Altri modi di scriverla | Etichette |
+|---|---|---|---|
+| Excel | 10 · Banale | microsoft excel, fogli di calcolo, spreadsheet | sw |
+| Python | 10 · Banale | py, python 3 | sw, code |
+| R | 10 · Banale | linguaggio r, r language, r studio, rstudio | sw, code |
+| ChatGPT | 15 · Furbetto | chat gpt, gpt, openai, claude, copilot, gemini, intelligenza artificiale, ai | sw |
+| Stata | 30 · Comune | — | sw, code |
+| MATLAB | 30 · Comune | matlab | sw, code |
+| SQL | 30 · Comune | mysql, postgresql, postgres, sqlite | sw, code |
+| Bloomberg | 30 · Comune | bloomberg terminal, terminale bloomberg | sw, fin |
+| PowerPoint | 30 · Comune | power point, ppt | sw |
+| Word | 60 · Rara | microsoft word | sw |
+| Jupyter | 60 · Rara | jupyter notebook, jupyterlab, notebook | sw |
+| Google Colab | 60 · Rara | colab | sw |
+| Visual Studio Code | 60 · Rara | vs code, vscode, visual studio | sw |
+| Tableau | 60 · Rara | — | sw |
+| Power BI | 60 · Rara | powerbi | sw |
+| Julia | 60 · Rara | — | sw, code |
+| GitHub | 60 · Rara | git | sw |
+| LaTeX | 60 · Rara | latex, overleaf | sw |
+| Wolfram Alpha | 60 · Rara | wolfram, wolframalpha | sw |
+| Java | 85 · Chicca | — | sw, code |
+| C++ | 85 · Chicca | cpp, c plus plus | sw, code |
+| JavaScript | 85 · Chicca | js | sw, code |
+| HTML | 85 · Chicca | html css, css | sw |
+| SAS | 85 · Chicca | — | sw, code |
+| SPSS | 85 · Chicca | ibm spss | sw |
+| EViews | 85 · Chicca | e views, eviews | sw |
+| Anaconda | 85 · Chicca | spyder | sw |
+| VBA | 85 · Chicca | visual basic, macro excel | sw, code |
+| Refinitiv | 85 · Chicca | eikon, refinitiv eikon, lseg, lseg workspace, thomson reuters | sw, fin |
+| Capital IQ | 85 · Chicca | capiq, cap iq, s&p capital iq | sw, fin |
+| FactSet | 85 · Chicca | fact set | sw, fin |
+| Orbis | 85 · Chicca | bureau van dijk, bvd | sw, fin |
+| AIDA | 85 · Chicca | — | sw, fin |
+| PitchBook | 85 · Chicca | pitch book | sw, fin |
+| Morningstar | 85 · Chicca | — | sw, fin |
+| Mathematica | 100 · 30 e lode | wolfram mathematica | sw, code |
+| Gretl | 100 · 30 e lode | — | sw |
+| Minitab | 100 · 30 e lode | — | sw |
+| Datastream | 100 · 30 e lode | refinitiv datastream | sw, fin |
+| WRDS | 100 · 30 e lode | wharton research data services | sw, fin |
+| Compustat | 100 · 30 e lode | — | sw, fin |
+| CRSP | 100 · 30 e lode | — | sw, fin |
+| Mergermarket | 100 · 30 e lode | merger market | sw, fin |
+| Dealogic | 100 · 30 e lode | — | sw, fin |
+
+Trappola: blackboard, you@b, youb, teams, outlook, whatsapp → «Quella è un’app per stare in Bocconi, non un software dei corsi.»
+
+### App e siti (38 risposte)
+
+Domande:
+
+- Dimmi un’app o un sito che usa ogni bocconiano
+- Dimmi un’app o un sito della Bocconi — regola: (quelli dell’università); solo etichetta `uff`
+
+| Risposta | Peso di partenza | Altri modi di scriverla | Etichette |
+|---|---|---|---|
+| yoU@B | 10 · Banale | you@b, youatb, you at b, youb, you b, agenda dello studente, you@b pro, youb pro | uff |
+| Blackboard | 10 · Banale | bboard, bb, blackboard learn | uff |
+| WhatsApp | 10 · Banale | gruppi whatsapp, gruppo del corso, whatsapp | — |
+| ChatGPT | 15 · Furbetto | chat gpt, gpt, claude, gemini, copilot | — |
+| Sito della Bocconi | 30 · Comune | unibocconi, unibocconi.it, sito bocconi, sito unibocconi | uff |
+| Outlook | 30 · Comune | mail bocconi, email bocconi, posta bocconi, studbocconi, mail, email, posta | uff |
+| Microsoft Teams | 30 · Comune | teams | uff |
+| LinkedIn | 30 · Comune | linkedin | — |
+| Instagram | 30 · Comune | insta, ig | — |
+| Satispay | 30 · Comune | — | — |
+| Egea | 60 · Rara | libreria egea, egea online, bocconi university press | uff |
+| Career Service | 60 · Rara | career service, bocconi career service, career portal, jobs and internships, career | uff |
+| Google Drive | 60 · Rara | drive, google docs | — |
+| Telegram | 60 · Rara | — | — |
+| Wooclap | 60 · Rara | — | — |
+| Notion | 60 · Rara | — | — |
+| Studocu | 60 · Rara | stu docu | — |
+| Docsity | 60 · Rara | — | — |
+| GoodNotes | 60 · Rara | good notes | — |
+| Zoom | 60 · Rara | — | — |
+| Financial Times | 60 · Rara | ft, ft.com | — |
+| Quizlet | 85 · Chicca | — | — |
+| Kahoot | 85 · Chicca | kahoot! | — |
+| Mentimeter | 85 · Chicca | menti | — |
+| Discord | 85 · Chicca | — | — |
+| Deliveroo | 85 · Chicca | — | — |
+| Glovo | 85 · Chicca | — | — |
+| Too Good To Go | 85 · Chicca | toogoodtogo, tgtg | — |
+| Notability | 85 · Chicca | — | — |
+| Anki | 85 · Chicca | — | — |
+| Glassdoor | 85 · Chicca | — | — |
+| Investopedia | 85 · Chicca | — | — |
+| Il Sole 24 Ore | 85 · Chicca | sole 24 ore, il sole, sole24ore | — |
+| Yahoo Finance | 85 · Chicca | — | — |
+| TradingView | 85 · Chicca | trading view | — |
+| Duolingo | 85 · Chicca | — | — |
+| Forage | 85 · Chicca | theforage | — |
+| Wall Street Oasis | 100 · 30 e lode | wso | — |
+
+Trappola: excel, python, stata, matlab, bloomberg → «Quello è un software dei corsi: qui servono app e siti di tutti i giorni.»
+
+### Come arrivare in Bocconi (36 risposte)
+
+Domande:
+
+- Dimmi come si arriva in Bocconi — regola: (un mezzo, una linea o una fermata)
+- Dimmi una linea per arrivare in Bocconi — regola: (metro, tram, bus o treno); solo etichetta `linea`
+- Dimmi una fermata dove scendere per la Bocconi — solo etichetta `fermata`
+- Dimmi un mezzo in sharing per arrivare in Bocconi — solo etichetta `sharing`
+
+| Risposta | Peso di partenza | Altri modi di scriverla | Etichette |
+|---|---|---|---|
+| Tram 9 | 10 · Banale | 9, il 9, tram nove, nove | linea |
+| Porta Romana | 10 · Banale | fermata porta romana, metro porta romana | fermata |
+| BikeMi | 10 · Banale | bike mi | sharing |
+| Lime | 10 · Banale | — | sharing |
+| A piedi | 15 · Furbetto | camminando, walking, a piedi, di corsa, correndo | — |
+| M3 (linea gialla) | 30 · Comune | m3, metro gialla, linea gialla, gialla, metro 3 | linea |
+| M2 (linea verde) | 30 · Comune | m2, metro verde, linea verde, verde, metro 2 | linea |
+| M4 (linea blu) | 30 · Comune | m4, metro blu, linea blu, blu, metro 4 | linea |
+| Fermata Via Bocconi | 30 · Comune | via bocconi, fermata bocconi, bocconi sarfatti | fermata |
+| Porta Genova | 30 · Comune | fermata porta genova, metro porta genova | fermata |
+| Dott | 30 · Comune | tier, tier dott | sharing |
+| Bicicletta | 30 · Comune | bici, bike, in bici, bicicletta propria | — |
+| Monopattino | 30 · Comune | monopattino elettrico, e-scooter, monopattini | — |
+| Tram 15 | 60 · Rara | 15, il 15, tram quindici | linea |
+| Bus 71 | 60 · Rara | 71, il 71, autobus 71 | linea |
+| Crocetta | 60 · Rara | fermata crocetta, metro crocetta | fermata |
+| Piazza Tricolore | 60 · Rara | tricolore, fermata tricolore | fermata |
+| RideMovi | 60 · Rara | ride movi, movi, mobike | sharing |
+| Enjoy | 60 · Rara | enjoy car sharing | sharing |
+| Macchina | 60 · Rara | auto, car, in macchina, automobile | — |
+| Motorino | 60 · Rara | scooter, moto, vespa, in moto | — |
+| Taxi | 60 · Rara | — | — |
+| Uber | 60 · Rara | — | — |
+| Car sharing | 60 · Rara | carsharing | — |
+| Bus 79 | 85 · Chicca | 79, il 79, autobus 79 | linea |
+| Bus 59 | 85 · Chicca | 59, il 59, autobus 59 | linea |
+| S9 | 85 · Chicca | treno s9, suburbana s9, linea s9 | linea |
+| Castelbarco | 85 · Chicca | viale toscana, toscana castelbarco, fermata castelbarco | fermata |
+| Milano Tibaldi | 85 · Chicca | tibaldi, stazione tibaldi | fermata |
+| Bird | 85 · Chicca | — | sharing |
+| Cooltra | 85 · Chicca | — | sharing |
+| MiMoto | 85 · Chicca | mi moto | sharing |
+| Acciona | 85 · Chicca | acciona moto | sharing |
+| Share Now | 85 · Chicca | sharenow, car2go | sharing |
+| Zity | 85 · Chicca | — | sharing |
+| Bus 167 | 100 · 30 e lode | 167, il 167, autobus 167 | linea |
+
+Trappola: m1, metro rossa, linea rossa, rossa, m5, metro lilla, linea lilla, lilla → «Quella metro non passa vicino alla Bocconi: dovresti cambiare.»
+
+Trappola: elicottero, jet privato, limousine, autista → «Così ci arrivano solo quelli sul muro delle donazioni.»
 <!-- risposte:fine -->
 
 ## 6. Da dove vengono i dati

@@ -492,10 +492,20 @@ const PICKS={
     'Dimmi un esame quantitativo della triennale (numeri, codice o formule)',
     'Dimmi un evento dell’anno in Bocconi',
     'Dimmi una residenza Bocconi'
+  ],
+  '2026-12-12':[
+    'Dimmi una cosa che si prende alla macchinetta',
+    'Dimmi una formula di Excel',
+    'Dimmi come si arriva in Bocconi (un mezzo, una linea o una fermata)',
+    'Dimmi un tipo di internship (il settore o il ruolo, non l’azienda)',
+    'Dimmi un software che si usa nei corsi Bocconi (programmi, linguaggi o banche dati)',
+    'Dimmi una lingua che si studia in Bocconi',
+    'Dimmi un’app o un sito che usa ogni bocconiano'
   ]
 };
 function dayPrompts(date){
-  const rand=rng('bocc'+date),auto=pick(rand,DEFAULT.prompts),want=PICKS[date];if(!want)return auto;
+  // domande con from: entrano nel sorteggio solo da quel giorno, così gli appelli già usciti (e quello di oggi) non cambiano
+  const rand=rng('bocc'+date),auto=pick(rand,DEFAULT.prompts.filter(p=>!p.from||p.from<=date)),want=PICKS[date];if(!want)return auto;
   const ok=p=>catOf(p.c)&&catOf(p.c).answers.some(a=>fits(p,a)),label=p=>K(p.q+(p.r?' ('+p.r+')':''));
   const out=want.map(w=>DEFAULT.prompts.find(p=>ok(p)&&label(p)===K(w))||null);
   out.forEach((p,i)=>{if(!p){console.warn('Bokkillion: domanda scelta non trovata:',want[i]);out[i]=auto.find(x=>!out.includes(x)&&!out.some(o=>o&&o.c===x.c))||auto.find(x=>!out.includes(x))}});
