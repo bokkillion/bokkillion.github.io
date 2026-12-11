@@ -207,6 +207,7 @@ footer p{margin:6px 0;max-width:80ch}
 .panel{background:var(--paper);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);border-radius:14px;padding:18px;margin-bottom:18px}
 .panel label{display:block;font-size:14px;font-weight:700;margin:10px 0 4px}
 textarea.field{min-height:120px;font:13px/1.4 ui-monospace,monospace}
+.mtag{font-size:12px;font-weight:700;padding:2px 6px;border-radius:6px;border:1px solid var(--line);white-space:nowrap}.mtag.ok{color:#1f7a3a}.mtag.no{color:#b3261e}
 .unk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:15px;align-items:center}
 </style>
   <section id="view-edit" class="ed" hidden>
@@ -226,7 +227,15 @@ textarea.field{min-height:120px;font:13px/1.4 ui-monospace,monospace}
         <label for="nTags">Etichette (opzionali)</label><input class="field" id="nTags" placeholder="es. fuori, colazione">
         <div class="row"><button class="btn" id="addAns">Aggiungi</button></div>
       </div>
-      <div class="panel"><h3>Risposte non riconosciute</h3><div id="unk"></div></div>
+      <div class="panel"><h3>Non riconosciute: tutti i giocatori</h3>
+        <p class="sub" style="font-size:14px;margin:0 0 8px">Quello che i giocatori hanno scritto e il gioco non conosceva, con quante persone diverse l’hanno scritto. “Valida come…” la aggiunge qui (poi “Copia le valide” o “Copia JSON”); ✕ la scarta. La decisione si salva nel database e la vedono tutti gli admin.</p>
+        <div class="row" style="margin-top:0"><input class="field" id="admCode" type="password" placeholder="Codice admin" autocomplete="off" style="flex:1;min-width:160px"><button class="btn" id="admLoad">Carica</button></div>
+        <label style="font-weight:400"><input type="checkbox" id="admAll"> Mostra anche quelle già decise</label>
+        <div id="miss"></div>
+        <div class="row"><button class="btn ghost" id="admCopy">Copia le valide</button></div>
+        <div class="msg" id="admMsg"></div>
+      </div>
+      <div class="panel"><h3>Non riconosciute: questo browser</h3><div id="unk"></div></div>
       <div class="panel">
         <h3>Nuova categoria</h3>
         <label for="cName">Nome breve</label><input class="field" id="cName" placeholder="es. Professori">
@@ -528,7 +537,12 @@ async function submit(name){
   catch(e){game.net={state:'error'}}
   const day=LOG.days[game.date];if(mode==='daily'&&day){day.sent=game.net.state;if(game.net.rank){day.rank=game.net.rank;day.of=game.net.total}saveLog()}
   if(S===game&&game.phase==='end')render()}
-function logUnknown(c,t){const u=store.get('bocc.unknown',[]);if(!u.some(x=>x.c===c&&K(x.t)===K(t))){u.unshift({c,t:t.trim().slice(0,80)});store.set('bocc.unknown',u.slice(0,60))}}
+// risposte non riconosciute: restano in questo browser (editor) e vanno al database, dove le rivediamo per decidere se valgono
+const MISS_SENT=new Set();
+function logUnknown(p,txt){const c=p.c,tx=txt.trim().replace(/\s+/g,' ').slice(0,80),n=K(tx).slice(0,80);if(!n)return;
+  const u=store.get('bocc.unknown',[]);if(!u.some(x=>x.c===c&&K(x.t)===n)){u.unshift({c,t:tx});store.set('bocc.unknown',u.slice(0,60))}
+  const key=pk(p),id=key+'|'+n;if(!ONLINE||MISS_SENT.has(id))return;MISS_SENT.add(id);
+  rpc('log_miss',{p_device:DEV,p_day:S?S.date:today(),p_cat:c,p_key:key,p_text:tx,p_norm:n,p_lang:lang()}).catch(()=>{})}
 const modeLabel=()=>t('exam',dayNum(S.date))+(S.replay?t('archTag'):'');
 
 // ---------- schermate ----------
@@ -591,7 +605,7 @@ function render(){
         // su telefono il tocco chiude la tastiera e la pagina salta prima del click: si risponde già al pointerdown, senza togliere il focus
         const pickS=(e,b)=>{e.preventDefault();if(S.phase==='play'&&pending)answer(pending[+b.dataset.s],null,txt)};
         m.querySelectorAll('.sug').forEach(b=>{b.onpointerdown=e=>pickS(e,b);b.onclick=e=>pickS(e,b)});return}
-      if(j.miss)logUnknown(p.c,txt);
+      if(j.miss)logUnknown(p,txt);
       m.className='msg err';m.textContent=j.err||t('unknown');inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake');inp.select()};
     $('pass').onclick=()=>answer(null,'Passata')}
   if(S.phase!=='end')renderLib()}
@@ -670,7 +684,7 @@ function renderArch(){const tN=dayNum(today()),items=[];
 function show(v){$('view-game').hidden=!(v==='game'||v==='home');$('view-game').classList.toggle('solo',v==='home');$('view-board').hidden=v!=='board';$('view-arch').hidden=v!=='arch';$('view-edit').hidden=v!=='edit';VIEW=v;window.scrollTo({top:0})}
 function setTab(t,quiet){['home','board','arch','edit'].forEach(x=>$('tab-'+x).setAttribute('aria-selected',x===t));if(quiet)return;
   if(S&&S.phase==='play'){clearInterval(timer)}
-  if(t==='home'){S=null;show('home');render()}else if(t==='board'){show('board');renderBoard()}else if(t==='arch'){show('arch');renderArch()}else if(t==='edit'){show('edit');renderEd()}}
+  if(t==='home'){S=null;show('home');render()}else if(t==='board'){show('board');renderBoard()}else if(t==='arch'){show('arch');renderArch()}else if(t==='edit'){show('edit');renderEd();if(!MISS.rows&&store.get('bocc.admin',''))loadMiss()}}
 $('tab-home').onclick=()=>setTab('home');
 $('tab-board').onclick=()=>setTab('board');
 $('tab-arch').onclick=()=>setTab('arch');
@@ -695,6 +709,40 @@ function renderEd(){
   $('unk').querySelectorAll('[data-ux]').forEach(b=>b.onclick=()=>{u.splice(+b.dataset.ux,1);store.set('bocc.unknown',u);renderEd()});
   $('json').value=JSON.stringify(DATA,(k,v)=>k.startsWith('_')?undefined:v)}
 $('search').oninput=renderEd;
+// non riconosciute da tutti i giocatori: arrivano dal database (log_miss) e si leggono solo con il codice admin
+const MISS={rows:null,msg:''};
+const qLabel=k=>{const p=DEFAULT.prompts.concat(DATA.prompts).find(x=>pk(x)===k);return p?p.q+(p.r?' ('+p.r+')':''):'domanda tolta o cambiata'};
+const dayRange=r=>r.first_day===r.last_day?r.first_day:r.first_day+' → '+r.last_day;
+async function loadMiss(){const code=$('admCode').value.trim();store.set('bocc.admin',code);
+  if(!ONLINE){MISS.msg='Database non collegato.';return renderMiss()}
+  if(!code){MISS.msg='Scrivi il codice admin.';return renderMiss()}
+  MISS.msg='Carico…';renderMiss();
+  try{MISS.rows=await rpc('list_misses',{p_code:code,p_all:$('admAll').checked});MISS.msg=MISS.rows.length?'':'Niente da rivedere.'}
+  catch(e){MISS.rows=null;MISS.msg='Non riesco a caricarle: codice sbagliato, oppure supabase/schema.sql non è ancora stato rilanciato.'}
+  renderMiss()}
+function renderMiss(){$('admMsg').textContent=MISS.msg;const rows=MISS.rows||[];
+  $('miss').innerHTML=rows.map((r,i)=>{const cat=catOf(r.cat),st=r.status==='ok'?` <span class="mtag ok">valida · ${r.weight}</span>`:r.status==='no'?' <span class="mtag no">non valida</span>':'';
+    return `<div class="unk"><span><b>${esc(r.txt)}</b> · ${esc(cat?cat.name:r.cat)} · ${r.people} ${r.people===1?'persona':'persone'}${st}<br><span class="sub" style="font-size:13px">${esc((r.qkeys||[]).map(qLabel).join(' / '))} · ${esc(dayRange(r))}</span></span>
+      <span>${r.status?`<button class="btn ghost" data-mu="${i}">Annulla</button>`:`<select class="field" data-mo="${i}" style="width:auto;padding:6px" aria-label="Valida ${esc(r.txt)}"><option value="">Valida come…</option>${tierOpts(-1)}</select> <button class="x" data-mn="${i}" title="Non valida" aria-label="Non valida: ${esc(r.txt)}">✕</button>`}</span></div>`}).join('');
+  $('miss').querySelectorAll('[data-mo]').forEach(s=>s.onchange=()=>{if(s.value)decideMiss(+s.dataset.mo,'ok',+s.value)});
+  $('miss').querySelectorAll('[data-mn]').forEach(b=>b.onclick=()=>decideMiss(+b.dataset.mn,'no'));
+  $('miss').querySelectorAll('[data-mu]').forEach(b=>b.onclick=()=>decideMiss(+b.dataset.mu,null))}
+async function decideMiss(i,status,w){const r=MISS.rows[i];
+  try{const ok=await rpc('review_miss',{p_code:store.get('bocc.admin',''),p_cat:r.cat,p_norm:r.norm,p_status:status,p_weight:status==='ok'?w:null});if(ok!==true)throw 0}
+  catch(e){MISS.msg='Non salvato: riprova.';return renderMiss()}
+  // valida: entra subito tra le risposte di questo browser; annulla: esce, se l'avevamo aggiunta noi
+  const c=DATA.cats.find(cc=>cc.id===r.cat),id=K(r.txt);
+  if(c&&status==='ok'&&!c.answers.some(a=>aKeys(a).includes(r.norm))){const a=A(r.txt,[],w,[]);a.id=id;c.answers.push(a);saveData();renderEd()}
+  if(c&&!status){const d=DEFAULT.cats.find(cc=>cc.id===r.cat),j=c.answers.findIndex(a=>a.id===id&&!(d&&d.answers.some(x=>x.id===id)));if(j>=0){c.answers.splice(j,1);saveData();renderEd()}}
+  if(status&&!$('admAll').checked)MISS.rows.splice(i,1);else{r.status=status;r.weight=status==='ok'?w:null}
+  MISS.msg=MISS.rows.length?'':'Niente da rivedere.';renderMiss()}
+$('admCode').value=store.get('bocc.admin','');
+$('admLoad').onclick=loadMiss;$('admAll').onchange=loadMiss;
+$('admCode').onkeydown=e=>{if(e.key==='Enter')loadMiss()};
+// elenco da incollare a Claude per metterle in data.js (con alias ed etichette giuste)
+$('admCopy').onclick=async()=>{try{const rows=await rpc('list_misses',{p_code:store.get('bocc.admin',''),p_all:true}),ok=rows.filter(r=>r.status==='ok');
+  copy(ok.length?ok.map(r=>[catOf(r.cat)?catOf(r.cat).name:r.cat,r.txt,'peso '+r.weight,r.people+' persone',(r.qkeys||[]).map(qLabel).join(' / ')].join(' | ')).join('\n'):'Nessuna risposta validata.',$('admMsg'))}
+  catch(e){$('admMsg').textContent='Non riesco a caricarle: controlla il codice.'}};
 $('addAns').onclick=()=>{const n=$('nName').value.trim();if(!n)return;const a=A(n,$('nAlias').value.split(',').map(s=>s.trim()).filter(Boolean),+$('nTier').value,$('nTags').value.split(',').map(s=>s.trim()).filter(Boolean));a.id=K(n);DATA.cats.find(c=>c.id===edCat).answers.push(a);['nName','nAlias','nTags'].forEach(i=>$(i).value='');saveData();renderEd()};
 $('addCat').onclick=()=>{const n=$('cName').value.trim(),q=$('cQ').value.trim();if(!n||!q)return;let id=K(n)||'cat';while(DATA.cats.some(c=>c.id===id))id+='x';DATA.cats.push({id,name:n,answers:[],traps:[]});DATA.prompts.push({c:id,q});edCat=id;$('cName').value=$('cQ').value='';saveData();renderEd()};
 $('copyJson').onclick=()=>copy($('json').value,$('jsonMsg'));

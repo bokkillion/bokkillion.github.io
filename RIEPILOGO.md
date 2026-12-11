@@ -75,6 +75,10 @@ Il gioco, come funziona, come sono costruite categorie e rarità, da dove vengon
   - `leaderboard`: classifica di un giorno (solo appello del giorno con soprannome, prime 100).
   - `my_rank`: la tua posizione.
   - `get_counts`: quante persone diverse hanno dato ogni risposta (per la rarità dal vivo).
+- **Risposte non riconosciute** (tabelle `misses`, `miss_review`, `admin_codes`, anche loro chiuse):
+  - `log_miss`: il gioco manda ogni risposta che non riconosce (testo, categoria, domanda, giorno, lingua). Una volta per dispositivo, domanda e risposta; al massimo 100 al giorno per dispositivo.
+  - `list_misses` e `review_miss`: le usa l'editor (`#editor` → "Non riconosciute: tutti i giocatori") e funzionano solo con un codice admin. Raggruppa per categoria e risposta, con quante persone l'hanno scritta; "Valida come…" la segna valida con un peso e la aggiunge alle risposte del browser, ✕ la scarta, "Annulla" la rimette da decidere. "Copia le valide" dà l'elenco da mettere in `data.js`.
+  - **Codice admin**: si crea una volta nel SQL Editor con `insert into public.admin_codes(code) values ('...');` (almeno 12 caratteri). Non va scritto nella repo. Per cambiarlo: `delete from public.admin_codes;` e un nuovo insert.
 - **Soprannome**: 2-20 caratteri, lettere, numeri, spazi e `. _ ' -`. Il filtro blocca parolacce, insulti, bestemmie, termini razzisti, omofobi o nazisti, anche scritti con numeri o simboli. Gira sia nel browser (`filter.js`) sia nel database (`bocc_is_bad`).
 - Niente email né account: le partite sono legate a un codice casuale del browser.
 

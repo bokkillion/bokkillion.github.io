@@ -163,5 +163,101 @@ grant execute on function public.get_counts(text[]) to anon, authenticated;
 grant execute on function public.leaderboard(date,int) to anon, authenticated;
 grant execute on function public.my_rank(date,uuid) to anon, authenticated;
 """
+sql += """
+-- 7. Risposte non riconosciute: quello che i giocatori scrivono e il gioco non conosce.
+--    Il gioco le manda con log_miss; si rivedono nell'editor del sito (#editor) con un codice admin.
+--    Per creare il codice (una volta sola, NON scriverlo in questo file):
+--      insert into public.admin_codes(code) values ('un-codice-lungo-che-sai-solo-tu');
+create table if not exists public.misses (
+  id bigserial primary key,
+  created_at timestamptz not null default now(),
+  day date not null,
+  device uuid not null,
+  cat text not null,
+  qkey text not null,
+  txt text not null,
+  norm text not null,
+  lang text not null default 'it'
+);
+create unique index if not exists misses_one on public.misses (device, qkey, norm);
+create index if not exists misses_cat_norm on public.misses (cat, norm);
+create index if not exists misses_device_time on public.misses (device, created_at);
+create table if not exists public.miss_review (
+  cat text not null,
+  norm text not null,
+  status text not null check (status in ('ok','no')),
+  weight int check (weight in (10,15,30,60,85,100)),
+  decided_at timestamptz not null default now(),
+  primary key (cat, norm)
+);
+create table if not exists public.admin_codes (code text primary key check (char_length(code) >= 12));
+alter table public.misses enable row level security;
+alter table public.miss_review enable row level security;
+alter table public.admin_codes enable row level security;
+revoke all on public.misses, public.miss_review, public.admin_codes from anon, authenticated;
+revoke all on sequence public.misses_id_seq from anon, authenticated;
+
+-- Salva una risposta non riconosciuta. Una sola volta per dispositivo, domanda e risposta; al massimo 100 al giorno per dispositivo.
+create or replace function public.log_miss(p_device uuid, p_day date, p_cat text, p_key text, p_text text, p_norm text, p_lang text)
+returns boolean language plpgsql security definer set search_path = public as $$
+declare v_txt text := left(regexp_replace(trim(coalesce(p_text,'')),'\\s+',' ','g'),80);
+begin
+  if p_device is null or p_day is null or p_day < date '2026-12-01' or p_day > bocc_today() + 1
+     or coalesce(p_cat,'') !~ '^[a-z0-9]{1,40}$' or coalesce(p_key,'') !~ '^p[a-z0-9]{1,12}$'
+     or coalesce(p_norm,'') !~ '^[a-z0-9]{1,80}$' or v_txt = '' or coalesce(p_lang,'') not in ('it','en') then
+    return false;
+  end if;
+  if (select count(*) from misses where device = p_device and created_at > now() - interval '1 day') >= 100 then return false; end if;
+  insert into misses(day, device, cat, qkey, txt, norm, lang)
+  values (p_day, p_device, p_cat, p_key, v_txt, p_norm, p_lang)
+  on conflict do nothing;
+  return true;
+end $$;
+
+-- Elenco per l'editor: una riga per categoria e risposta (scritta uguale a meno di maiuscole, accenti e spazi),
+-- con quante persone diverse l'hanno scritta. Senza p_all solo quelle ancora da decidere.
+create or replace function public.list_misses(p_code text, p_all boolean default false)
+returns table(cat text, norm text, txt text, people int, qkeys text[], first_day date, last_day date, status text, weight int)
+language plpgsql stable security definer set search_path = public as $$
+#variable_conflict use_column
+begin
+  if not exists (select 1 from admin_codes a where a.code = p_code) then
+    raise exception 'codice admin sbagliato' using errcode = '42501';
+  end if;
+  return query
+    select m.cat, m.norm, mode() within group (order by m.txt), count(distinct m.device)::int,
+           array_agg(distinct m.qkey), min(m.day), max(m.day), r.status, r.weight
+    from misses m left join miss_review r on r.cat = m.cat and r.norm = m.norm
+    where p_all or r.status is null
+    group by m.cat, m.norm, r.status, r.weight
+    order by count(distinct m.device) desc, max(m.created_at) desc
+    limit 1000;
+end $$;
+
+-- Decisione dall'editor: 'ok' (valida, con il peso), 'no' (non valida) o null (torna da decidere).
+create or replace function public.review_miss(p_code text, p_cat text, p_norm text, p_status text, p_weight int default null)
+returns boolean language plpgsql security definer set search_path = public as $$
+begin
+  if not exists (select 1 from admin_codes a where a.code = p_code) then
+    raise exception 'codice admin sbagliato' using errcode = '42501';
+  end if;
+  if p_status is null then
+    delete from miss_review where cat = p_cat and norm = p_norm;
+  elsif p_status in ('ok','no') then
+    insert into miss_review(cat, norm, status, weight) values (p_cat, p_norm, p_status, case when p_status = 'ok' then p_weight end)
+    on conflict (cat, norm) do update set status = excluded.status, weight = excluded.weight, decided_at = now();
+  else
+    return false;
+  end if;
+  return true;
+end $$;
+
+revoke all on function public.log_miss(uuid,date,text,text,text,text,text) from public;
+revoke all on function public.list_misses(text,boolean) from public;
+revoke all on function public.review_miss(text,text,text,text,int) from public;
+grant execute on function public.log_miss(uuid,date,text,text,text,text,text) to anon, authenticated;
+grant execute on function public.list_misses(text,boolean) to anon, authenticated;
+grant execute on function public.review_miss(text,text,text,text,int) to anon, authenticated;
+"""
 (ROOT / "supabase" / "schema.sql").write_text(sql)
 print("ok", len(ROOTS), "radici,", len(TOKENS), "parole")
