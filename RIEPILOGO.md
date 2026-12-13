@@ -2019,6 +2019,7 @@ Trappola: bigliettino, bigliettini, foglietto, cartucce, telefono, cellulare, sm
 - Soprannome facoltativo, chiesto solo a fine appello.
 - Pagina iniziale pulita come Krillion, senza testi lunghi; niente libretto durante il gioco.
 - Appello #1 = 4 dicembre 2026. Tolta la domanda su sigle e gergo; "Dimmi un bocconiano famoso" senza limiti.
+- Dal 13 dicembre 2026 l’appello non ripete le categorie dei 2 giorni prima né le domande uscite negli ultimi 7 giorni (prima ogni giorno era sorteggiato da solo e il 13 era quasi uguale al 12). Gli appelli fino al 12 dicembre restano com’erano.
 
 ## 9. Prossimi passi possibili
 

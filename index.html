@@ -503,9 +503,20 @@ const PICKS={
     'Dimmi un’app o un sito che usa ogni bocconiano'
   ]
 };
-function dayPrompts(date){
+// Dal 13 dicembre il sorteggio evita le categorie dei 2 giorni prima e le domande uscite negli ultimi 7 giorni
+// (prima ogni giorno era indipendente e capitavano appelli quasi uguali a quello del giorno prima). I giorni prima restano com'erano.
+const NOREP='2026-12-13',DAYS={};
+function poolFor(date){
+  const base=DEFAULT.prompts.filter(p=>!p.from||p.from<=date);if(date<NOREP)return base;
+  const ok=p=>catOf(p.c)&&catOf(p.c).answers.some(a=>fits(p,a)),n=dayNum(date),past=k=>n-k>=1?dayPrompts(dateOf(n-k)):[];
+  const seenQ=new Set([1,2,3,4,5,6,7].flatMap(past)),cats1=new Set(past(1).map(p=>p.c)),cats2=new Set([...cats1,...past(2).map(p=>p.c)]);
+  const nCats=ps=>new Set(ps.filter(ok).map(p=>p.c)).size;
+  for(const cats of [cats2,cats1,new Set()]){const ps=base.filter(p=>!seenQ.has(p)&&!cats.has(p.c));if(nCats(ps)>=7)return ps}
+  return base}
+function dayPrompts(date){return DAYS[date]||(DAYS[date]=dayPicks(date))}
+function dayPicks(date){
   // domande con from: entrano nel sorteggio solo da quel giorno, così gli appelli già usciti (e quello di oggi) non cambiano
-  const rand=rng('bocc'+date),auto=pick(rand,DEFAULT.prompts.filter(p=>!p.from||p.from<=date)),want=PICKS[date];if(!want)return auto;
+  const rand=rng('bocc'+date),auto=pick(rand,poolFor(date)),want=PICKS[date];if(!want)return auto;
   const ok=p=>catOf(p.c)&&catOf(p.c).answers.some(a=>fits(p,a)),label=p=>K(p.q+(p.r?' ('+p.r+')':''));
   const out=want.map(w=>DEFAULT.prompts.find(p=>ok(p)&&label(p)===K(w))||null);
   out.forEach((p,i)=>{if(!p){console.warn('Bokkillion: domanda scelta non trovata:',want[i]);out[i]=auto.find(x=>!out.includes(x)&&!out.some(o=>o&&o.c===x.c))||auto.find(x=>!out.includes(x))}});
